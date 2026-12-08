@@ -1,0 +1,177 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Thème Reveal.js personnalisé — « Tbourida »
+ *  Fond crème épuré, accents carmin / émeraude / or, typographie Times New Roman.
+ *  Importé dans la couche CSS `reveal` (cf. app/globals.css).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+:root {
+  --tb-cream: #faf8f5;
+  --tb-carmine: #b81d24;
+  --tb-emerald: #0e5a36;
+  --tb-gold: #c59b27;
+  --tb-ink: #1f1d1a;
+  --tb-font: "Times New Roman", Times, serif;
+  --tb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Variables utilisées par le cœur de Reveal */
+  --r-controls-spacing: 18px;
+}
+
+/* ── Conteneur ─────────────────────────────────────────────────────────────── */
+.reveal-viewport {
+  background-color: var(--tb-cream);
+}
+
+.reveal {
+  font-family: var(--tb-font);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--tb-ink);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+/* Chaque <section> occupe exactement le canevas 16:9 (1920 × 1080). */
+.reveal .slides > section,
+.reveal .slides > section > section {
+  height: 100%;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Neutralise les styles d'images par défaut de Reveal. */
+.reveal section img {
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ── Hiérarchie typographique stricte ─────────────────────────────────────── */
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  font-family: var(--tb-font);
+  font-weight: 700;
+  margin: 0;
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: normal;
+}
+
+.reveal blockquote,
+.reveal q,
+.reveal cite {
+  font-family: var(--tb-font);
+  font-style: italic;
+}
+
+/* ── Contrôles, progression, numéro de diapositive ────────────────────────── */
+.reveal .controls {
+  color: var(--tb-carmine);
+}
+
+.reveal .progress {
+  height: 4px;
+  color: var(--tb-carmine);
+  background-color: rgb(197 155 39 / 0.25);
+}
+
+.reveal .slide-number {
+  font-family: var(--tb-font);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--tb-cream);
+  background-color: rgb(14 90 54 / 0.85);
+  padding: 6px 10px;
+  border-radius: 2px;
+}
+
+/* ── Animations d'entrée (déclenchées quand la diapositive devient active) ── */
+@keyframes tb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes tb-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reveal .tb-rise,
+.reveal .tb-fade,
+.reveal .tb-draw {
+  opacity: 0;
+}
+
+.reveal section.present .tb-rise {
+  animation: tb-rise 1s var(--tb-ease) both;
+  animation-delay: var(--tb-delay, 0ms);
+}
+
+.reveal section.present .tb-fade {
+  animation: tb-fade 1.2s ease-out both;
+  animation-delay: var(--tb-delay, 0ms);
+}
+
+.reveal section.present .tb-draw {
+  opacity: 1;
+  transform-origin: center;
+  animation: tb-draw 1.1s var(--tb-ease) both;
+  animation-delay: var(--tb-delay, 0ms);
+}
+
+.reveal .tb-spin-slow {
+  animation: tb-spin 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .tb-rise,
+  .reveal .tb-fade,
+  .reveal .tb-draw {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .reveal .tb-spin-slow {
+    animation: none;
+  }
+}
+
+/* Mode impression / export PDF (?print-pdf) : tout est visible. */
+html.reveal-print .reveal .tb-rise,
+html.reveal-print .reveal .tb-fade,
+html.reveal-print .reveal .tb-draw {
+  opacity: 1;
+  animation: none;
+}

@@ -1,0 +1,25 @@
+/*
+ * Ordre des couches : le cœur de Reveal.js est placé dans une couche dédiée
+ * (`reveal`) située AVANT `utilities`, afin que les classes Tailwind gardent
+ * toujours la priorité sur les styles par défaut de Reveal.
+ */
+@layer theme, base, reveal, components, utilities;
+
+@import "tailwindcss";
+@import "reveal.js/reveal.css" layer(reveal);
+@import "../styles/reveal-theme-tbourida.css" layer(reveal);
+
+/* Palette + typographie définies dans tailwind.config.ts */
+@config "../tailwind.config.ts";
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background-color: #faf8f5;
+  color: #1f1d1a;
+  font-family: "Times New Roman", Times, serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
