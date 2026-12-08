@@ -1,8 +1,6 @@
 import Image from "next/image";
+import delacroixImage from "@/public/images/musee_farbe.jpg";
 import { ContentSlide, Photo } from "./shared";
-
-const delacroixImage =
-  "https://flora-api.montpellier3m.fr/flora/ark%3A/28046/0038616/doc/15771/BEST";
 
 const repères = [
   { date: "XVIe–début XVIIe", text: "Repère d’apparition rapporté par les sources" },
@@ -33,7 +31,7 @@ export default function OriginesSlide() {
           </p>
         </div>
         <Photo className="h-[600px]">
-          <Image src={delacroixImage} alt="Eugène Delacroix, Exercices militaires des Marocains, 1832" fill sizes="700px" unoptimized className="object-cover" />
+          <Image src={delacroixImage} alt="Eugène Delacroix, Exercices militaires des Marocains, 1832" fill sizes="700px" className="object-cover" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-ink/75 px-5 py-4 text-[18px] text-white">
             Eugène Delacroix · 1832 · Musée Fabre, photo Frédéric Jaulmes
           </figcaption>
