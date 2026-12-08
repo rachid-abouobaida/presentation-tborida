@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
 } from "react";
 
-import fallbackHorse from "@/public/images/tbnourida.jpg";
+import fallbackHorse from "@/public/images/cheval-barbre.jpeg";
 
 const viewerScript = "/vendor/model-viewer.min.js";
 
@@ -128,7 +128,7 @@ export default function HorseModelExperience() {
       >
         <Image
           src={fallbackHorse}
-          alt="Photographie de Tbourida utilisée comme solution de repli si le modèle 3D ne charge pas"
+          alt="Photographie d’un cheval utilisée comme solution de repli si le modèle 3D ne charge pas"
           fill
           sizes="75vw"
           className={`object-cover transition-opacity duration-500 ${fallbackVisible ? "opacity-100" : "opacity-0"}`}
@@ -178,7 +178,7 @@ export default function HorseModelExperience() {
           <div className="absolute inset-x-8 bottom-8 flex items-end justify-between gap-6">
             <p className="max-w-[650px] bg-white/90 px-5 py-3 text-[20px] leading-snug text-ink shadow-sm">
               {modelFailed
-                ? "Le modèle 3D n’a pas pu charger. Voici une photographie de Tbourida en remplacement."
+                ? "Le modèle 3D n’a pas pu charger. Voici la photographie fournie en remplacement."
                 : "Chargement du modèle 3D… Faites glisser pour tourner, utilisez la molette pour zoomer."}
             </p>
             <span className="bg-white/90 px-4 py-2 text-[18px] font-bold text-emerald shadow-sm">
