@@ -2,13 +2,12 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 
 import Slide from "@/components/ui/Slide";
-import SlideBackground from "@/components/ui/SlideBackground";
 import SlideFrame from "@/components/ui/SlideFrame";
 import GoldDivider from "@/components/ui/GoldDivider";
 import MoroccanStar from "@/components/ui/MoroccanStar";
 import { presentationMeta, type AcademicEntry } from "@/lib/presentation";
 
-import bgSlide0 from "@/public/images/bg-slide0.jpeg";
+import { coverBackground } from "@/lib/backgrounds";
 import logoEnsias from "@/public/images/Logo-ensias.jpg";
 import logoTheme from "@/public/images/logo.png";
 
@@ -140,6 +139,7 @@ export default function TitleSlide() {
   return (
     <Slide
       id="garde"
+      background={coverBackground}
       notes={
         <>
           Présentation : Rachid ABOUOBAIDA, filière SDSI. Introduire le thème du
@@ -147,13 +147,13 @@ export default function TitleSlide() {
         </>
       }
     >
-      <SlideBackground src={bgSlide0} preload />
-      <SlideFrame />
-
-      <div className="relative flex h-full flex-col px-[92px] pb-[78px] pt-[74px]">
-        <Header />
-        <TitleBlock />
-        <AcademicCartouche />
+      <div className="absolute inset-[34px] bg-white/85 shadow-[0_18px_60px_-24px_rgb(31_29_26/0.5)] backdrop-blur-[2px]">
+        <SlideFrame inset={22} />
+        <div className="relative flex h-full flex-col px-[92px] pb-[78px] pt-[74px]">
+          <Header />
+          <TitleBlock />
+          <AcademicCartouche />
+        </div>
       </div>
     </Slide>
   );

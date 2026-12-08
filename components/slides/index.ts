@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 
 import TitleSlide from "./00-TitleSlide";
+import ProgrammeSlide from "./01-ProgrammeSlide";
 
 /**
  * Registre ordonné des diapositives.
@@ -18,5 +19,6 @@ export type SlideDefinition = {
 
 export const slides: SlideDefinition[] = [
   { id: "garde", title: "Page de garde", Component: TitleSlide },
+  { id: "programme", title: "Programme", Component: ProgrammeSlide },
   // { id: "introduction", title: "Introduction", Component: IntroSlide },
 ];
