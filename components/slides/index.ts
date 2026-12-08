@@ -2,6 +2,20 @@ import type { ComponentType } from "react";
 
 import TitleSlide from "./00-TitleSlide";
 import ProgrammeSlide from "./01-ProgrammeSlide";
+import OriginesSlide from "./02-OriginesSlide";
+import ChevalSlide from "./03-ChevalSlide";
+import SorbaSlide from "./04-SorbaSlide";
+import MoussemSlide from "./05-MoussemSlide";
+import ArtisanatSlide from "./06-ArtisanatSlide";
+import PratiqueSlide from "./07-PratiqueSlide";
+import VideoSlide from "./08-VideoSlide";
+import PreservationSlide from "./09-PreservationSlide";
+import ConclusionSlide from "./10-ConclusionSlide";
+import BibliographieSlide from "./11-BibliographieSlide";
+import {
+  WebographieInstitutions,
+  WebographieUNESCO,
+} from "./12-WebographieSlides";
 
 /**
  * Registre ordonné des diapositives.
@@ -19,6 +33,17 @@ export type SlideDefinition = {
 
 export const slides: SlideDefinition[] = [
   { id: "garde", title: "Page de garde", Component: TitleSlide },
-  { id: "programme", title: "Programme", Component: ProgrammeSlide },
-  // { id: "introduction", title: "Introduction", Component: IntroSlide },
+  { id: "plan", title: "Plan", Component: ProgrammeSlide },
+  { id: "origines", title: "Origines historiques", Component: OriginesSlide },
+  { id: "cheval", title: "Le cheval", Component: ChevalSlide },
+  { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
+  { id: "moussem", title: "Le moussem", Component: MoussemSlide },
+  { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
+  { id: "pratique", title: "La Tbourida en pratique", Component: PratiqueSlide },
+  { id: "video", title: "Séquence vidéo", Component: VideoSlide },
+  { id: "preservation", title: "Préservation et valorisation", Component: PreservationSlide },
+  { id: "conclusion", title: "Conclusion", Component: ConclusionSlide },
+  { id: "bibliographie", title: "Bibliographie", Component: BibliographieSlide },
+  { id: "webographie-unesco", title: "Webographie · Patrimoine", Component: WebographieUNESCO },
+  { id: "webographie-institutions", title: "Webographie · Institutions", Component: WebographieInstitutions },
 ];

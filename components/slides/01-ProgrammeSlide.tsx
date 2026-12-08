@@ -1,47 +1,42 @@
-import type { CSSProperties } from "react";
-
 import Slide from "@/components/ui/Slide";
 import SlideFrame from "@/components/ui/SlideFrame";
 import GoldDivider from "@/components/ui/GoldDivider";
 
-const programme = [
-  "Le Moussem et ses origines",
-  "La Tbourida : déroulement et rituels",
-  "Le cheval et le cavalier",
-  "Les savoir-faire de l’artisanat marocain",
-  "La Tbourida, patrimoine vivant",
-  "Transmission et perspectives",
+const chapters = [
+  "Origines historiques",
+  "Acteurs & composantes du patrimoine",
+  "La Tbourida en pratique",
+  "Préservation & valorisation",
 ];
-
-const delay = (ms: number) => ({ "--tb-delay": `${ms}ms` }) as CSSProperties;
 
 export default function ProgrammeSlide() {
   return (
-    <Slide id="programme" notes="Présenter les grandes étapes de l’exposé.">
+    <Slide
+      id="plan"
+      notes="Annoncer les quatre parties. Le fil conducteur est celui d’un patrimoine vivant : une histoire, des communautés, une pratique, puis les enjeux de sa continuité. Durée : 30 secondes."
+    >
       <SlideFrame />
-      <div className="flex h-full flex-col px-[120px] py-[82px]">
-        <header className="tb-rise text-center" style={delay(0)}>
-          <p className="text-[22px] font-normal uppercase tracking-[0.3em] text-emerald">
-            Moussem de Tbourida
+      <div className="flex h-full flex-col px-[132px] py-[76px]">
+        <header className="text-center">
+          <p className="text-[21px] font-bold uppercase tracking-[0.26em] text-emerald">
+            En 15 minutes
           </p>
-          <h1 className="mt-5 text-[96px] font-bold leading-none text-carmine">
-            Programme
+          <h1 className="mt-3 text-[82px] font-bold leading-none text-carmine">
+            Plan
           </h1>
-          <GoldDivider className="mx-auto mt-8" width={560} delay={180} />
+          <GoldDivider className="mx-auto mt-7" width={400} />
         </header>
-
-        <ol className="mt-12 grid flex-1 grid-cols-2 content-center gap-x-20 gap-y-8">
-          {programme.map((item, index) => (
+        <ol className="mx-auto mt-8 grid w-full max-w-[1400px] flex-1 grid-cols-2 content-center gap-x-20 gap-y-7">
+          {chapters.map((chapter, index) => (
             <li
-              key={item}
-              className="tb-rise flex min-h-[142px] items-center gap-7 border-b border-gold/40 px-5 py-5"
-              style={delay(250 + index * 100)}
+              className="flex min-h-[210px] items-center gap-8 border-b border-gold/50 bg-white/70 px-8 py-7"
+              key={chapter}
             >
-              <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full border-2 border-gold/70 text-[27px] font-bold text-emerald">
-                {String(index + 1).padStart(2, "0")}
+              <span className="text-[76px] font-bold leading-none text-carmine/80">
+                0{index + 1}
               </span>
-              <span className="text-[34px] font-bold leading-snug text-ink">
-                {item}
+              <span className="max-w-[480px] text-[36px] font-bold leading-tight text-emerald">
+                {chapter}
               </span>
             </li>
           ))}
