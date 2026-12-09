@@ -45,10 +45,16 @@ function Portrait({
   return <Image src={src} alt={alt} fill sizes="34vw" className={`${styles.portrait} ${className ?? ""}`} />;
 }
 
-export default function ChevalSlide() {
+const backgroundProps = {
+  "data-background-image": "/images/background.jpeg",
+  "data-background-color": "#FAF8F5",
+  "data-background-size": "cover",
+  "data-background-position": "center",
+};
+
+export function HorseRevealSlide() {
   return (
-    <>
-      <section id="cheval" className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
+      <section id="cheval" className={styles.slide} {...backgroundProps}>
         <div className={styles.grain} aria-hidden="true" />
         <div className={styles.sceneOne}>
           <SceneHeader step="01" label="Le cheval · révélation" />
@@ -68,8 +74,12 @@ export default function ChevalSlide() {
           Laisser quelques secondes au public pour observer la silhouette avant de poser la question de ses origines.
         </aside>
       </section>
+  );
+}
 
-      <section className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
+export function HorseOriginsSlide() {
+  return (
+      <section id="cheval-origines" className={styles.slide} {...backgroundProps}>
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="02" label="Remonter aux origines" />
         <div className={styles.originQuestion}>
@@ -98,8 +108,12 @@ export default function ChevalSlide() {
         <div className={styles.originThread} aria-hidden="true" />
         <SourceNote />
       </section>
+  );
+}
 
-      <section className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
+export function HorseCrossSlide() {
+  return (
+      <section id="cheval-croisement" className={styles.slide} {...backgroundProps}>
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="03" label="Le croisement" />
         <div className={`${styles.parent} ${styles.parentLeft}`}>
@@ -124,8 +138,12 @@ export default function ChevalSlide() {
         </p>
         <SourceNote />
       </section>
+  );
+}
 
-      <section className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
+export function HorseCharacteristicsSlide() {
+  return (
+      <section id="cheval-caracteristiques" className={styles.slide} {...backgroundProps}>
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="04" label="Portrait d’une race" />
         <div className={styles.profileHorse}>
@@ -147,8 +165,12 @@ export default function ChevalSlide() {
         <p className={styles.profileFootnote}>Une race façonnée par des qualités complémentaires.</p>
         <SourceNote />
       </section>
+  );
+}
 
-      <section className={`${styles.slide} ${styles.finalSlide}`} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
+export function HorseTbouridaSlide() {
+  return (
+      <section id="cheval-tbourida" className={`${styles.slide} ${styles.finalSlide}`} {...backgroundProps}>
         <div className={styles.tbouridaPanel}>
           <Image src={tbourida} alt="Cavalier et cheval en tenue de Tbourida" fill sizes="44vw" className={styles.tbouridaBg} />
         </div>
@@ -166,6 +188,5 @@ export default function ChevalSlide() {
         <p className={styles.finalCredit}>TBOURIDA · PATRIMOINE VIVANT</p>
         <SourceNote />
       </section>
-    </>
   );
 }
