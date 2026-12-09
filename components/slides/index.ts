@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 
+import { planSteps } from "@/lib/presentation";
+
 import TitleSlide from "./00-TitleSlide";
 import ProgrammeSlide from "./01-ProgrammeSlide";
 import OriginesSlide from "./02-OriginesSlide";
@@ -22,6 +24,14 @@ import {
   WebographieInstitutions,
   WebographieUNESCO,
 } from "./12-WebographieSlides";
+import { createSectionDividerSlide } from "./SectionDividerSlide";
+
+const [stepOrigines, stepActeurs, stepPratique, stepPreservation] = planSteps;
+
+const OriginesDividerSlide = createSectionDividerSlide(stepOrigines);
+const ActeursDividerSlide = createSectionDividerSlide(stepActeurs);
+const PratiqueDividerSlide = createSectionDividerSlide(stepPratique);
+const PreservationDividerSlide = createSectionDividerSlide(stepPreservation);
 
 /**
  * Registre ordonné des diapositives.
@@ -40,7 +50,17 @@ export type SlideDefinition = {
 export const slides: SlideDefinition[] = [
   { id: "garde", title: "Page de garde", Component: TitleSlide },
   { id: "plan", title: "Plan", Component: ProgrammeSlide },
+  {
+    id: stepOrigines.id,
+    title: `${stepOrigines.roman} · ${stepOrigines.title}`,
+    Component: OriginesDividerSlide,
+  },
   { id: "origines", title: "Origines historiques", Component: OriginesSlide },
+  {
+    id: stepActeurs.id,
+    title: `${stepActeurs.roman} · ${stepActeurs.title}`,
+    Component: ActeursDividerSlide,
+  },
   { id: "cheval", title: "L’Arabe-Barbe · révélation", Component: HorseRevealSlide },
   { id: "cheval-origines", title: "Les origines de l’Arabe-Barbe", Component: HorseOriginsSlide },
   { id: "cheval-croisement", title: "Le croisement Barbe et Arabe", Component: HorseCrossSlide },
@@ -49,8 +69,18 @@ export const slides: SlideDefinition[] = [
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
+  {
+    id: stepPratique.id,
+    title: `${stepPratique.roman} · ${stepPratique.title}`,
+    Component: PratiqueDividerSlide,
+  },
   { id: "pratique", title: "La Tbourida en pratique", Component: PratiqueSlide },
   { id: "video", title: "Séquence vidéo", Component: VideoSlide },
+  {
+    id: stepPreservation.id,
+    title: `${stepPreservation.roman} · ${stepPreservation.title}`,
+    Component: PreservationDividerSlide,
+  },
   { id: "preservation", title: "Préservation et valorisation", Component: PreservationSlide },
   { id: "conclusion", title: "Conclusion", Component: ConclusionSlide },
   { id: "bibliographie", title: "Bibliographie", Component: BibliographieSlide },

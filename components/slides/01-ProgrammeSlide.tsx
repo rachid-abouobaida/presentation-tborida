@@ -1,13 +1,7 @@
 import Slide from "@/components/ui/Slide";
 import SlideFrame from "@/components/ui/SlideFrame";
 import GoldDivider from "@/components/ui/GoldDivider";
-
-const chapters = [
-  "Origines historiques",
-  "Acteurs & composantes du patrimoine",
-  "La Tbourida en pratique",
-  "Préservation & valorisation",
-];
+import { planSteps } from "@/lib/presentation";
 
 export default function ProgrammeSlide() {
   return (
@@ -27,16 +21,16 @@ export default function ProgrammeSlide() {
           <GoldDivider className="mx-auto mt-7" width={400} />
         </header>
         <ol className="mx-auto mt-8 grid w-full max-w-[1400px] flex-1 grid-cols-2 content-center gap-x-20 gap-y-7">
-          {chapters.map((chapter, index) => (
+          {planSteps.map((step) => (
             <li
               className="flex min-h-[210px] items-center gap-8 border-b border-gold/50 bg-white/70 px-8 py-7"
-              key={chapter}
+              key={step.id}
             >
               <span className="text-[76px] font-bold leading-none text-carmine/80">
-                0{index + 1}
+                {step.number}
               </span>
               <span className="max-w-[480px] text-[36px] font-bold leading-tight text-emerald">
-                {chapter}
+                {step.title}
               </span>
             </li>
           ))}
