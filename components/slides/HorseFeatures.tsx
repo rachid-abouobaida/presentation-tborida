@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import horse from "@/public/images/cheval-barbre-noir.jpeg";
+import horse from "@/public/images/cheval-arabe-barbe-noir.png";
 import styles from "./HorseFeatures.module.css";
 
 const leftLabels = [
