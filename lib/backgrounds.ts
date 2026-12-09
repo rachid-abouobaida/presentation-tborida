@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 
+import bgCover from "@/public/images/bg-slide0.jpeg";
 import bgContent from "@/public/images/background.png";
 
 /**
@@ -17,9 +18,16 @@ export type SlideBackgroundConfig = {
   position?: string;
 };
 
-/** Arrière-plan commun à toutes les diapositives, couverture comprise. */
+/** Arrière-plan standard des diapositives de contenu. */
 export const contentBackground: SlideBackgroundConfig = {
   image: bgContent,
+  color: "#FAF8F5",
+  opacity: 1,
+};
+
+/** Fond spécial de la page de garde. */
+export const coverBackground: SlideBackgroundConfig = {
+  image: bgCover,
   color: "#FAF8F5",
   opacity: 1,
 };
