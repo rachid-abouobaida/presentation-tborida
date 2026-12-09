@@ -48,7 +48,7 @@ function Portrait({
 export default function ChevalSlide() {
   return (
     <>
-      <section id="cheval" className={styles.slide}>
+      <section id="cheval" className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
         <div className={styles.grain} aria-hidden="true" />
         <div className={styles.sceneOne}>
           <SceneHeader step="01" label="Le cheval · révélation" />
@@ -69,7 +69,7 @@ export default function ChevalSlide() {
         </aside>
       </section>
 
-      <section className={styles.slide}>
+      <section className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="02" label="Remonter aux origines" />
         <div className={styles.originQuestion}>
@@ -99,7 +99,7 @@ export default function ChevalSlide() {
         <SourceNote />
       </section>
 
-      <section className={styles.slide}>
+      <section className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="03" label="Le croisement" />
         <div className={`${styles.parent} ${styles.parentLeft}`}>
@@ -125,7 +125,7 @@ export default function ChevalSlide() {
         <SourceNote />
       </section>
 
-      <section className={styles.slide}>
+      <section className={styles.slide} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="04" label="Portrait d’une race" />
         <div className={styles.profileHorse}>
@@ -148,8 +148,10 @@ export default function ChevalSlide() {
         <SourceNote />
       </section>
 
-      <section className={`${styles.slide} ${styles.finalSlide}`}>
-        <Image src={tbourida} alt="Cavalier et cheval en tenue de Tbourida" fill sizes="100vw" className={styles.tbouridaBg} />
+      <section className={`${styles.slide} ${styles.finalSlide}`} data-background-image="/images/background.jpeg" data-background-color="#FAF8F5" data-background-size="cover" data-background-position="center">
+        <div className={styles.tbouridaPanel}>
+          <Image src={tbourida} alt="Cavalier et cheval en tenue de Tbourida" fill sizes="44vw" className={styles.tbouridaBg} />
+        </div>
         <div className={styles.finalShade} />
         <SceneHeader step="05" label="Le lien avec la Tbourida" />
         <div className={styles.finalHorse}>
