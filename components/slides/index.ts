@@ -10,8 +10,8 @@ import {
   HorseCrossSlide,
   HorseOriginsSlide,
   HorseRevealSlide,
-  HorseTbouridaSlide,
 } from "./03-ChevalSlide";
+import RobesChevalSlide from "./RobesChevalSlide";
 import SorbaSlide from "./04-SorbaSlide";
 import MoussemSlide from "./05-MoussemSlide";
 import ArtisanatSlide from "./06-ArtisanatSlide";
@@ -65,7 +65,7 @@ export const slides: SlideDefinition[] = [
   { id: "cheval-origines", title: "Les origines de l’Arabe-Barbe", Component: HorseOriginsSlide },
   { id: "cheval-croisement", title: "Le croisement Barbe et Arabe", Component: HorseCrossSlide },
   { id: "cheval-caracteristiques", title: "Les caractéristiques de l’Arabe-Barbe", Component: HorseCharacteristicsSlide },
-  { id: "cheval-tbourida", title: "L’Arabe-Barbe et la Tbourida", Component: HorseTbouridaSlide },
+  { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },

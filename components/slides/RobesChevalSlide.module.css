@@ -1,0 +1,1194 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Slide 10 — « Les robes recherchées — un dicton de connaisseurs »
+ *  Styles 100 % isolés par CSS Module (aucune modification des styles globaux).
+ *  Chorégraphie pilotée par les fragments natifs de Reveal.js (.fragment,
+ *  .visible, .current-fragment) + sélecteurs CSS :has().
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+.slide {
+  --ivory: #fbf8f1;
+  --sand: #f2e8d5;
+  --sand-deep: #e6d7bd;
+  --carmine: #9e171e;
+  --carmine-bright: #b81d24;
+  --emerald: #0e5a36;
+  --gold: #c59b27;
+  --gold-deep: #967218;
+  --ink: #1f1d1a;
+  --ink-soft: #544d43;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-fr: "Times New Roman", Times, serif;
+  --font-ar: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Amiri",
+    "Noto Sans Arabic", "DejaVu Sans", serif;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse 118% 96% at 50% 42%,
+    var(--ivory) 0%,
+    var(--sand) 58%,
+    var(--sand-deep) 100%
+  );
+  color: var(--ink);
+  font-family: var(--font-fr);
+}
+
+/* ── Ambiance souk équestre : grain discret, lumière chaude, arc discret ── */
+.grain {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sunGlow {
+  position: absolute;
+  z-index: 0;
+  top: -180px;
+  right: -120px;
+  width: 1120px;
+  height: 920px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(226 196 106 / 0.24) 0%,
+    rgb(197 155 39 / 0.09) 46%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.archWatermark {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.05;
+  color: var(--gold-deep);
+  pointer-events: none;
+}
+
+.archWatermark svg {
+  height: 86%;
+  width: auto;
+}
+
+/* Double filet périmétrique discret, cohérent avec la présentation */
+.slide::before,
+.slide::after {
+  position: absolute;
+  z-index: 20;
+  inset: 28px;
+  border: 1px solid rgb(197 155 39 / 0.44);
+  content: "";
+  pointer-events: none;
+}
+
+.slide::after {
+  inset: 36px;
+  border-color: rgb(158 23 30 / 0.14);
+}
+
+/* ── En-tête éditorial sobre ─────────────────────────────────────────────── */
+.topBar {
+  position: absolute;
+  z-index: 15;
+  top: 56px;
+  left: 86px;
+  right: 86px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.topLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slideTag {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-deep);
+}
+
+.topRule {
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.72;
+}
+
+.eyebrow {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.topRight {
+  font-size: 15px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(31 29 26 / 0.48);
+}
+
+/* ── Ruban persistant du proverbe (actif pendant la découverte des 3 robes) ── */
+.proverbRibbon {
+  position: absolute;
+  z-index: 14;
+  top: 102px;
+  left: 50%;
+  transform: translate(-50%, -18px);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+}
+
+.slide:has([data-fragment-index="1"]:global(.current-fragment)),
+.slide:has([data-fragment-index="2"]:global(.current-fragment)),
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) {
+  --ribbon-active: 1;
+}
+
+.slide:has([data-fragment-index="1"]:global(.current-fragment)) .proverbRibbon,
+.slide:has([data-fragment-index="2"]:global(.current-fragment)) .proverbRibbon,
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .proverbRibbon {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.ribbonText {
+  margin: 0;
+  padding: 10px 42px 12px;
+  white-space: nowrap;
+  font-family: var(--font-ar);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: rgb(31 29 26 / 0.28);
+  border-bottom: 1px solid rgb(197 155 39 / 0.34);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(251 248 241 / 0.72) 15%,
+    rgb(251 248 241 / 0.72) 85%,
+    transparent
+  );
+}
+
+.ribbonClause {
+  position: relative;
+  display: inline-block;
+  padding: 0 6px;
+  transition:
+    color 0.55s var(--ease-smooth),
+    transform 0.55s var(--ease-smooth);
+}
+
+.ribbonClause::after {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--gold), var(--carmine), var(--gold));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.6s var(--ease-cinematic);
+  content: "";
+}
+
+.ribbonConj {
+  color: rgb(31 29 26 / 0.22);
+  font-weight: 500;
+}
+
+.slide:has([data-fragment-index="1"]:global(.current-fragment)) .ribbonClause1,
+.slide:has([data-fragment-index="2"]:global(.current-fragment)) .ribbonClause2,
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .ribbonClause3 {
+  color: var(--carmine);
+  transform: translateY(-2px);
+}
+
+.slide:has([data-fragment-index="1"]:global(.current-fragment))
+  .ribbonClause1::after,
+.slide:has([data-fragment-index="2"]:global(.current-fragment))
+  .ribbonClause2::after,
+.slide:has([data-fragment-index="3"]:global(.current-fragment))
+  .ribbonClause3::after {
+  transform: scaleX(1);
+}
+
+/* ── Calques de scène partagés ───────────────────────────────────────────── */
+.stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 110px 110px 88px;
+}
+
+/* ── ACTE 0 : L'accroche — Le marché des chevaux ────────────────────────── */
+.stageIntro {
+  z-index: 4;
+  text-align: center;
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    filter 0.85s var(--ease-smooth);
+}
+
+.introOrnament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  opacity: 0;
+}
+
+.introLine {
+  width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.introLineRight {
+  background: linear-gradient(270deg, transparent, var(--gold));
+}
+
+.diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--carmine);
+  transform: rotate(45deg);
+}
+
+.introKicker {
+  margin: 24px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  opacity: 0;
+}
+
+.introQuestion {
+  margin: 26px 0 0;
+  max-width: 1220px;
+  font-family: var(--font-fr);
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  opacity: 0;
+}
+
+.introFlourish {
+  margin-top: 38px;
+  width: 240px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+:global(.reveal section.present) .introOrnament {
+  animation: fadeRise 0.85s var(--ease-smooth) 0.1s both;
+}
+
+:global(.reveal section.present) .introKicker {
+  animation: fadeRise 0.9s var(--ease-smooth) 0.26s both;
+}
+
+:global(.reveal section.present) .introQuestion {
+  animation: focusRise 1.15s var(--ease-cinematic) 0.45s both;
+}
+
+:global(.reveal section.present) .introFlourish {
+  animation: drawCenter 0.95s var(--ease-cinematic) 0.85s both;
+}
+
+/* Quand le proverbe apparaît (clic 1), la question s'élève en épigraphe */
+.slide:has([data-fragment-index="0"]:global(.current-fragment)) .stageIntro {
+  transform: translateY(-235px) scale(0.72);
+  opacity: 0.78;
+}
+
+/* Dès la première robe (clic 2+), la question s'efface proprement */
+.slide:has([data-fragment-index="1"]:global(.visible)) .stageIntro {
+  opacity: 0;
+  transform: translateY(-280px) scale(0.66);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* ── ACTE 1 : Révélation du proverbe complet en arabe marocain ───────────── */
+.stageProverb {
+  z-index: 6;
+  padding-top: 190px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(28px) scale(0.97);
+  filter: blur(8px);
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    filter 0.85s var(--ease-cinematic),
+    visibility 0s linear 0.85s;
+}
+
+.stageProverb:global(.current-fragment) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  filter: none;
+  transition:
+    opacity 0.9s var(--ease-cinematic),
+    transform 1s var(--ease-cinematic),
+    filter 0.9s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.proverbKicker {
+  margin: 0 0 28px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.proverbBand {
+  position: relative;
+  max-width: 1620px;
+  padding: 46px 64px 52px;
+  border-top: 1px solid rgb(197 155 39 / 0.55);
+  border-bottom: 1px solid rgb(197 155 39 / 0.55);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 253 248 / 0.82) 14%,
+    rgb(255 253 248 / 0.82) 86%,
+    transparent
+  );
+}
+
+.proverbHero {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: 74px;
+  font-weight: 700;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--ink);
+  unicode-bidi: isolate;
+}
+
+.pClause {
+  position: relative;
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 4px;
+}
+
+.pConj {
+  color: rgb(31 29 26 / 0.52);
+  font-weight: 500;
+}
+
+/* Mise en évidence successive RTL des parties du proverbe */
+.stageProverb:global(.current-fragment) .pClause1 {
+  animation: clauseGlow 1.35s var(--ease-smooth) 0.65s both;
+}
+
+.stageProverb:global(.current-fragment) .pClause2 {
+  animation: clauseGlow 1.35s var(--ease-smooth) 1.55s both;
+}
+
+.stageProverb:global(.current-fragment) .pClause3 {
+  animation: clauseGlow 1.35s var(--ease-smooth) 2.45s both;
+}
+
+.stageProverb:global(.current-fragment) .pClause4 {
+  animation: clauseFinaleGlow 1.4s var(--ease-smooth) 3.35s both;
+}
+
+.proverbSubtitle {
+  margin: 34px 0 0;
+  font-size: 27px;
+  font-style: italic;
+  color: var(--ink-soft);
+  opacity: 0;
+}
+
+.stageProverb:global(.current-fragment) .proverbSubtitle {
+  animation: fadeRise 0.9s var(--ease-smooth) 0.7s both;
+}
+
+/* ── ACTE 2 : Découverte individuelle des trois robes ───────────────────── */
+.stageHorse {
+  z-index: 8;
+  padding: 174px 124px 76px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.75s var(--ease-smooth),
+    visibility 0s linear 0.75s;
+}
+
+.stageHorse:global(.current-fragment) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.8s var(--ease-smooth),
+    visibility 0s linear 0s;
+}
+
+.horseLayout {
+  display: grid;
+  width: 100%;
+  max-width: 1620px;
+  height: 100%;
+  grid-template-columns: 1.06fr 0.94fr;
+  align-items: center;
+  gap: 92px;
+}
+
+.horseMediaCol {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-38px);
+  opacity: 0;
+  transition:
+    transform 1s var(--ease-cinematic),
+    opacity 0.85s var(--ease-smooth);
+}
+
+.stageHorse:global(.current-fragment) .horseMediaCol {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.horseAura {
+  position: absolute;
+  z-index: 0;
+  width: 92%;
+  height: 88%;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.auraDham {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(31 29 26 / 0.28) 0%,
+    rgb(197 155 39 / 0.22) 52%,
+    transparent 76%
+  );
+}
+
+.auraZrag {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(142 152 162 / 0.34) 0%,
+    rgb(184 29 36 / 0.14) 55%,
+    transparent 78%
+  );
+}
+
+.auraBergui {
+  background: radial-gradient(
+    ellipse at center,
+    rgb(108 50 24 / 0.3) 0%,
+    rgb(14 90 54 / 0.16) 54%,
+    transparent 78%
+  );
+}
+
+.photoViewport {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1c1915;
+  box-shadow:
+    0 34px 74px -26px rgb(31 29 26 / 0.48),
+    0 0 0 1px rgb(197 155 39 / 0.3);
+}
+
+.photoPortrait {
+  width: 600px;
+  height: 700px;
+}
+
+.photoSquare {
+  width: 680px;
+  height: 625px;
+}
+
+.photoImg {
+  object-fit: cover;
+  transform: scale(1.09);
+  filter: blur(6px) brightness(0.95);
+  transition:
+    transform 2s var(--ease-cinematic),
+    filter 1.15s var(--ease-smooth);
+}
+
+.stageHorse:global(.current-fragment) .photoImg {
+  transform: scale(1.01);
+  filter: brightness(1);
+}
+
+.photoDham {
+  object-position: 56% 36%;
+}
+
+.photoZrag {
+  object-position: 54% 26%;
+}
+
+.photoBergui {
+  object-position: 50% 26%;
+}
+
+/* Voile inférieur très discret pour ancrer la photo */
+.photoViewport::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 76%,
+    rgb(22 19 16 / 0.26) 100%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.horseCopyCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  transform: translateX(40px);
+  opacity: 0;
+  transition:
+    transform 1s var(--ease-cinematic) 0.14s,
+    opacity 0.85s var(--ease-smooth) 0.14s;
+}
+
+.stageHorse:global(.current-fragment) .horseCopyCol {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.horseIndexRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.horseNumber {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold-deep);
+}
+
+.horseIndexLine {
+  width: 56px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.horseLabel {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.horseArabicName {
+  margin: 26px 0 0;
+  width: 100%;
+  font-family: var(--font-ar);
+  font-size: 104px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0;
+  color: var(--carmine);
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+.horseRule {
+  margin: 30px 0 34px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    270deg,
+    var(--gold) 0%,
+    rgb(197 155 39 / 0.32) 72%,
+    transparent 100%
+  );
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.95s var(--ease-cinematic) 0.32s;
+}
+
+.stageHorse:global(.current-fragment) .horseRule {
+  transform: scaleX(1);
+}
+
+/* Nuancier visuel de la robe (sans description technique non vérifiée) */
+.coatSwatchRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.coatSwatchBar {
+  height: 14px;
+  width: 180px;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 2px rgb(255 255 255 / 0.3),
+    0 6px 18px -6px rgb(31 29 26 / 0.35);
+}
+
+.swatchDham {
+  background: linear-gradient(90deg, #0d0c0c 0%, #242220 55%, #0a0a0a 100%);
+  border: 1px solid rgb(197 155 39 / 0.5);
+}
+
+.swatchZrag {
+  background: linear-gradient(
+    90deg,
+    #80868d 0%,
+    #cfd4d9 35%,
+    #9fa5ac 65%,
+    #e7eaed 100%
+  );
+  border: 1px solid rgb(158 23 30 / 0.35);
+}
+
+.swatchBergui {
+  background: linear-gradient(90deg, #2d140a 0%, #6d3117 48%, #471d0d 100%);
+  border: 1px solid rgb(14 90 54 / 0.45);
+}
+
+.coatSwatchDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+/* ── ACTE 3 : Composition finale — Triptyque & signature culturelle ─────── */
+.stageTriptych {
+  z-index: 9;
+  padding: 120px 104px 72px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.985);
+  transition:
+    opacity 0.9s var(--ease-cinematic),
+    transform 1s var(--ease-cinematic),
+    filter 0.95s var(--ease-cinematic),
+    visibility 0s linear 0.9s;
+}
+
+.stageTriptych:global(.current-fragment) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  filter: none;
+  transition:
+    opacity 0.9s var(--ease-cinematic),
+    transform 1s var(--ease-cinematic),
+    filter 0.95s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+/* Lorsque la chute (clic 6) apparaît, le triptyque passe en arrière-plan feutré */
+.stageTriptych:global(.visible):not(:global(.current-fragment)) {
+  opacity: 0.13;
+  visibility: visible;
+  pointer-events: none;
+  transform: scale(0.95);
+  filter: blur(5px);
+  transition:
+    opacity 0.95s var(--ease-cinematic),
+    transform 1.05s var(--ease-cinematic),
+    filter 0.95s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.triptychGrid {
+  display: grid;
+  width: 100%;
+  max-width: 1640px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+}
+
+.triptychCard {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic);
+}
+
+.stageTriptych:global(.visible) .triptychCard {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stageTriptych:global(.visible) .triptychCard:nth-child(2) {
+  transition-delay: 0.14s;
+}
+
+.stageTriptych:global(.visible) .triptychCard:nth-child(3) {
+  transition-delay: 0.28s;
+}
+
+.triptychPhoto {
+  position: relative;
+  width: 100%;
+  height: 515px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1c1915;
+  box-shadow:
+    0 24px 52px -22px rgb(31 29 26 / 0.42),
+    0 0 0 1px rgb(197 155 39 / 0.28);
+}
+
+.triptychImg {
+  object-fit: cover;
+  transform: scale(1.06);
+  transition: transform 1.6s var(--ease-cinematic);
+}
+
+.stageTriptych:global(.visible) .triptychImg {
+  transform: scale(1);
+}
+
+.triptychCaption {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.triptychName {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--ink);
+  unicode-bidi: isolate;
+}
+
+.triptychUnderline {
+  width: 68px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.signatureBlock {
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1640px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease-smooth) 0.42s,
+    transform 0.95s var(--ease-cinematic) 0.42s;
+}
+
+.stageTriptych:global(.visible) .signatureBlock {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signatureRuleRow {
+  display: flex;
+  width: 100%;
+  max-width: 1040px;
+  align-items: center;
+  gap: 20px;
+}
+
+.signatureRule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(197 155 39 / 0.72));
+}
+
+.signatureRuleRight {
+  background: linear-gradient(270deg, transparent, rgb(197 155 39 / 0.72));
+}
+
+.signatureStar {
+  width: 24px;
+  height: 24px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.signatureProverb {
+  margin: 18px 0 0;
+  font-family: var(--font-ar);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--carmine);
+  text-align: center;
+  unicode-bidi: isolate;
+}
+
+/* ── ACTE 4 : La chute spectaculaire — « أولا خوي السوق » ──────────────── */
+.stageChute {
+  z-index: 12;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
+}
+
+.stageChute:global(.visible) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.chuteHalo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 72% 64% at 50% 50%,
+    rgb(251 248 241 / 0.94) 0%,
+    rgb(245 236 218 / 0.78) 54%,
+    rgb(236 223 198 / 0.42) 100%
+  );
+  pointer-events: none;
+}
+
+.chuteInner {
+  position: relative;
+  display: flex;
+  max-width: 1360px;
+  flex-direction: column;
+  align-items: center;
+  padding: 58px 84px;
+}
+
+.chuteEyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.stageChute:global(.visible) .chuteEyebrow {
+  animation: fadeRise 0.75s var(--ease-smooth) 0.12s both;
+}
+
+.chuteArabic {
+  margin: 28px 0 0;
+  font-family: var(--font-ar);
+  font-size: 124px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0;
+  color: var(--carmine);
+  text-shadow: 0 18px 44px rgb(158 23 30 / 0.16);
+  unicode-bidi: isolate;
+  opacity: 0;
+}
+
+.stageChute:global(.visible) .chuteArabic {
+  animation: chuteReveal 1.1s var(--ease-cinematic) 0.22s both;
+}
+
+.chuteDivider {
+  margin: 34px 0 38px;
+  display: flex;
+  width: 520px;
+  align-items: center;
+  gap: 18px;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.stageChute:global(.visible) .chuteDivider {
+  animation: drawCenter 0.95s var(--ease-cinematic) 0.56s both;
+}
+
+.chuteDividerLine {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.chuteDividerLineRight {
+  background: linear-gradient(270deg, transparent, var(--gold));
+}
+
+.chuteExplanation {
+  margin: 0;
+  max-width: 1120px;
+  font-family: var(--font-fr);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.44;
+  color: var(--ink);
+  text-wrap: balance;
+  opacity: 0;
+}
+
+.stageChute:global(.visible) .chuteExplanation {
+  animation: focusRise 1s var(--ease-cinematic) 0.78s both;
+}
+
+.chuteCoda {
+  margin: 40px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  opacity: 0;
+}
+
+.stageChute:global(.visible) .chuteCoda {
+  animation: fadeRise 0.85s var(--ease-smooth) 1.08s both;
+}
+
+/* ── Indicateur de rythme discret en bas de diapositive ─────────────────── */
+.stepDots {
+  position: absolute;
+  z-index: 16;
+  bottom: 48px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(150 114 24 / 0.28);
+  transition:
+    width 0.45s var(--ease-cinematic),
+    background-color 0.45s var(--ease-smooth);
+}
+
+/* Activation du point correspondant à chaque étape Reveal.js */
+.slide:not(:has([data-fragment-index="0"]:global(.visible))) .dot0,
+.slide:has([data-fragment-index="0"]:global(.current-fragment)) .dot1,
+.slide:has([data-fragment-index="1"]:global(.current-fragment)) .dot2,
+.slide:has([data-fragment-index="2"]:global(.current-fragment)) .dot3,
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .dot4,
+.slide:has([data-fragment-index="4"]:global(.current-fragment)) .dot5,
+.slide:has([data-fragment-index="5"]:global(.visible)) .dot6 {
+  width: 26px;
+  background: var(--carmine);
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes focusRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes drawCenter {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes clauseGlow {
+  0% {
+    color: var(--ink);
+    transform: translateY(0);
+    background: transparent;
+  }
+  38% {
+    color: var(--carmine);
+    transform: translateY(-4px);
+    background: rgb(197 155 39 / 0.14);
+  }
+  100% {
+    color: var(--ink);
+    transform: translateY(0);
+    background: transparent;
+  }
+}
+
+@keyframes clauseFinaleGlow {
+  0% {
+    color: var(--ink);
+    transform: translateY(0);
+    background: transparent;
+  }
+  42% {
+    color: var(--carmine-bright);
+    transform: translateY(-4px);
+    background: rgb(184 29 36 / 0.1);
+  }
+  100% {
+    color: var(--carmine);
+    transform: translateY(0);
+    background: transparent;
+  }
+}
+
+@keyframes chuteReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.14) translateY(16px);
+    filter: blur(12px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.99) translateY(0);
+    filter: none;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: none;
+  }
+}
+
+/* ── Accessibilité & mode impression (?print-pdf) ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .slide *,
+  .slide *::before,
+  .slide *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+:global(html.reveal-print) .stageIntro,
+:global(html.reveal-print) .stageProverb,
+:global(html.reveal-print) .stageHorse,
+:global(html.reveal-print) .proverbRibbon,
+:global(html.reveal-print) .stepDots {
+  display: none !important;
+}
+
+:global(html.reveal-print) .stageTriptych {
+  opacity: 0.2 !important;
+  visibility: visible !important;
+  filter: blur(3px) !important;
+}
+
+:global(html.reveal-print) .stageChute {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+:global(html.reveal-print) .stageChute * {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
