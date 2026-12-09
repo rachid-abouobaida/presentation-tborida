@@ -35,7 +35,7 @@ export const slides: SlideDefinition[] = [
   { id: "garde", title: "Page de garde", Component: TitleSlide },
   { id: "plan", title: "Plan", Component: ProgrammeSlide },
   { id: "origines", title: "Origines historiques", Component: OriginesSlide },
-  { id: "cheval", title: "Le cheval", Component: ChevalSlide },
+  { id: "cheval", title: "L’Arabe-Barbe", Component: ChevalSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
