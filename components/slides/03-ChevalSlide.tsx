@@ -45,16 +45,9 @@ function Portrait({
   return <Image src={src} alt={alt} fill sizes="34vw" className={`${styles.portrait} ${className ?? ""}`} />;
 }
 
-const backgroundProps = {
-  "data-background-image": "/images/background.jpeg",
-  "data-background-color": "#FAF8F5",
-  "data-background-size": "cover",
-  "data-background-position": "center",
-};
-
 export function HorseRevealSlide() {
   return (
-      <section id="cheval" className={styles.slide} {...backgroundProps}>
+      <section id="cheval" className={styles.slide}>
         <div className={styles.grain} aria-hidden="true" />
         <div className={styles.sceneOne}>
           <SceneHeader step="01" label="Le cheval · révélation" />
@@ -79,7 +72,7 @@ export function HorseRevealSlide() {
 
 export function HorseOriginsSlide() {
   return (
-      <section id="cheval-origines" className={styles.slide} {...backgroundProps}>
+      <section id="cheval-origines" className={styles.slide}>
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="02" label="Remonter aux origines" />
         <div className={styles.originQuestion}>
@@ -113,7 +106,7 @@ export function HorseOriginsSlide() {
 
 export function HorseCrossSlide() {
   return (
-      <section id="cheval-croisement" className={styles.slide} {...backgroundProps}>
+      <section id="cheval-croisement" className={styles.slide}>
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="03" label="Le croisement" />
         <div className={`${styles.parent} ${styles.parentLeft}`}>
@@ -143,7 +136,7 @@ export function HorseCrossSlide() {
 
 export function HorseCharacteristicsSlide() {
   return (
-      <section id="cheval-caracteristiques" className={styles.slide} {...backgroundProps}>
+      <section id="cheval-caracteristiques" className={styles.slide}>
         <div className={styles.grain} aria-hidden="true" />
         <SceneHeader step="04" label="Portrait d’une race" />
         <div className={styles.profileHorse}>
@@ -170,7 +163,7 @@ export function HorseCharacteristicsSlide() {
 
 export function HorseTbouridaSlide() {
   return (
-      <section id="cheval-tbourida" className={`${styles.slide} ${styles.finalSlide}`} {...backgroundProps}>
+      <section id="cheval-tbourida" className={`${styles.slide} ${styles.finalSlide}`}>
         <div className={styles.tbouridaPanel}>
           <Image src={tbourida} alt="Cavalier et cheval en tenue de Tbourida" fill sizes="44vw" className={styles.tbouridaBg} />
         </div>

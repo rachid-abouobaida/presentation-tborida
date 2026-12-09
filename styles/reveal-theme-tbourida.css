@@ -22,6 +22,10 @@
 /* ── Conteneur ─────────────────────────────────────────────────────────────── */
 .reveal-viewport {
   background-color: var(--tb-cream);
+  background-image: url("/images/background.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .reveal {

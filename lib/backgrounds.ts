@@ -1,7 +1,6 @@
 import type { StaticImageData } from "next/image";
 
-import bgCover from "@/public/images/bg-slide0.jpeg";
-import bgContent from "@/public/images/background.jpeg";
+import bgContent from "@/public/images/background.png";
 
 /**
  * Arrière-plans plein écran gérés par Reveal.js (`data-background-*`).
@@ -18,14 +17,7 @@ export type SlideBackgroundConfig = {
   position?: string;
 };
 
-/** Diapositive de garde : la khayma du moussem. */
-export const coverBackground: SlideBackgroundConfig = {
-  image: bgCover,
-  color: "#FAF8F5",
-  opacity: 0.92,
-};
-
-/** Toutes les diapositives de contenu. */
+/** Arrière-plan commun à toutes les diapositives, couverture comprise. */
 export const contentBackground: SlideBackgroundConfig = {
   image: bgContent,
   color: "#FAF8F5",

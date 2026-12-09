@@ -7,7 +7,6 @@ import GoldDivider from "@/components/ui/GoldDivider";
 import MoroccanStar from "@/components/ui/MoroccanStar";
 import { presentationMeta, type AcademicEntry } from "@/lib/presentation";
 
-import { coverBackground } from "@/lib/backgrounds";
 import logoEnsias from "@/public/images/Logo-ensias.jpg";
 import logoTheme from "@/public/images/logo.png";
 
@@ -139,7 +138,6 @@ export default function TitleSlide() {
   return (
     <Slide
       id="garde"
-      background={coverBackground}
       notes={
         <>
           Présentation : Rachid ABOUOBAIDA, filière SDSI. Introduire le thème du
