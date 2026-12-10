@@ -77,7 +77,7 @@ const CRITERIA: readonly CriterionItem[] = [
     id: "morphologie",
     fragmentIndex: 2,
     titleFr: "La morphologie",
-    termAr: "القياس",
+    termAr: "الڭدَّار",
     description:
       "Conformation recherchée : tête fine, oreilles courtes, dos court, poitrine développée et membres solides.",
     sideClass: styles.sideRight,
@@ -102,7 +102,7 @@ const CRITERIA: readonly CriterionItem[] = [
     id: "demarche",
     fragmentIndex: 3,
     titleFr: "La démarche et le rythme",
-    termAr: "الڭدَّار",
+    termAr: "النخوة",
     description:
       "Une démarche équilibrée, régulière et harmonieuse, adaptée à la pratique équestre.",
     sideClass: styles.sideLeft,
@@ -126,7 +126,7 @@ const CRITERIA: readonly CriterionItem[] = [
     id: "robe",
     fragmentIndex: 4,
     titleFr: "La robe",
-    termAr: "لون الفرس",
+    termAr: "الجلابة",
     description:
       "La couleur de la robe constitue également un critère d’appréciation pour les connaisseurs et les passionnés.",
     sideClass: styles.sideRight,
@@ -156,7 +156,7 @@ const CRITERIA: readonly CriterionItem[] = [
     id: "reputation",
     fragmentIndex: 5,
     titleFr: "La réputation",
-    termAr: "الصيت",
+    termAr: "الشنعة",
     description:
       "Un cheval reconnu pour ses qualités, sa lignée et éventuellement la qualité de sa descendance.",
     sideClass: styles.sideRight,
@@ -329,9 +329,9 @@ export default function CriteresValeurSlide() {
         <p>
           <strong>Clics 1 → 6 :</strong> Dévoiler progressivement les six
           critères d&apos;appréciation : le pedigree (عود ميّصل), le terroir
-          (المرڭد), la morphologie (القياس), la démarche et le rythme (الڭدَّار),
-          la robe (لون الفرس — sans détailler les couleurs ici) et la réputation
-          (الصيت).
+          (المرڭد), la morphologie (الڭدَّار), la démarche et le rythme (النخوة),
+          la robe (الجلابة — sans détailler les couleurs ici) et la réputation
+          (الشنعة).
         </p>
         <p>
           <strong>Clic 7 (transition) :</strong> Mettre en lumière le critère de
