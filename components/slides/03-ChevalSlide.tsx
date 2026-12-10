@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 
+import GoldDivider from "@/components/ui/GoldDivider";
 import arabBarb from "@/public/images/cheval-arabe-barbe-noir.png";
 import barb from "@/public/images/cheval-morrocan-barbe.png";
 import arabian from "@/public/images/cheval-arabe.png";
@@ -45,28 +47,123 @@ function Portrait({
   return <Image src={src} alt={alt} fill sizes="34vw" className={`${styles.portrait} ${className ?? ""}`} />;
 }
 
+const rolePoints = [
+  "Un partenaire indispensable du cavalier.",
+  "Puissance, endurance et réactivité.",
+  "Un acteur essentiel de la synchronisation et de la réussite collective de la Talqa.",
+];
+
+const breedPoints = [
+  "L’Arabe-Barbe associe robustesse, endurance et élégance.",
+  "Héritier de deux traditions équestres : arabe et barbe.",
+  "Des aptitudes particulièrement adaptées à la pratique de la Tbourida.",
+];
+
+const delay = (ms: number) => ({ "--tb-delay": `${ms}ms` }) as CSSProperties;
+
 export function HorseRevealSlide() {
   return (
-      <section id="cheval" className={styles.slide}>
-        <div className={styles.grain} aria-hidden="true" />
-        <div className={styles.sceneOne}>
-          <SceneHeader step="01" label="Le cheval · révélation" />
-          <div className={styles.heroGlow} aria-hidden="true" />
-          <div className={styles.heroHorse}>
-            <Image src={arabBarb} alt="Cheval Arabe-Barbe noir, vu de profil" fill priority sizes="58vw" className={styles.cutout} />
+    <section id="cheval" className={styles.slide}>
+      <div className={styles.grain} aria-hidden="true" />
+      <div className={styles.sceneOne}>
+        <SceneHeader step="01" label="Le cheval · premier acteur" />
+        <div
+          className={styles.heroGlow}
+          style={{ left: "44%" }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex h-full w-full items-center justify-evenly px-6">
+          <div className="flex w-[760px] shrink-0 flex-col justify-center font-serif">
+            <header>
+              <p
+                className="tb-rise text-[20px] font-bold uppercase tracking-[0.24em] text-emerald"
+                style={delay(200)}
+              >
+                Premier acteur de la Tbourida
+              </p>
+              <h1
+                className="tb-rise mt-2 text-[58px] font-bold leading-[1.06] text-carmine"
+                style={delay(350)}
+              >
+                Le cheval, au cœur de la Tbourida
+              </h1>
+              <p
+                className="tb-rise mt-3 text-[28px] font-bold leading-snug text-emerald"
+                style={delay(500)}
+              >
+                L&apos;Arabe-Barbe : une race emblématique
+              </p>
+              <GoldDivider className="mt-5" width={320} delay={620} />
+            </header>
+
+            <div className="mt-7 space-y-5">
+              <div
+                className="tb-rise border-l-[5px] border-carmine bg-white/85 px-7 py-5 shadow-sm"
+                style={delay(820)}
+              >
+                <h2 className="text-[28px] font-bold leading-tight text-emerald">
+                  Le rôle du cheval
+                </h2>
+                <ul className="mt-3 space-y-2 text-[22px] leading-snug text-ink">
+                  {rolePoints.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <span
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div
+                className="tb-rise border-l-[5px] border-emerald bg-white/85 px-7 py-5 shadow-sm"
+                style={delay(1150)}
+              >
+                <h2 className="text-[28px] font-bold leading-tight text-emerald">
+                  Une race particulièrement appréciée
+                </h2>
+                <ul className="mt-3 space-y-2 text-[22px] leading-snug text-ink">
+                  {breedPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-3">
+                      <span
+                        className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold"
+                        aria-hidden="true"
+                      />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
-          <div className={styles.heroTitle}>
-            <p className={styles.kicker}>Une silhouette, deux héritages</p>
-            <h1>L’Arabe-Barbe</h1>
-            <p className={styles.subtitle}>Deux héritages, une race emblématique</p>
+
+          <div
+            className={`${styles.heroHorse} shrink-0`}
+            style={{ position: "relative", top: "auto", right: "auto" }}
+          >
+            <Image
+              src={arabBarb}
+              alt="Cheval Arabe-Barbe noir, vu de profil"
+              fill
+              priority
+              sizes="58vw"
+              className={styles.cutout}
+            />
           </div>
-          <SourceNote />
-          <div className={styles.sceneIndex}>ÉLEVAGE ÉQUESTRE · MAROC</div>
         </div>
-        <aside className="notes">
-          Laisser quelques secondes au public pour observer la silhouette avant de poser la question de ses origines.
-        </aside>
-      </section>
+
+        <SourceNote />
+        <div className={styles.sceneIndex}>ÉLEVAGE ÉQUESTRE · MAROC</div>
+      </div>
+      <aside className="notes">
+        Présenter le cheval comme premier acteur de la Tbourida : son rôle
+        indispensable aux côtés du cavalier lors de la Talqa, puis les qualités
+        de la race Arabe-Barbe, héritière des traditions arabe et barbe.
+      </aside>
+    </section>
   );
 }
 
