@@ -8,8 +8,6 @@ import berguiMahrouqImg from "@/public/images/cheval-bergui-mahrouq.jpg";
 
 import styles from "./RobesChevalSlide.module.css";
 
-const FULL_PROVERB = "دهم مغلوق أولا زرڨ مشقوق أولا برڭي محروق أولا خوي السوق";
-
 type CoatEntry = {
   id: string;
   fragmentIndex: number;
@@ -241,9 +239,9 @@ export default function RobesChevalSlide() {
         </div>
       ))}
 
-      {/* ACTE 3 (fragment 4) — Composition finale : triptyque + signature */}
+      {/* ACTE 3 (fragment 4) — Finale unifiée : triptyque, signature & chute */}
       <div
-        className={`fragment custom ${styles.stage} ${styles.stageTriptych}`}
+        className={`fragment custom ${styles.stage} ${styles.stageFinale}`}
         data-fragment-index="4"
       >
         <div className={styles.triptychGrid}>
@@ -260,10 +258,11 @@ export default function RobesChevalSlide() {
                 />
               </div>
               <figcaption className={styles.triptychCaption}>
+                <span className={styles.triptychFrench}>{coat.frenchName}</span>
+                <span className={styles.triptychDot} aria-hidden="true" />
                 <span className={styles.triptychName} dir="rtl" lang="ar">
                   {coat.arabicName}
                 </span>
-                <span className={styles.triptychUnderline} aria-hidden="true" />
               </figcaption>
             </figure>
           ))}
@@ -278,43 +277,29 @@ export default function RobesChevalSlide() {
             />
           </div>
           <p className={styles.signatureProverb} dir="rtl" lang="ar">
-            {FULL_PROVERB}
+            <span>دهم مغلوق أولا زرڨ مشقوق أولا برڭي محروق</span>{" "}
+            <span className={styles.signatureChuteHighlight}>
+              أولا خوي السوق
+            </span>
           </p>
         </div>
-      </div>
 
-      {/* ACTE 4 (fragment 5) — La chute : أولا خوي السوق */}
-      <div
-        className={`fragment custom ${styles.stage} ${styles.stageChute}`}
-        data-fragment-index="5"
-      >
-        <div className={styles.chuteHalo} aria-hidden="true" />
-        <div className={styles.chuteInner}>
-          <p className={styles.chuteEyebrow}>
-            <span className={styles.diamond} aria-hidden="true" />
-            La chute du proverbe
-            <span className={styles.diamond} aria-hidden="true" />
-          </p>
+        <div className={styles.chutePanel}>
+          <div className={styles.chuteCopyCol}>
+            <p className={styles.chuteEyebrow}>
+              <span className={styles.diamond} aria-hidden="true" />
+              La chute du proverbe · L’exigence des connaisseurs
+            </p>
+            <p className={styles.chuteExplanation}>
+              «&nbsp;Si l&apos;on ne trouve pas le cheval recherché, mieux vaut
+              quitter le marché que choisir par défaut.&nbsp;»
+            </p>
+          </div>
+
+          <span className={styles.chuteSep} aria-hidden="true" />
 
           <p className={styles.chuteArabic} dir="rtl" lang="ar">
             أولا خوي السوق
-          </p>
-
-          <div className={styles.chuteDivider} aria-hidden="true">
-            <span className={styles.chuteDividerLine} />
-            <MoroccanStar className={styles.signatureStar} strokeWidth={4} />
-            <span
-              className={`${styles.chuteDividerLine} ${styles.chuteDividerLineRight}`}
-            />
-          </div>
-
-          <p className={styles.chuteExplanation}>
-            «&nbsp;Si l&apos;on ne trouve pas le cheval recherché, mieux vaut
-            quitter le marché que choisir par défaut.&nbsp;»
-          </p>
-
-          <p className={styles.chuteCoda}>
-            L’exigence des connaisseurs · L’esthétique du cheval de Tbourida
           </p>
         </div>
       </div>
@@ -327,7 +312,6 @@ export default function RobesChevalSlide() {
         <span className={`${styles.dot} ${styles.dot3}`} />
         <span className={`${styles.dot} ${styles.dot4}`} />
         <span className={`${styles.dot} ${styles.dot5}`} />
-        <span className={`${styles.dot} ${styles.dot6}`} />
       </div>
 
       <aside className="notes">
@@ -346,13 +330,11 @@ export default function RobesChevalSlide() {
           محروق.
         </p>
         <p>
-          <strong>Clic 5 :</strong> Réunir les trois chevaux face au public pour
-          ancrer la signature culturelle du dicton.
-        </p>
-        <p>
-          <strong>Clic 6 (chute) :</strong> Marquer un temps de silence puis
-          révéler « أولا خوي السوق » : si l&apos;on ne trouve pas le cheval
-          recherché, mieux vaut quitter le marché que choisir par défaut.
+          <strong>Clic 5 (finale unifiée) :</strong> Les trois chevaux se
+          réunissent en triptyque, le proverbe complet se signe puis la chute «
+          أولا خوي السوق » s’illumine avec sa signification : si l&apos;on ne
+          trouve pas le cheval recherché, mieux vaut quitter le marché que
+          choisir par défaut.
         </p>
       </aside>
     </section>

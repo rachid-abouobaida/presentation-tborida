@@ -801,45 +801,25 @@
   opacity: 0.8;
 }
 
-/* ── ACTE 3 : Composition finale — Triptyque & signature culturelle ─────── */
-.stageTriptych {
-  z-index: 9;
-  padding: 120px 104px 72px;
+/* ── ACTE 3 (Finale unifiée) : Triptyque, signature & chute orchestrés ──── */
+.stageFinale {
+  z-index: 10;
+  padding: 108px 104px 76px;
+  perspective: 1400px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(0.985);
   transition:
-    opacity 0.9s var(--ease-cinematic),
-    transform 1s var(--ease-cinematic),
-    filter 0.95s var(--ease-cinematic),
-    visibility 0s linear 0.9s;
+    opacity 0.8s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
 }
 
-.stageTriptych:global(.current-fragment) {
+.stageFinale:global(.visible) {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: scale(1);
-  filter: none;
   transition:
-    opacity 0.9s var(--ease-cinematic),
-    transform 1s var(--ease-cinematic),
-    filter 0.95s var(--ease-cinematic),
-    visibility 0s linear 0s;
-}
-
-/* Lorsque la chute (clic 6) apparaît, le triptyque passe en arrière-plan feutré */
-.stageTriptych:global(.visible):not(:global(.current-fragment)) {
-  opacity: 0.13;
-  visibility: visible;
-  pointer-events: none;
-  transform: scale(0.95);
-  filter: blur(5px);
-  transition:
-    opacity 0.95s var(--ease-cinematic),
-    transform 1.05s var(--ease-cinematic),
-    filter 0.95s var(--ease-cinematic),
+    opacity 0.85s var(--ease-cinematic),
     visibility 0s linear 0s;
 }
 
@@ -848,7 +828,7 @@
   width: 100%;
   max-width: 1640px;
   grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
+  gap: 44px;
 }
 
 .triptychCard {
@@ -857,87 +837,97 @@
   flex-direction: column;
   align-items: center;
   opacity: 0;
-  transform: translateY(32px);
+  transform: translateY(34px) scale(0.96);
   transition:
     opacity 0.85s var(--ease-cinematic),
     transform 0.95s var(--ease-cinematic);
 }
 
-.stageTriptych:global(.visible) .triptychCard {
+.stageFinale:global(.visible) .triptychCard {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-.stageTriptych:global(.visible) .triptychCard:nth-child(2) {
-  transition-delay: 0.14s;
+.stageFinale:global(.visible) .triptychCard:nth-child(2) {
+  transition-delay: 0.13s;
 }
 
-.stageTriptych:global(.visible) .triptychCard:nth-child(3) {
-  transition-delay: 0.28s;
+.stageFinale:global(.visible) .triptychCard:nth-child(3) {
+  transition-delay: 0.26s;
 }
 
 .triptychPhoto {
   position: relative;
   width: 100%;
-  height: 515px;
+  height: 388px;
   overflow: hidden;
   border-radius: 3px;
   background: #1c1915;
   box-shadow:
-    0 24px 52px -22px rgb(31 29 26 / 0.42),
-    0 0 0 1px rgb(197 155 39 / 0.28);
+    0 22px 48px -20px rgb(31 29 26 / 0.42),
+    0 0 0 1px rgb(197 155 39 / 0.32);
 }
 
 .triptychImg {
   object-fit: cover;
-  transform: scale(1.06);
+  transform: scale(1.07);
   transition: transform 1.6s var(--ease-cinematic);
 }
 
-.stageTriptych:global(.visible) .triptychImg {
+.stageFinale:global(.visible) .triptychImg {
   transform: scale(1);
 }
 
 .triptychCaption {
-  margin-top: 22px;
+  margin-top: 14px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 14px;
+}
+
+.triptychFrench {
+  font-family: var(--font-fr);
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.triptychDot {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
 .triptychName {
   margin: 0;
   font-family: var(--font-ar);
-  font-size: 46px;
+  font-size: 36px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: 0;
   color: var(--ink);
   unicode-bidi: isolate;
 }
 
-.triptychUnderline {
-  width: 68px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-
 .signatureBlock {
-  margin-top: 44px;
+  margin-top: 26px;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   max-width: 1640px;
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 0.9s var(--ease-smooth) 0.42s,
-    transform 0.95s var(--ease-cinematic) 0.42s;
+    opacity 0.85s var(--ease-smooth) 0.48s,
+    transform 0.9s var(--ease-cinematic) 0.48s;
 }
 
-.stageTriptych:global(.visible) .signatureBlock {
+.stageFinale:global(.visible) .signatureBlock {
   opacity: 1;
   transform: translateY(0);
 }
@@ -945,9 +935,14 @@
 .signatureRuleRow {
   display: flex;
   width: 100%;
-  max-width: 1040px;
+  max-width: 1080px;
   align-items: center;
   gap: 20px;
+  transform: scaleX(0);
+}
+
+.stageFinale:global(.visible) .signatureRuleRow {
+  animation: drawCenter 0.9s var(--ease-cinematic) 0.52s both;
 }
 
 .signatureRule {
@@ -961,161 +956,149 @@
 }
 
 .signatureStar {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   color: var(--gold);
   flex-shrink: 0;
 }
 
 .signatureProverb {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-ar);
-  font-size: 48px;
+  font-size: 42px;
   font-weight: 700;
-  line-height: 1.5;
+  line-height: 1.48;
   letter-spacing: 0;
-  color: var(--carmine);
+  color: rgb(31 29 26 / 0.76);
   text-align: center;
   unicode-bidi: isolate;
 }
 
-/* ── ACTE 4 : La chute spectaculaire — « أولا خوي السوق » ──────────────── */
-.stageChute {
-  z-index: 12;
-  text-align: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity 0.8s var(--ease-cinematic),
-    visibility 0s linear 0.8s;
-}
-
-.stageChute:global(.visible) {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition:
-    opacity 0.85s var(--ease-cinematic),
-    visibility 0s linear 0s;
-}
-
-.chuteHalo {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: radial-gradient(
-    ellipse 72% 64% at 50% 50%,
-    rgb(251 248 241 / 0.94) 0%,
-    rgb(245 236 218 / 0.72) 52%,
-    transparent 100%
-  );
-  pointer-events: none;
-}
-
-.chuteInner {
+.signatureChuteHighlight {
   position: relative;
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.stageFinale:global(.visible) .signatureChuteHighlight {
+  animation: chuteIgnition 1.1s var(--ease-cinematic) 0.98s both;
+}
+
+/* Panneau cérémoniel de la chute — apparaît en apothéose sous le proverbe */
+.chutePanel {
+  position: relative;
+  margin-top: 24px;
   display: flex;
-  max-width: 1360px;
-  flex-direction: column;
+  width: 100%;
+  max-width: 1540px;
   align-items: center;
-  padding: 58px 84px;
+  justify-content: space-between;
+  gap: 44px;
+  overflow: hidden;
+  padding: 28px 54px;
+  border: 1px solid rgb(197 155 39 / 0.55);
+  border-left: 4px solid var(--carmine);
+  border-right: 4px solid var(--carmine);
+  border-radius: 3px;
+  background: linear-gradient(
+    135deg,
+    rgb(255 253 248 / 0.94) 0%,
+    rgb(249 242 228 / 0.88) 100%
+  );
+  box-shadow: 0 26px 56px -26px rgb(31 29 26 / 0.38);
+  transform-origin: center bottom;
+  opacity: 0;
+}
+
+.stageFinale:global(.visible) .chutePanel {
+  animation: chutePanelLift 1s var(--ease-cinematic) 1.18s both;
+}
+
+/* Reflet doré diagonal qui balaye le panneau de la chute */
+.chutePanel::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 26%,
+    rgb(226 196 106 / 0.34) 48%,
+    rgb(255 255 255 / 0.48) 52%,
+    transparent 72%
+  );
+  transform: translateX(-125%);
+  pointer-events: none;
+  content: "";
+}
+
+.stageFinale:global(.visible) .chutePanel::after {
+  animation: panelGoldSheen 1.25s var(--ease-smooth) 1.55s both;
+}
+
+.chuteCopyCol {
+  flex: 1;
+  text-align: left;
 }
 
 .chuteEyebrow {
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: 20px;
+  gap: 12px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--emerald);
-  opacity: 0;
-  transform: translateY(14px);
 }
 
-.stageChute:global(.visible) .chuteEyebrow {
-  animation: fadeRise 0.75s var(--ease-smooth) 0.12s both;
+.chuteExplanation {
+  margin: 12px 0 0;
+  font-family: var(--font-fr);
+  font-size: 31px;
+  font-weight: 400;
+  line-height: 1.36;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.chuteSep {
+  width: 1.5px;
+  height: 92px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  transform: scaleY(0);
+}
+
+.stageFinale:global(.visible) .chuteSep {
+  animation: drawVertSep 0.75s var(--ease-cinematic) 1.4s both;
 }
 
 .chuteArabic {
-  margin: 28px 0 0;
+  margin: 0;
+  flex-shrink: 0;
   font-family: var(--font-ar);
-  font-size: 124px;
+  font-size: 68px;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.28;
   letter-spacing: 0;
   color: var(--carmine);
-  text-shadow: 0 18px 44px rgb(158 23 30 / 0.16);
+  text-shadow: 0 12px 30px rgb(158 23 30 / 0.16);
+  white-space: nowrap;
   unicode-bidi: isolate;
   opacity: 0;
 }
 
-.stageChute:global(.visible) .chuteArabic {
-  animation: chuteReveal 1.1s var(--ease-cinematic) 0.22s both;
-}
-
-.chuteDivider {
-  margin: 34px 0 38px;
-  display: flex;
-  width: 520px;
-  align-items: center;
-  gap: 18px;
-  transform: scaleX(0);
-  opacity: 0;
-}
-
-.stageChute:global(.visible) .chuteDivider {
-  animation: drawCenter 0.95s var(--ease-cinematic) 0.56s both;
-}
-
-.chuteDividerLine {
-  flex: 1;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--gold));
-}
-
-.chuteDividerLineRight {
-  background: linear-gradient(270deg, transparent, var(--gold));
-}
-
-.chuteExplanation {
-  margin: 0;
-  max-width: 1120px;
-  font-family: var(--font-fr);
-  font-size: 40px;
-  font-weight: 400;
-  line-height: 1.44;
-  color: var(--ink);
-  text-wrap: balance;
-  opacity: 0;
-}
-
-.stageChute:global(.visible) .chuteExplanation {
-  animation: focusRise 1s var(--ease-cinematic) 0.78s both;
-}
-
-.chuteCoda {
-  margin: 40px 0 0;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  opacity: 0;
-}
-
-.stageChute:global(.visible) .chuteCoda {
-  animation: fadeRise 0.85s var(--ease-smooth) 1.08s both;
+.stageFinale:global(.visible) .chuteArabic {
+  animation: chuteReveal 0.95s var(--ease-cinematic) 1.34s both;
 }
 
 /* ── Indicateur de rythme discret en bas de diapositive ─────────────────── */
 .stepDots {
   position: absolute;
   z-index: 16;
-  bottom: 48px;
+  bottom: 42px;
   left: 50%;
   display: flex;
   align-items: center;
@@ -1140,8 +1123,7 @@
 .slide:has([data-fragment-index="1"]:global(.current-fragment)) .dot2,
 .slide:has([data-fragment-index="2"]:global(.current-fragment)) .dot3,
 .slide:has([data-fragment-index="3"]:global(.current-fragment)) .dot4,
-.slide:has([data-fragment-index="4"]:global(.current-fragment)) .dot5,
-.slide:has([data-fragment-index="5"]:global(.visible)) .dot6 {
+.slide:has([data-fragment-index="4"]:global(.visible)) .dot5 {
   width: 26px;
   background: var(--carmine);
 }
@@ -1182,6 +1164,15 @@
   }
 }
 
+@keyframes drawVertSep {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @keyframes clauseGlow {
   0% {
     color: var(--ink);
@@ -1218,20 +1209,64 @@
   }
 }
 
-@keyframes chuteReveal {
+@keyframes chuteIgnition {
+  0% {
+    color: rgb(31 29 26 / 0.76);
+    background: transparent;
+    transform: translateY(0);
+  }
+  45% {
+    color: var(--carmine-bright);
+    background: rgb(197 155 39 / 0.22);
+    transform: translateY(-3px);
+  }
+  100% {
+    color: var(--carmine);
+    background: rgb(197 155 39 / 0.12);
+    transform: translateY(0);
+  }
+}
+
+@keyframes chutePanelLift {
   0% {
     opacity: 0;
-    transform: scale(1.14) translateY(16px);
-    filter: blur(12px);
+    transform: translateY(30px) rotateX(10deg) scale(0.96);
+    filter: blur(6px);
   }
   65% {
     opacity: 1;
-    transform: scale(0.99) translateY(0);
     filter: none;
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0) rotateX(0deg) scale(1);
+    filter: none;
+  }
+}
+
+@keyframes panelGoldSheen {
+  0% {
+    transform: translateX(-125%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes chuteReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) translateX(-16px);
+    filter: blur(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.99) translateX(0);
+    filter: none;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
     filter: none;
   }
 }
@@ -1256,19 +1291,18 @@
   display: none !important;
 }
 
-:global(html.reveal-print) .stageTriptych {
-  opacity: 0.2 !important;
-  visibility: visible !important;
-  filter: blur(3px) !important;
-}
-
-:global(html.reveal-print) .stageChute {
+:global(html.reveal-print) .stageFinale {
   opacity: 1 !important;
   visibility: visible !important;
 }
 
-:global(html.reveal-print) .stageChute * {
+:global(html.reveal-print) .stageFinale * {
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
+  animation: none !important;
+}
+
+:global(html.reveal-print) .chutePanel::after {
+  display: none !important;
 }
