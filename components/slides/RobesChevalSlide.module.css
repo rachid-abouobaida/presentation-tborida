@@ -642,17 +642,42 @@
   color: var(--emerald);
 }
 
-.horseArabicName {
-  margin: 26px 0 0;
+.horseTitleRow {
+  margin-top: 28px;
+  display: flex;
   width: 100%;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28px;
+}
+
+.horseArabicName {
+  margin: 0;
   font-family: var(--font-ar);
-  font-size: 104px;
+  font-size: 78px;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.3;
   letter-spacing: 0;
   color: var(--carmine);
-  text-align: right;
+  white-space: nowrap;
   unicode-bidi: isolate;
+}
+
+.horseTitleSep {
+  width: 1.5px;
+  height: 68px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+.horseFrenchName {
+  font-family: var(--font-fr);
+  font-size: 42px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
 .horseRule {

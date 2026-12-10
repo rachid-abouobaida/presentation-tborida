@@ -15,6 +15,7 @@ type CoatEntry = {
   number: string;
   roman: string;
   arabicName: string;
+  frenchName: string;
   alt: string;
   image: StaticImageData;
   viewportClass: string;
@@ -30,7 +31,8 @@ const COATS: readonly CoatEntry[] = [
     number: "01",
     roman: "I",
     arabicName: "دهم مغلوق",
-    alt: "Cheval de Tbourida à la robe دهم مغلوق",
+    frenchName: "Noir intense",
+    alt: "Cheval de Tbourida à la robe دهم مغلوق (Noir intense)",
     image: dhamMeghlouqImg,
     viewportClass: styles.photoPortrait,
     photoClass: styles.photoDham,
@@ -43,7 +45,8 @@ const COATS: readonly CoatEntry[] = [
     number: "02",
     roman: "II",
     arabicName: "زرڨ مشقوق",
-    alt: "Cheval de Tbourida à la robe زرڨ مشقوق",
+    frenchName: "Gris pommelé",
+    alt: "Cheval de Tbourida à la robe زرڨ مشقوق (Gris pommelé)",
     image: zragMechqouqImg,
     viewportClass: styles.photoSquare,
     photoClass: styles.photoZrag,
@@ -56,7 +59,8 @@ const COATS: readonly CoatEntry[] = [
     number: "03",
     roman: "III",
     arabicName: "برڭي محروق",
-    alt: "Cheval de Tbourida à la robe برڭي محروق",
+    frenchName: "Bai brûlé",
+    alt: "Cheval de Tbourida à la robe برڭي محروق (Bai brûlé)",
     image: berguiMahrouqImg,
     viewportClass: styles.photoPortrait,
     photoClass: styles.photoBergui,
@@ -192,9 +196,15 @@ export default function RobesChevalSlide() {
                 <span className={styles.horseLabel}>Robe {coat.roman}</span>
               </div>
 
-              <h2 className={styles.horseArabicName} dir="rtl" lang="ar">
-                {coat.arabicName}
-              </h2>
+              <div className={styles.horseTitleRow}>
+                <h2 className={styles.horseArabicName} dir="rtl" lang="ar">
+                  {coat.arabicName}
+                </h2>
+                <span className={styles.horseTitleSep} aria-hidden="true" />
+                <span className={styles.horseFrenchName}>
+                  {coat.frenchName}
+                </span>
+              </div>
 
               <div className={styles.horseRule} aria-hidden="true" />
 
