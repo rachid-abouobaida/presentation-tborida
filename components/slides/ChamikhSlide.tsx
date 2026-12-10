@@ -3,7 +3,7 @@ import MoroccanStar from "@/components/ui/MoroccanStar";
 import styles from "./ChamikhSlide.module.css";
 
 const SHORTS_ID = "xrqlxiM88y8";
-const SHORTS_EMBED_URL = `https://www.youtube-nocookie.com/embed/${SHORTS_ID}?rel=0&modestbranding=1`;
+const SHORTS_EMBED_URL = `https://www.youtube.com/embed/${SHORTS_ID}?autoplay=1&mute=1&loop=1&playlist=${SHORTS_ID}&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
 const SHORTS_WATCH_URL = `https://www.youtube.com/shorts/${SHORTS_ID}`;
 
 const STORY_FACTS = [
@@ -60,22 +60,22 @@ export default function ChamikhSlide() {
         <span className={styles.topRight}>Tbourida · Patrimoine vivant</span>
       </header>
 
-      {/* Lecteur YouTube Shorts 9:16 persistant (lancement manuel) */}
+      {/* Lecteur YouTube Shorts 9:16 persistant (lecture auto en boucle tant que le slide est affiché) */}
       <div className={styles.videoAnchor}>
         <div className={styles.videoAura} aria-hidden="true" />
         <div className={styles.videoFrame}>
           <iframe
             className={styles.videoIframe}
-            src={SHORTS_EMBED_URL}
+            data-src={SHORTS_EMBED_URL}
+            data-autoplay=""
             title="Chamikh — Un étalon qui ne passe pas inaperçu"
-            loading="lazy"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
         </div>
         <div className={styles.videoMeta}>
-          <span>Extrait vidéo · Lancement manuel</span>
+          <span>Extrait vidéo · Lecture en boucle</span>
           <a
             className={styles.videoLink}
             href={SHORTS_WATCH_URL}
@@ -236,10 +236,9 @@ export default function ChamikhSlide() {
 
       <aside className="notes">
         <p>
-          <strong>Séquence 1 (entrée) :</strong> Présenter Chamikh et lancer
-          manuellement la vidéo YouTube Shorts. Laisser le public observer son
-          allure. (Si le focus reste dans la vidéo après lecture, cliquer hors
-          du lecteur ou sur les flèches Reveal.js.)
+          <strong>Séquence 1 (entrée) :</strong> La vidéo YouTube Shorts démarre
+          automatiquement en boucle dès l’affichage du slide (et s’arrête en le
+          quittant). Laisser le public observer l’allure de Chamikh.
         </p>
         <p>
           <strong>Clic 1 — Son histoire :</strong> Rappeler les repères
