@@ -16,6 +16,7 @@ type CoatEntry = {
   roman: string;
   arabicName: string;
   frenchName: string;
+  description?: string;
   alt: string;
   image: StaticImageData;
   viewportClass: string;
@@ -31,8 +32,10 @@ const COATS: readonly CoatEntry[] = [
     number: "01",
     roman: "I",
     arabicName: "دهم مغلوق",
-    frenchName: "Noir intense",
-    alt: "Cheval de Tbourida à la robe دهم مغلوق (Noir intense)",
+    frenchName: "Noir profond",
+    description:
+      "Une robe très foncée, dense et homogène, qui conserve son noir profond même sous les rayons du soleil, avec peu ou pas de marques blanches visibles.",
+    alt: "Cheval de Tbourida à la robe دهم مغلوق (Noir profond)",
     image: dhamMeghlouqImg,
     viewportClass: styles.photoPortrait,
     photoClass: styles.photoDham,
@@ -197,16 +200,20 @@ export default function RobesChevalSlide() {
               </div>
 
               <div className={styles.horseTitleRow}>
-                <h2 className={styles.horseArabicName} dir="rtl" lang="ar">
-                  {coat.arabicName}
-                </h2>
-                <span className={styles.horseTitleSep} aria-hidden="true" />
                 <span className={styles.horseFrenchName}>
                   {coat.frenchName}
                 </span>
+                <span className={styles.horseTitleSep} aria-hidden="true" />
+                <h2 className={styles.horseArabicName} dir="rtl" lang="ar">
+                  {coat.arabicName}
+                </h2>
               </div>
 
               <div className={styles.horseRule} aria-hidden="true" />
+
+              {coat.description ? (
+                <p className={styles.horseDescription}>{coat.description}</p>
+              ) : null}
 
               <div className={styles.coatSwatchRow} aria-hidden="true">
                 <span className={styles.coatSwatchDot} />

@@ -647,7 +647,7 @@
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 28px;
 }
 
@@ -659,6 +659,7 @@
   line-height: 1.3;
   letter-spacing: 0;
   color: var(--carmine);
+  text-align: right;
   white-space: nowrap;
   unicode-bidi: isolate;
 }
@@ -677,6 +678,7 @@
   font-weight: 700;
   line-height: 1.15;
   color: var(--ink);
+  text-align: left;
   white-space: nowrap;
 }
 
@@ -699,7 +701,27 @@
   transform: scaleX(1);
 }
 
-/* Nuancier visuel de la robe (sans description technique non vérifiée) */
+.horseDescription {
+  margin: 0 0 32px;
+  width: 100%;
+  font-family: var(--font-fr);
+  font-size: 27px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.85s var(--ease-smooth) 0.28s,
+    transform 0.9s var(--ease-cinematic) 0.28s;
+}
+
+.stageHorse:global(.current-fragment) .horseDescription {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nuancier visuel de la robe */
 .coatSwatchRow {
   display: flex;
   width: 100%;
