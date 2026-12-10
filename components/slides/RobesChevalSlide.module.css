@@ -350,16 +350,22 @@
   animation: drawCenter 0.95s var(--ease-cinematic) 0.85s both;
 }
 
-/* Quand le proverbe apparaît (clic 1), la question s'élève en épigraphe */
+/* Quand le proverbe apparaît (clic 1), la question s'élève en épigraphe bien dégagée */
 .slide:has([data-fragment-index="0"]:global(.current-fragment)) .stageIntro {
-  transform: translateY(-235px) scale(0.72);
+  transform: translateY(-285px) scale(0.62);
   opacity: 0.78;
+}
+
+.slide:has([data-fragment-index="0"]:global(.current-fragment)) .introOrnament,
+.slide:has([data-fragment-index="0"]:global(.current-fragment)) .introFlourish {
+  opacity: 0 !important;
+  transition: opacity 0.5s var(--ease-smooth);
 }
 
 /* Dès la première robe (clic 2+), la question s'efface proprement */
 .slide:has([data-fragment-index="1"]:global(.visible)) .stageIntro {
   opacity: 0;
-  transform: translateY(-280px) scale(0.66);
+  transform: translateY(-320px) scale(0.58);
   filter: blur(4px);
   pointer-events: none;
 }
@@ -367,7 +373,8 @@
 /* ── ACTE 1 : Révélation du proverbe complet en arabe marocain ───────────── */
 .stageProverb {
   z-index: 6;
-  padding-top: 190px;
+  padding-top: 350px;
+  padding-bottom: 88px;
   text-align: center;
   opacity: 0;
   visibility: hidden;

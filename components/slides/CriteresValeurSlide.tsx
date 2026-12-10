@@ -102,7 +102,7 @@ const CRITERIA: readonly CriterionItem[] = [
     id: "demarche",
     fragmentIndex: 3,
     titleFr: "La démarche et le rythme",
-    termAr: "المشية",
+    termAr: "الڭدَّار",
     description:
       "Une démarche équilibrée, régulière et harmonieuse, adaptée à la pratique équestre.",
     sideClass: styles.sideLeft,
@@ -329,7 +329,7 @@ export default function CriteresValeurSlide() {
         <p>
           <strong>Clics 1 → 6 :</strong> Dévoiler progressivement les six
           critères d&apos;appréciation : le pedigree (عود ميّصل), le terroir
-          (المرڭد), la morphologie (القياس), la démarche et le rythme (المشية),
+          (المرڭد), la morphologie (القياس), la démarche et le rythme (الڭدَّار),
           la robe (لون الفرس — sans détailler les couleurs ici) et la réputation
           (الصيت).
         </p>
