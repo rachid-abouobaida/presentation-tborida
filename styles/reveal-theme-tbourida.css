@@ -34,6 +34,11 @@
   pointer-events: none;
 }
 
+/* Garantit le fond plein écran bg-slide0.jpeg sur toutes les diapositives de couverture et de séparation. */
+.reveal-viewport:has(section[data-background-image*="bg-slide0"].present)::before {
+  background-image: url("/images/bg-slide0.jpeg");
+}
+
 .reveal {
   position: relative;
   z-index: 1;

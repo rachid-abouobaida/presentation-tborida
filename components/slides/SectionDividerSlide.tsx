@@ -96,3 +96,96 @@ export function createSectionDividerSlide(step: PlanStep): ComponentType {
   StepSeparator.displayName = `SectionDividerSlide(${step.id})`;
   return StepSeparator;
 }
+
+type ActorDividerProps = {
+  id: string;
+  eyebrow: string;
+  title: string;
+  arabicTerm?: string;
+  contextLabel: string;
+  notes?: string;
+};
+
+const arabicFontStyle: CSSProperties = {
+  fontFamily:
+    '"Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Amiri", "Noto Sans Arabic", "DejaVu Sans", serif',
+  letterSpacing: 0,
+  unicodeBidi: "isolate",
+};
+
+/**
+ * Diapositive de séparation secondaire (même charte et fond `bg-slide0.jpeg`
+ * que `SectionDividerSlide`) pour annoncer un acteur clé au sein d'une étape.
+ */
+export function ActorDividerSlide({
+  id,
+  eyebrow,
+  title,
+  arabicTerm,
+  contextLabel,
+  notes,
+}: ActorDividerProps) {
+  return (
+    <Slide id={id} background={coverBackground} notes={notes}>
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(31_29_26/0.12)_0%,rgb(31_29_26/0.34)_100%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative flex h-full w-full items-center justify-center px-[160px] py-[120px]">
+        <div className="tb-fade relative flex min-h-[520px] w-full max-w-[1320px] flex-col items-center justify-center bg-white/88 px-[110px] py-[84px] text-center shadow-[0_24px_70px_-20px_rgb(31_29_26/0.55)] backdrop-blur-[3px]">
+          <SlideFrame inset={20} />
+
+          <p
+            className="tb-rise flex items-center gap-4 text-[24px] font-bold uppercase tracking-[0.32em] text-emerald"
+            style={delay(120)}
+          >
+            <span className="h-2 w-2 rotate-45 bg-carmine" />
+            {eyebrow}
+            <span className="h-2 w-2 rotate-45 bg-carmine" />
+          </p>
+
+          <h1
+            className="tb-rise mt-8 max-w-[1060px] text-balance text-[88px] font-bold leading-[1.08] tracking-[-0.01em] text-carmine"
+            style={delay(260)}
+          >
+            {title}
+          </h1>
+
+          {arabicTerm ? (
+            <p
+              className="tb-rise mt-4 text-[68px] font-bold leading-[1.3] text-emerald"
+              style={{ ...delay(380), ...arabicFontStyle }}
+              dir="rtl"
+              lang="ar"
+            >
+              {arabicTerm}
+            </p>
+          ) : null}
+
+          <GoldDivider className="mt-8" width={480} delay={500} />
+
+          <p
+            className="tb-fade mt-8 text-[21px] font-bold uppercase tracking-[0.24em] text-ink-soft/75"
+            style={delay(640)}
+          >
+            {contextLabel}
+          </p>
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
+export function CavalierDividerSlide() {
+  return (
+    <ActorDividerSlide
+      id="acteur-cavalier"
+      eyebrow="Deuxième acteur de la Tbourida"
+      title="Le cavalier"
+      arabicTerm="العلام"
+      contextLabel="II · Acteurs & composantes du patrimoine"
+      notes="Transition vers le deuxième acteur de la Tbourida : le cavalier (العلام), avant de présenter la sorba et son organisation collective."
+    />
+  );
+}

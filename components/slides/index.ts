@@ -25,7 +25,10 @@ import {
   WebographieInstitutions,
   WebographieUNESCO,
 } from "./12-WebographieSlides";
-import { createSectionDividerSlide } from "./SectionDividerSlide";
+import {
+  CavalierDividerSlide,
+  createSectionDividerSlide,
+} from "./SectionDividerSlide";
 
 const [stepOrigines, stepActeurs, stepPratique, stepPreservation] = planSteps;
 
@@ -68,6 +71,7 @@ export const slides: SlideDefinition[] = [
   { id: "chamikh", title: "Chamikh · Un cheval d’exception", Component: ChamikhSlide },
   { id: "criteres-valeur", title: "Les critères de valeur du cheval", Component: CriteresValeurSlide },
   { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
+  { id: "acteur-cavalier", title: "Deuxième acteur · Le cavalier (العلام)", Component: CavalierDividerSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
