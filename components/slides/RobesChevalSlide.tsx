@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
 
 import MoroccanStar from "@/components/ui/MoroccanStar";
@@ -16,7 +17,7 @@ type CoatEntry = {
   roman: string;
   arabicName: string;
   frenchName: string;
-  description?: string;
+  description?: ReactNode;
   alt: string;
   image: StaticImageData;
   viewportClass: string;
@@ -49,6 +50,17 @@ const COATS: readonly CoatEntry[] = [
     roman: "II",
     arabicName: "زرڨ مشقوق",
     frenchName: "Gris pommelé",
+    description: (
+      <>
+        Une robe grise aux reflets bleutés, appelée dans certaines régions
+        «&nbsp;
+        <span className={styles.inlineArabic} dir="rtl" lang="ar">
+          حجر الواد
+        </span>
+        &nbsp;». Avec l&apos;âge, elle peut progressivement s&apos;éclaircir
+        jusqu&apos;à devenir blanc grisâtre.
+      </>
+    ),
     alt: "Cheval de Tbourida à la robe زرڨ مشقوق (Gris pommelé)",
     image: zragMechqouqImg,
     viewportClass: styles.photoSquare,
@@ -63,6 +75,8 @@ const COATS: readonly CoatEntry[] = [
     roman: "III",
     arabicName: "برڭي محروق",
     frenchName: "Bai brûlé",
+    description:
+      "Une robe brun foncé aux reflets chauds, presque brûlés, contrastant avec une crinière, une queue et des extrémités d’un noir profond.",
     alt: "Cheval de Tbourida à la robe برڭي محروق (Bai brûlé)",
     image: berguiMahrouqImg,
     viewportClass: styles.photoPortrait,
