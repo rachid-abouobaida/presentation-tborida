@@ -11,6 +11,7 @@ import {
   HorseRevealSlide,
 } from "./03-ChevalSlide";
 import ChamikhSlide from "./ChamikhSlide";
+import CriteresValeurSlide from "./CriteresValeurSlide";
 import RobesChevalSlide from "./RobesChevalSlide";
 import SorbaSlide from "./04-SorbaSlide";
 import MoussemSlide from "./05-MoussemSlide";
@@ -65,6 +66,7 @@ export const slides: SlideDefinition[] = [
   { id: "cheval-croisement", title: "Le croisement Barbe et Arabe", Component: HorseCrossSlide },
   { id: "cheval-caracteristiques", title: "Les caractéristiques de l’Arabe-Barbe", Component: HorseCharacteristicsSlide },
   { id: "chamikh", title: "Chamikh · Un cheval d’exception", Component: ChamikhSlide },
+  { id: "criteres-valeur", title: "Les critères de valeur du cheval", Component: CriteresValeurSlide },
   { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },

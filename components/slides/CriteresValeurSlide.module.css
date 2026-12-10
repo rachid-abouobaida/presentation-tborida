@@ -1,0 +1,727 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Slide 10 — « Ce qui fait la valeur d’un cheval de Tbourida »
+ *  Styles 100 % isolés par CSS Module (aucune modification des styles globaux).
+ *  Constellation progressive autour du cheval pilotée par les fragments natifs
+ *  de Reveal.js (data-fragment-index="0" .. "6") + sélecteurs CSS :has().
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+.slide {
+  --ivory: #fbf8f1;
+  --sand: #f2e8d5;
+  --sand-deep: #e6d7bd;
+  --carmine: #9e171e;
+  --carmine-bright: #b81d24;
+  --emerald: #0e5a36;
+  --gold: #c59b27;
+  --gold-light: #e2c46a;
+  --gold-deep: #967218;
+  --ink: #1f1d1a;
+  --ink-soft: #4e473e;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-fr: "Times New Roman", Times, serif;
+  --font-ar: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Amiri",
+    "Noto Sans Arabic", "DejaVu Sans", serif;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(
+    ellipse 118% 96% at 50% 44%,
+    var(--ivory) 0%,
+    var(--sand) 58%,
+    var(--sand-deep) 100%
+  );
+  color: var(--ink);
+  font-family: var(--font-fr);
+}
+
+/* ── Ambiance patrimoniale : grain sable, lumière chaude, double cadre ──── */
+.grain {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sunGlow {
+  position: absolute;
+  z-index: 0;
+  top: -160px;
+  left: 50%;
+  width: 1180px;
+  height: 860px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(226 196 106 / 0.24) 0%,
+    rgb(197 155 39 / 0.09) 48%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.slide::before,
+.slide::after {
+  position: absolute;
+  z-index: 20;
+  inset: 28px;
+  border: 1px solid rgb(197 155 39 / 0.44);
+  content: "";
+  pointer-events: none;
+}
+
+.slide::after {
+  inset: 36px;
+  border-color: rgb(158 23 30 / 0.14);
+}
+
+/* ── En-tête éditorial centré ───────────────────────────────────────────── */
+.header {
+  position: absolute;
+  z-index: 12;
+  top: 52px;
+  left: 110px;
+  right: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--emerald);
+  opacity: 0;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--carmine);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 8px 0 0;
+  font-family: var(--font-fr);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--carmine);
+  opacity: 0;
+}
+
+.headerRule {
+  margin-top: 14px;
+  width: 300px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+:global(.reveal section.present) .eyebrow {
+  animation: fadeRise 0.8s var(--ease-smooth) 0.08s both;
+}
+
+:global(.reveal section.present) .title {
+  animation: focusRise 0.95s var(--ease-cinematic) 0.2s both;
+}
+
+:global(.reveal section.present) .headerRule {
+  animation: drawCenter 0.85s var(--ease-cinematic) 0.42s both;
+}
+
+/* ── Cheval majestueux au centre + anneaux dorés ────────────────────────── */
+.centerStage {
+  position: absolute;
+  z-index: 4;
+  top: 525px;
+  left: 960px;
+  width: 640px;
+  height: 640px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.horseHalo {
+  position: absolute;
+  z-index: 0;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgb(255 253 248 / 0.92) 0%,
+    rgb(226 196 106 / 0.24) 48%,
+    transparent 72%
+  );
+  opacity: 0;
+}
+
+.compassSvg {
+  position: absolute;
+  z-index: 1;
+  width: 610px;
+  height: 610px;
+  color: var(--gold);
+  opacity: 0;
+}
+
+.compassOuter {
+  transform-origin: 305px 305px;
+  animation: slowSpin 95s linear infinite;
+}
+
+.horseShadow {
+  position: absolute;
+  z-index: 2;
+  bottom: 34px;
+  width: 390px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(31 29 26 / 0.26) 0%,
+    rgb(31 29 26 / 0.09) 55%,
+    transparent 78%
+  );
+  filter: blur(6px);
+  opacity: 0;
+}
+
+.horseFigure {
+  position: relative;
+  z-index: 3;
+  width: 580px;
+  height: 580px;
+  opacity: 0;
+}
+
+.horseImg {
+  object-fit: contain;
+  filter: drop-shadow(0 24px 32px rgb(31 29 26 / 0.24));
+}
+
+:global(.reveal section.present) .horseHalo {
+  animation: fadeScale 1.1s var(--ease-cinematic) 0.15s both;
+}
+
+:global(.reveal section.present) .compassSvg {
+  animation: fadeScale 1.2s var(--ease-cinematic) 0.25s both;
+}
+
+:global(.reveal section.present) .horseShadow {
+  animation: fadeIn 1s var(--ease-smooth) 0.45s both;
+}
+
+:global(.reveal section.present) .horseFigure {
+  animation: horseReveal 1.25s var(--ease-cinematic) 0.25s both;
+}
+
+/* Sous-titre d'attente discret affiché avant le premier critère */
+.initialPrompt {
+  position: absolute;
+  z-index: 8;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition:
+    opacity 0.55s var(--ease-smooth),
+    transform 0.6s var(--ease-smooth);
+  pointer-events: none;
+}
+
+:global(.reveal section.present) .initialPrompt {
+  animation: fadeIn 0.9s var(--ease-smooth) 0.95s both;
+}
+
+.slide:has([data-fragment-index="0"]:global(.visible)) .initialPrompt {
+  opacity: 0 !important;
+  transform: translate(-50%, 10px);
+}
+
+/* ── Lignes fines SVG reliant chaque critère au cheval ──────────────────── */
+.leadersSvg {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.leaderGroup {
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-smooth);
+}
+
+.leaderPath {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition:
+    stroke-dashoffset 0.95s var(--ease-cinematic),
+    stroke 0.5s var(--ease-smooth),
+    stroke-width 0.5s var(--ease-smooth),
+    opacity 0.55s var(--ease-smooth);
+}
+
+.leaderRing {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  transition:
+    opacity 0.6s var(--ease-smooth) 0.35s,
+    transform 0.7s var(--ease-cinematic) 0.35s,
+    stroke 0.5s var(--ease-smooth);
+}
+
+.leaderDot {
+  fill: var(--carmine);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition:
+    opacity 0.5s var(--ease-smooth) 0.35s,
+    transform 0.65s var(--ease-cinematic) 0.35s;
+}
+
+/* Activation progressive de chaque ligne de repère selon son fragment */
+.slide:has([data-fragment-index="0"]:global(.visible)) .leader0,
+.slide:has([data-fragment-index="1"]:global(.visible)) .leader1,
+.slide:has([data-fragment-index="2"]:global(.visible)) .leader2,
+.slide:has([data-fragment-index="3"]:global(.visible)) .leader3,
+.slide:has([data-fragment-index="4"]:global(.visible)) .leader4,
+.slide:has([data-fragment-index="5"]:global(.visible)) .leader5 {
+  opacity: 1;
+}
+
+.slide:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderPath,
+.slide:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderPath,
+.slide:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderPath,
+.slide:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderPath,
+.slide:has([data-fragment-index="4"]:global(.visible)) .leader4 .leaderPath,
+.slide:has([data-fragment-index="5"]:global(.visible)) .leader5 .leaderPath {
+  stroke-dashoffset: 0;
+}
+
+.slide:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderRing,
+.slide:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderRing,
+.slide:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderRing,
+.slide:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderRing,
+.slide:has([data-fragment-index="4"]:global(.visible)) .leader4 .leaderRing,
+.slide:has([data-fragment-index="5"]:global(.visible)) .leader5 .leaderRing,
+.slide:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderDot,
+.slide:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderDot,
+.slide:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderDot,
+.slide:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderDot,
+.slide:has([data-fragment-index="4"]:global(.visible)) .leader4 .leaderDot,
+.slide:has([data-fragment-index="5"]:global(.visible)) .leader5 .leaderDot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Accent carmin sur la ligne du critère actuellement dévoilé */
+.slide:has([data-fragment-index="0"]:global(.current-fragment)) .leader0 .leaderPath,
+.slide:has([data-fragment-index="1"]:global(.current-fragment)) .leader1 .leaderPath,
+.slide:has([data-fragment-index="2"]:global(.current-fragment)) .leader2 .leaderPath,
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .leader3 .leaderPath,
+.slide:has([data-fragment-index="4"]:global(.current-fragment)) .leader4 .leaderPath,
+.slide:has([data-fragment-index="5"]:global(.current-fragment)) .leader5 .leaderPath,
+.slide:has([data-fragment-index="6"]:global(.visible)) .leader4 .leaderPath {
+  stroke: var(--carmine);
+  stroke-width: 2;
+}
+
+/* Lors de la transition finale (clic 7), les autres lignes s'adoucissent */
+.slide:has([data-fragment-index="6"]:global(.visible)) .leader0,
+.slide:has([data-fragment-index="6"]:global(.visible)) .leader1,
+.slide:has([data-fragment-index="6"]:global(.visible)) .leader2,
+.slide:has([data-fragment-index="6"]:global(.visible)) .leader3,
+.slide:has([data-fragment-index="6"]:global(.visible)) .leader5 {
+  opacity: 0.34;
+}
+
+/* ── Annotations des critères autour du cheval ──────────────────────────── */
+.criterion {
+  position: absolute;
+  z-index: 10;
+  width: 520px;
+  padding: 20px 26px 22px;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 253 248 / 0.88) 0%,
+    rgb(250 245 235 / 0.72) 100%
+  );
+  box-shadow:
+    0 16px 36px -24px rgb(31 29 26 / 0.28),
+    inset 0 0 0 1px rgb(197 155 39 / 0.26);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.75s var(--ease-cinematic),
+    transform 0.85s var(--ease-cinematic),
+    box-shadow 0.55s var(--ease-smooth),
+    border-color 0.55s var(--ease-smooth),
+    visibility 0s linear 0.75s;
+}
+
+.sideLeft {
+  left: 84px;
+  border-right: 3px solid var(--gold);
+  transform: translateX(-28px);
+}
+
+.sideRight {
+  right: 84px;
+  border-left: 3px solid var(--gold);
+  transform: translateX(28px);
+}
+
+.posTop {
+  top: 192px;
+}
+
+.posMid {
+  top: 420px;
+}
+
+.posBottom {
+  top: 652px;
+}
+
+.criterion:global(.visible) {
+  opacity: 0.94;
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    opacity 0.75s var(--ease-cinematic),
+    transform 0.85s var(--ease-cinematic),
+    box-shadow 0.55s var(--ease-smooth),
+    border-color 0.55s var(--ease-smooth),
+    visibility 0s linear 0s;
+}
+
+.criterion:global(.current-fragment) {
+  opacity: 1;
+  border-color: var(--carmine);
+  box-shadow:
+    0 20px 44px -22px rgb(158 23 30 / 0.28),
+    inset 0 0 0 1px rgb(197 155 39 / 0.5);
+}
+
+/* Lors de la phrase de transition (fragment 6), la robe reste en lumière */
+.slide:has([data-fragment-index="6"]:global(.visible))
+  .criterion:not(.criterionRobe) {
+  opacity: 0.44;
+}
+
+.slide:has([data-fragment-index="6"]:global(.visible)) .criterionRobe {
+  opacity: 1;
+  border-color: var(--carmine);
+  box-shadow:
+    0 22px 48px -18px rgb(158 23 30 / 0.34),
+    inset 0 0 0 1px rgb(197 155 39 / 0.72);
+}
+
+.criterionHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.iconBadge {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgb(197 155 39 / 0.52);
+  background: rgb(251 248 241 / 0.9);
+  color: var(--emerald);
+}
+
+.iconSvg {
+  width: 20px;
+  height: 20px;
+}
+
+.criterionTitles {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.criterionFr {
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--carmine);
+}
+
+.criterionAr {
+  font-family: var(--font-ar);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--emerald);
+  unicode-bidi: isolate;
+}
+
+.criterionDesc {
+  margin: 12px 0 0;
+  font-size: 21px;
+  line-height: 1.36;
+  color: var(--ink);
+}
+
+/* ── Bandeau de transition finale (fragment 6) ──────────────────────────── */
+.transitionBand {
+  position: absolute;
+  z-index: 14;
+  bottom: 72px;
+  left: 50%;
+  display: flex;
+  width: 100%;
+  max-width: 1320px;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 18px 46px;
+  border-top: 1px solid rgb(197 155 39 / 0.56);
+  border-bottom: 1px solid rgb(197 155 39 / 0.56);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 253 248 / 0.92) 14%,
+    rgb(255 253 248 / 0.92) 86%,
+    transparent
+  );
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    visibility 0s linear 0.85s;
+}
+
+.transitionBand:global(.visible) {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.9s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.transitionStar {
+  width: 20px;
+  height: 20px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.transitionText {
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 34px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--carmine);
+  text-align: center;
+}
+
+/* ── Indicateur de progression discret ──────────────────────────────────── */
+.stepDots {
+  position: absolute;
+  z-index: 16;
+  bottom: 42px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(150 114 24 / 0.28);
+  transition:
+    width 0.4s var(--ease-cinematic),
+    background-color 0.4s var(--ease-smooth);
+}
+
+.slide:not(:has([data-fragment-index="0"]:global(.visible))) .dot0,
+.slide:has([data-fragment-index="0"]:global(.current-fragment)) .dot1,
+.slide:has([data-fragment-index="1"]:global(.current-fragment)) .dot2,
+.slide:has([data-fragment-index="2"]:global(.current-fragment)) .dot3,
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .dot4,
+.slide:has([data-fragment-index="4"]:global(.current-fragment)) .dot5,
+.slide:has([data-fragment-index="5"]:global(.current-fragment)) .dot6,
+.slide:has([data-fragment-index="6"]:global(.visible)) .dot7 {
+  width: 24px;
+  background: var(--carmine);
+}
+
+/* ── Keyframes ───────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes focusRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes drawCenter {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes horseReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(16px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes slowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Accessibilité & mode impression (?print-pdf) ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .slide *,
+  .slide *::before,
+  .slide *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+:global(html.reveal-print) .initialPrompt,
+:global(html.reveal-print) .stepDots {
+  display: none !important;
+}
+
+:global(html.reveal-print) .criterion,
+:global(html.reveal-print) .transitionBand,
+:global(html.reveal-print) .leaderGroup,
+:global(html.reveal-print) .leaderRing,
+:global(html.reveal-print) .leaderDot {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+:global(html.reveal-print) .leaderPath {
+  stroke-dashoffset: 0 !important;
+}
+
+:global(html.reveal-print) .transitionBand {
+  transform: translateX(-50%) !important;
+}
