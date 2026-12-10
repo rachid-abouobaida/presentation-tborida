@@ -108,7 +108,7 @@ export function HorseCrossSlide() {
   return (
       <section id="cheval-croisement" className={styles.slide}>
         <div className={styles.grain} aria-hidden="true" />
-        <SceneHeader step="03" label="Le croisement" />
+        <SceneHeader step="02" label="Le croisement" />
         <div className={`${styles.parent} ${styles.parentLeft}`}>
           <div className={styles.parentPhoto}><Portrait src={barb} alt="Cheval Barbe" /></div>
           <p>Le Barbe</p>
@@ -138,7 +138,7 @@ export function HorseCharacteristicsSlide() {
   return (
       <section id="cheval-caracteristiques" className={styles.slide}>
         <div className={styles.grain} aria-hidden="true" />
-        <SceneHeader step="04" label="Portrait d’une race" />
+        <SceneHeader step="03" label="Portrait d’une race" />
         <div className={styles.profileHorse}>
           <Image src={arabBarb} alt="Cheval Arabe-Barbe noir" fill sizes="45vw" className={styles.cutout} />
           <span className={styles.profileRing} aria-hidden="true" />

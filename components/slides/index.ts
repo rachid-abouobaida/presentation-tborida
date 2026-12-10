@@ -8,7 +8,6 @@ import OriginesSlide from "./02-OriginesSlide";
 import {
   HorseCharacteristicsSlide,
   HorseCrossSlide,
-  HorseOriginsSlide,
   HorseRevealSlide,
 } from "./03-ChevalSlide";
 import RobesChevalSlide from "./RobesChevalSlide";
@@ -62,7 +61,6 @@ export const slides: SlideDefinition[] = [
     Component: ActeursDividerSlide,
   },
   { id: "cheval", title: "L’Arabe-Barbe · révélation", Component: HorseRevealSlide },
-  { id: "cheval-origines", title: "Les origines de l’Arabe-Barbe", Component: HorseOriginsSlide },
   { id: "cheval-croisement", title: "Le croisement Barbe et Arabe", Component: HorseCrossSlide },
   { id: "cheval-caracteristiques", title: "Les caractéristiques de l’Arabe-Barbe", Component: HorseCharacteristicsSlide },
   { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
