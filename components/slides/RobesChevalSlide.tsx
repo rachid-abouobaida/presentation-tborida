@@ -133,7 +133,8 @@ export default function RobesChevalSlide() {
           <span className={`${styles.ribbonClause} ${styles.ribbonClause3}`}>
             برڭي محروق
           </span>{" "}
-          <span className={styles.ribbonConj}>أولا خوي السوق</span>
+          <span className={styles.ribbonConj}>أولا</span>{" "}
+          <span className={styles.ribbonDots}>………</span>
         </p>
       </div>
 
@@ -170,8 +171,12 @@ export default function RobesChevalSlide() {
             <span className={`${styles.pClause} ${styles.pClause3}`}>
               برڭي محروق
             </span>{" "}
-            <span className={`${styles.pClause} ${styles.pClause4}`}>
-              أولا خوي السوق
+            <span className={styles.pConj}>أولا</span>{" "}
+            <span
+              className={`${styles.pClause} ${styles.pClause4} ${styles.pEllipsis}`}
+              aria-label="suite du dicton à compléter par le public"
+            >
+              ………
             </span>
           </p>
         </div>
@@ -239,51 +244,62 @@ export default function RobesChevalSlide() {
         </div>
       ))}
 
-      {/* ACTE 3 (fragment 4) — Finale unifiée : triptyque, signature & chute */}
+      {/* ACTE 3 (fragment 4) — Triptyque des 3 robes + proverbe, puis glissement vers le haut pour la chute (fragment 5) */}
       <div
         className={`fragment custom ${styles.stage} ${styles.stageFinale}`}
         data-fragment-index="4"
       >
-        <div className={styles.triptychGrid}>
-          {COATS.map((coat) => (
-            <figure key={coat.id} className={styles.triptychCard}>
-              <div className={styles.triptychPhoto}>
-                <Image
-                  src={coat.image}
-                  alt={coat.alt}
-                  fill
-                  sizes="540px"
-                  quality={80}
-                  className={`${styles.triptychImg} ${coat.photoClass}`}
-                />
-              </div>
-              <figcaption className={styles.triptychCaption}>
-                <span className={styles.triptychFrench}>{coat.frenchName}</span>
-                <span className={styles.triptychDot} aria-hidden="true" />
-                <span className={styles.triptychName} dir="rtl" lang="ar">
-                  {coat.arabicName}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        <div className={styles.signatureBlock}>
-          <div className={styles.signatureRuleRow} aria-hidden="true">
-            <span className={styles.signatureRule} />
-            <MoroccanStar className={styles.signatureStar} strokeWidth={4} />
-            <span
-              className={`${styles.signatureRule} ${styles.signatureRuleRight}`}
-            />
+        <div className={styles.triptychGroup}>
+          <div className={styles.triptychGrid}>
+            {COATS.map((coat) => (
+              <figure key={coat.id} className={styles.triptychCard}>
+                <div className={styles.triptychPhoto}>
+                  <Image
+                    src={coat.image}
+                    alt={coat.alt}
+                    fill
+                    sizes="540px"
+                    quality={80}
+                    className={`${styles.triptychImg} ${coat.photoClass}`}
+                  />
+                </div>
+                <figcaption className={styles.triptychCaption}>
+                  <span className={styles.triptychFrench}>
+                    {coat.frenchName}
+                  </span>
+                  <span className={styles.triptychDot} aria-hidden="true" />
+                  <span className={styles.triptychName} dir="rtl" lang="ar">
+                    {coat.arabicName}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-          <p className={styles.signatureProverb} dir="rtl" lang="ar">
-            <span>دهم مغلوق أولا زرڨ مشقوق أولا برڭي محروق</span>{" "}
-            <span className={styles.signatureChuteHighlight}>
-              أولا خوي السوق
-            </span>
-          </p>
-        </div>
 
+          <div className={styles.signatureBlock}>
+            <div className={styles.signatureRuleRow} aria-hidden="true">
+              <span className={styles.signatureRule} />
+              <MoroccanStar className={styles.signatureStar} strokeWidth={4} />
+              <span
+                className={`${styles.signatureRule} ${styles.signatureRuleRight}`}
+              />
+            </div>
+            <p className={styles.signatureProverb} dir="rtl" lang="ar">
+              <span>دهم مغلوق أولا زرڨ مشقوق أولا برڭي محروق أولا</span>{" "}
+              <span className={styles.signatureMask}>………</span>
+              <span className={styles.signatureChuteHighlight}>
+                خوي السوق
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* ACTE 4 (fragment 5) — La chute glisse en bas pendant que le triptyque monte */}
+      <div
+        className={`fragment custom ${styles.chuteDock}`}
+        data-fragment-index="5"
+      >
         <div className={styles.chutePanel}>
           <div className={styles.chuteCopyCol}>
             <p className={styles.chuteEyebrow}>
@@ -312,6 +328,7 @@ export default function RobesChevalSlide() {
         <span className={`${styles.dot} ${styles.dot3}`} />
         <span className={`${styles.dot} ${styles.dot4}`} />
         <span className={`${styles.dot} ${styles.dot5}`} />
+        <span className={`${styles.dot} ${styles.dot6}`} />
       </div>
 
       <aside className="notes">
@@ -320,9 +337,9 @@ export default function RobesChevalSlide() {
           des chevaux, que recherchent les connaisseurs ? »
         </p>
         <p>
-          <strong>Clic 1 :</strong> Révéler et lire lentement le dicton en
-          arabe marocain : « دهم مغلوق أولا زرڨ مشقوق أولا برڭي محروق أولا خوي
-          السوق ».
+          <strong>Clic 1 :</strong> Révéler le début du dicton en arabe
+          marocain : « دهم مغلوق أولا زرڨ مشقوق أولا برڭي محروق أولا ……… » et
+          laisser le public compléter la fin avant de poursuivre.
         </p>
         <p>
           <strong>Clics 2 → 4 :</strong> Faire découvrir chaque robe une à une
@@ -330,11 +347,14 @@ export default function RobesChevalSlide() {
           محروق.
         </p>
         <p>
-          <strong>Clic 5 (finale unifiée) :</strong> Les trois chevaux se
-          réunissent en triptyque, le proverbe complet se signe puis la chute «
-          أولا خوي السوق » s’illumine avec sa signification : si l&apos;on ne
-          trouve pas le cheval recherché, mieux vaut quitter le marché que
-          choisir par défaut.
+          <strong>Clic 5 :</strong> Réunir d’abord les trois chevaux en
+          triptyque avec le proverbe complet.
+        </p>
+        <p>
+          <strong>Clic 6 (chute) :</strong> Les trois photos glissent doucement
+          vers le haut en se réduisant légèrement pour laisser apparaître en bas
+          « أولا خوي السوق » et sa signification : si l&apos;on ne trouve pas le
+          cheval recherché, mieux vaut quitter le marché que choisir par défaut.
         </p>
       </aside>
     </section>
