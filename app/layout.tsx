@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   description:
     "Exposé académique interactif sur La Tbourida Marocaine et l'artisanat marocain — Module Skills in Moroccan Culture and Art, ENSIAS, Université Mohammed V de Rabat.",
   authors: [{ name: "Rachid ABOUOBAIDA" }],
+  icons: {
+    icon: [{ url: "/images/logo.png", type: "image/png" }],
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
 };
 
 export const viewport: Viewport = {
