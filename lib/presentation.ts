@@ -4,7 +4,7 @@
  * sans toucher au code des diapositives.
  */
 export const presentationMeta = {
-  title: "Le Moussem de Tbourida",
+  title: "La Tbourida Marocaine",
   titleAccent: "Art équestre & artisanat marocain",
   subtitle:
     "Patrimoine culturel immatériel de l'humanité (UNESCO, 2021) : la fantasia, ses rituels et les savoir-faire artisanaux qui la font vivre",
@@ -18,8 +18,8 @@ export const presentationMeta = {
     { label: "Étudiant", value: "Rachid ABOUOBAIDA" },
     {
       label: "Filière",
-      value: "SDSI",
-      detail: "Science des Données et Systèmes Intelligents",
+      value: "SDSI (TAM)",
+      detail: "",
     },
     { label: "Module", value: "Skills in Moroccan Culture and Art" },
     { label: "Encadré par", value: "Professeur I. AZZOUZI" },

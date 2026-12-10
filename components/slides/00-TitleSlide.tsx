@@ -10,6 +10,7 @@ import { coverBackground } from "@/lib/backgrounds";
 
 import logoEnsias from "@/public/images/Logo-ensias.jpg";
 import logoTheme from "@/public/images/logo.png";
+import tbouridaArt from "@/public/images/tbourida-art.png";
 
 /** Raccourci : délai d'animation d'entrée en ms. */
 const delay = (ms: number) => ({ "--tb-delay": `${ms}ms` }) as CSSProperties;
@@ -68,7 +69,7 @@ function Header() {
 
 /* ── Titre central ───────────────────────────────────────────────────────── */
 function TitleBlock() {
-  const { kicker, title, titleAccent, subtitle } = presentationMeta;
+  const { kicker, title, titleAccent } = presentationMeta;
   return (
     <div className="flex flex-1 flex-col items-center justify-center text-center">
       <p
@@ -81,27 +82,33 @@ function TitleBlock() {
       </p>
 
       <h1
-        className="tb-rise mt-8 text-[118px] font-bold leading-[1.02] tracking-[-0.01em] text-carmine"
+        className="tb-rise mt-5 text-[118px] font-bold leading-[1.02] tracking-[-0.01em] text-carmine"
         style={delay(300)}
       >
         {title}
       </h1>
 
       <h2
-        className="tb-rise mt-4 text-[54px] font-bold leading-tight text-emerald"
+        className="tb-rise mt-3 text-[54px] font-bold leading-tight text-emerald"
         style={delay(450)}
       >
         {titleAccent}
       </h2>
 
-      <GoldDivider className="mt-9" width={600} delay={650} />
+      <GoldDivider className="mt-6" width={600} delay={650} />
 
-      <p
-        className="tb-rise mt-8 max-w-[1180px] text-balance text-[29px] font-normal leading-[1.45] text-ink-soft"
+      <div
+        className="tb-rise mt-6 flex h-[200px] max-w-[1180px] items-center justify-center"
         style={delay(800)}
       >
-        {subtitle}
-      </p>
+        <Image
+          src={tbouridaArt}
+          alt="Peinture artistique — Cavaliers de Tbourida"
+          preload
+          className="h-full w-auto max-w-full rounded-sm border border-gold/50 object-contain shadow-[0_10px_28px_-10px_rgb(31_29_26/0.4)]"
+          sizes="360px"
+        />
+      </div>
     </div>
   );
 }
