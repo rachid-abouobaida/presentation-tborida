@@ -89,7 +89,8 @@ const COATS: readonly CoatEntry[] = [
 export default function RobesChevalSlide() {
   return (
     <section id="cheval-tbourida" className={styles.slide}>
-      {/* Ambiance patrimoniale : grain sable, lumière chaude et arche marocaine */}
+      {/* Ambiance patrimoniale : voile fondu sur les 4 côtés, grain sable, lumière chaude */}
+      <div className={styles.bgAtmosphere} aria-hidden="true" />
       <div className={styles.grain} aria-hidden="true" />
       <div className={styles.sunGlow} aria-hidden="true" />
       <div className={styles.archWatermark} aria-hidden="true">

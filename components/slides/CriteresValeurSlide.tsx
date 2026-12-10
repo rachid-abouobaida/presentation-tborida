@@ -181,7 +181,8 @@ const CRITERIA: readonly CriterionItem[] = [
 export default function CriteresValeurSlide() {
   return (
     <section id="criteres-valeur" className={styles.slide}>
-      {/* Ambiance patrimoniale : grain sable et lumière dorée */}
+      {/* Ambiance patrimoniale : voile fondu sur les 4 côtés, grain sable et lumière dorée */}
+      <div className={styles.bgAtmosphere} aria-hidden="true" />
       <div className={styles.grain} aria-hidden="true" />
       <div className={styles.sunGlow} aria-hidden="true" />
 
