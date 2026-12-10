@@ -447,6 +447,16 @@
   top: 652px;
 }
 
+/* Ajustement discret de la colonne droite pour accueillir le dicton de morphologie */
+.criterionMorphologie {
+  top: 162px;
+  padding: 15px 24px 14px;
+}
+
+.criterionRobe {
+  top: 454px;
+}
+
 .criterion:global(.visible) {
   opacity: 0.94;
   visibility: visible;
@@ -538,6 +548,40 @@
   font-size: 21px;
   line-height: 1.36;
   color: var(--ink);
+}
+
+.criterionProverbBox {
+  margin-top: 10px;
+  padding: 7px 14px 7px;
+  border-top: 1px solid rgb(197 155 39 / 0.44);
+  border-right: 2.5px solid var(--gold);
+  border-radius: 2px;
+  background: linear-gradient(
+    270deg,
+    rgb(197 155 39 / 0.12) 0%,
+    rgb(255 253 248 / 0.55) 100%
+  );
+}
+
+.criterionProverbNote {
+  display: block;
+  font-family: var(--font-fr);
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+}
+
+.criterionProverb {
+  margin: 3px 0 0;
+  font-family: var(--font-ar);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--carmine);
+  text-align: right;
+  unicode-bidi: isolate;
 }
 
 /* ── Bandeau de transition finale (fragment 6) ──────────────────────────── */

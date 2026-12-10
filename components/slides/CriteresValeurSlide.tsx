@@ -12,6 +12,7 @@ type CriterionItem = {
   titleFr: string;
   termAr: string;
   description: string;
+  proverbAr?: string;
   sideClass: string;
   posClass: string;
   extraClass?: string;
@@ -80,8 +81,10 @@ const CRITERIA: readonly CriterionItem[] = [
     termAr: "الڭدَّار",
     description:
       "Conformation recherchée : tête fine, oreilles courtes, dos court, poitrine développée et membres solides.",
+    proverbAr: "4 كبار و 3 صغار و الضهر ماكايردفش و العقدة على الحافر",
     sideClass: styles.sideRight,
     posClass: styles.posTop,
+    extraClass: styles.criterionMorphologie,
     leaderClass: styles.leader2,
     pathD: "M 1316 288 L 1188 288 L 1068 398",
     anchorX: 1068,
@@ -292,6 +295,16 @@ export default function CriteresValeurSlide() {
             </div>
           </div>
           <p className={styles.criterionDesc}>{item.description}</p>
+          {item.proverbAr ? (
+            <div className={styles.criterionProverbBox}>
+              <span className={styles.criterionProverbNote}>
+                Dicton traditionnel utilisé par les connaisseurs
+              </span>
+              <p className={styles.criterionProverb} dir="rtl" lang="ar">
+                «&nbsp;{item.proverbAr}&nbsp;»
+              </p>
+            </div>
+          ) : null}
         </article>
       ))}
 
