@@ -13,6 +13,7 @@ import {
 import ChamikhSlide from "./ChamikhSlide";
 import CriteresValeurSlide from "./CriteresValeurSlide";
 import RobesChevalSlide from "./RobesChevalSlide";
+import DeuxVisagesSorbaSlide from "./DeuxVisagesSorbaSlide";
 import SorbaSlide from "./04-SorbaSlide";
 import MoussemSlide from "./05-MoussemSlide";
 import ArtisanatSlide from "./06-ArtisanatSlide";
@@ -72,6 +73,7 @@ export const slides: SlideDefinition[] = [
   { id: "criteres-valeur", title: "Les critères de valeur du cheval", Component: CriteresValeurSlide },
   { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
   { id: "acteur-cavalier", title: "Deuxième acteur · Le cavalier (العلام)", Component: CavalierDividerSlide },
+  { id: "deux-visages-sorba", title: "Les deux visages de la Sorba", Component: DeuxVisagesSorbaSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
