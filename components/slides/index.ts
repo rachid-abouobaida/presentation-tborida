@@ -14,6 +14,12 @@ import ChamikhSlide from "./ChamikhSlide";
 import CriteresValeurSlide from "./CriteresValeurSlide";
 import RobesChevalSlide from "./RobesChevalSlide";
 import DeuxVisagesSorbaSlide from "./DeuxVisagesSorbaSlide";
+import {
+  EquipementArtisanatSlide,
+  EquipementCavalierSlide,
+  EquipementChevalSlide,
+  EquipementIntroSlide,
+} from "./EquipementSlides";
 import SorbaSlide from "./04-SorbaSlide";
 import MoussemSlide from "./05-MoussemSlide";
 import ArtisanatSlide from "./06-ArtisanatSlide";
@@ -76,6 +82,10 @@ export const slides: SlideDefinition[] = [
   { id: "acteur-cavalier", title: "Deuxième acteur · Le cavalier (العلام)", Component: CavalierDividerSlide },
   { id: "deux-visages-sorba", title: "Les deux visages de la Sorba", Component: DeuxVisagesSorbaSlide },
   { id: "composant-equipement", title: "Troisième composante · L’équipement traditionnel (العتاد)", Component: ActeursSorbaDividerSlide },
+  { id: "equipement-intro", title: "العتاد التقليدي · Introduction", Component: EquipementIntroSlide },
+  { id: "equipement-cheval", title: "عتاد الفرس · L’équipement du cheval", Component: EquipementChevalSlide },
+  { id: "equipement-cavalier", title: "عتاد الفارس · L’équipement du cavalier", Component: EquipementCavalierSlide },
+  { id: "equipement-artisanat", title: "Le savoir-faire artisanal", Component: EquipementArtisanatSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
