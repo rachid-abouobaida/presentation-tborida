@@ -193,13 +193,19 @@
   align-items: center;
 }
 
-/* ── ZONE GAUCHE — LE MOQADDEM ──────────────────────────────────────────── */
+/* ── ZONE GAUCHE — LE MOQADDEM (centré seul, puis glisse à gauche au clic 3) ── */
 .zoneMoqaddem {
   display: grid;
   height: 100%;
   grid-template-columns: 1fr 410px;
   align-items: center;
   gap: 32px;
+  transform: translateX(calc(50% + 24px));
+  transition: transform 1.05s var(--ease-cinematic);
+}
+
+.stageRoot:has([data-fragment-index="2"]:global(.visible)) .zoneMoqaddem {
+  transform: translateX(0);
 }
 
 .moqaddemEditorial {
@@ -523,6 +529,7 @@
 .stageRoot:has([data-fragment-index="2"]:global(.visible)) .centerSeam {
   transform: scaleY(1);
   opacity: 1;
+  transition-delay: 0.22s;
 }
 
 /* ── ZONE DROITE — LES ALLAM (SÉQUENCE 3, fragment 2) ───────────────────── */
@@ -534,11 +541,11 @@
   gap: 32px;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(52px);
+  transform: translateX(64px);
   transition:
-    opacity 0.9s var(--ease-cinematic),
-    transform 1.05s var(--ease-cinematic),
-    visibility 0s linear 0.9s;
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
 }
 
 .zoneAllam:global(.visible) {
@@ -546,8 +553,8 @@
   visibility: visible;
   transform: translateX(0);
   transition:
-    opacity 0.9s var(--ease-cinematic),
-    transform 1.05s var(--ease-cinematic),
+    opacity 0.9s var(--ease-cinematic) 0.22s,
+    transform 1.05s var(--ease-cinematic) 0.22s,
     visibility 0s linear 0s;
 }
 

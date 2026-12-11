@@ -10,15 +10,15 @@ import allamImg from "@/public/images/cavalier-allam.jpeg";
 import styles from "./DeuxVisagesSorbaSlide.module.css";
 
 const MOQADDEM_RESPONSIBILITIES = [
-  "Dirige la troupe.",
-  "Donne les consignes.",
-  "Assure la coordination collective.",
+  "Dirige et encadre la Sorba.",
+  "Donne les consignes et assure la coordination.",
+  "Veille à la discipline et à la cohésion de la troupe.",
 ] as const;
 
 const ALLAM_RESPONSIBILITIES = [
-  "Maîtrisent leurs chevaux.",
-  "Suivent les directives du Moqaddem.",
-  "Contribuent à la cohésion de la troupe.",
+  "Maîtrisent l'équitation et leur cheval.",
+  "Font preuve de courage et de discipline.",
+  "Respectent les consignes et contribuent à la réussite collective.",
 ] as const;
 
 export default function DeuxVisagesSorbaSlide() {
