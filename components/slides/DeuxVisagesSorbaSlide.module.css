@@ -196,8 +196,8 @@
   transition: transform 0.9s var(--ease-cinematic);
 }
 
-/* À l'apparition de la phrase de synthèse (clic 4), les deux blocs glissent légèrement vers le haut */
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .splitGrid {
+/* À l'apparition de la phrase de synthèse (clic 5), les deux blocs glissent légèrement vers le haut */
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .splitGrid {
   transform: translateY(-68px) scale(0.91);
 }
 
@@ -422,7 +422,7 @@
 }
 
 .stageRoot:has([data-fragment-index="1"]:global(.visible)) .moqaddemHalo,
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .photoHalo {
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .photoHalo {
   opacity: 1;
 }
 
@@ -447,8 +447,8 @@
   clip-path: inset(0 0 0 0);
 }
 
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .moqaddemPhotoFrame,
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .allamPhotoFrame {
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .moqaddemPhotoFrame,
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .allamPhotoFrame {
   box-shadow:
     0 28px 60px -18px rgb(197 155 39 / 0.42),
     0 0 0 1.5px rgb(197 155 39 / 0.85);
@@ -474,7 +474,7 @@
   filter: brightness(1) contrast(1.02);
 }
 
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .moqaddemImg {
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .moqaddemImg {
   transform: scale(1.05);
   filter: brightness(1.06) contrast(1.04);
 }
@@ -599,7 +599,7 @@
   transform: scale(1.01);
 }
 
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .allamImg {
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .allamImg {
   transform: scale(1);
   filter: brightness(1.06) contrast(1.04);
 }
@@ -610,8 +610,116 @@
   justify-content: center;
 }
 
+.allamArabicHeading {
+  font-size: 56px;
+  line-height: 1.16;
+}
+
+.allamFunction {
+  margin: 4px 0 0;
+  font-family: var(--font-fr);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--emerald);
+}
+
+.allamQuote {
+  margin-top: 6px;
+  font-size: 19px;
+  line-height: 1.28;
+}
+
 .allamRule {
+  margin: 12px 0 10px;
   background: linear-gradient(90deg, var(--emerald), var(--gold), transparent);
+}
+
+.allamRespLabel {
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.allamRespList {
+  gap: 7px;
+}
+
+.allamRespItem {
+  font-size: 19px;
+  line-height: 1.26;
+}
+
+.inlineArabic {
+  font-family: var(--font-ar);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  unicode-bidi: isolate;
+}
+
+.inlineArabicTag {
+  font-family: var(--font-ar);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  unicode-bidi: isolate;
+}
+
+/* Troisième grade — الركَّاب (fragment 3), sous العلَّام dans le bloc droit */
+.rakkabStep {
+  margin-top: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px);
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    visibility 0s linear 0.85s;
+}
+
+.rakkabStep:global(.visible) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.9s var(--ease-cinematic),
+    transform 1s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.rakkabDivider {
+  margin-bottom: 10px;
+  width: 240px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--gold), rgb(197 155 39 / 0.35), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.85s var(--ease-cinematic) 0.14s;
+}
+
+.rakkabStep:global(.visible) .rakkabDivider {
+  transform: scaleX(1);
+}
+
+.rakkabHeading {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0;
+  color: var(--carmine);
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+.rakkabRole {
+  margin: 4px 0 0;
+  font-family: var(--font-fr);
+  font-size: 19px;
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--ink-soft);
 }
 
 /* ── SÉQUENCE 4 (fragment 3) : Formule centrale au point de rencontre ───── */
@@ -735,7 +843,8 @@
 .stageRoot:has([data-fragment-index="0"]:global(.current-fragment)) .dot1,
 .stageRoot:has([data-fragment-index="1"]:global(.current-fragment)) .dot2,
 .stageRoot:has([data-fragment-index="2"]:global(.current-fragment)) .dot3,
-.stageRoot:has([data-fragment-index="3"]:global(.visible)) .dot4 {
+.stageRoot:has([data-fragment-index="3"]:global(.current-fragment)) .dot4,
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .dot5 {
   width: 24px;
   background: var(--carmine);
 }
@@ -812,6 +921,7 @@
 :global(html.reveal-print) .moqaddemArabicWrap,
 :global(html.reveal-print) .moqaddemDetails,
 :global(html.reveal-print) .zoneAllam,
+:global(html.reveal-print) .rakkabStep,
 :global(html.reveal-print) .stageSynthesis,
 :global(html.reveal-print) .centerSeam {
   opacity: 1 !important;

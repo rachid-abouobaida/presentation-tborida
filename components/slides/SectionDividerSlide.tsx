@@ -183,7 +183,7 @@ export function CavalierDividerSlide() {
       id="acteur-cavalier"
       eyebrow="Deuxième acteur de la Tbourida"
       title="Le cavalier"
-      arabicTerm="البَّاردي أو الركَّاب"
+      arabicTerm="الركَّاب ـ العلَّام ـ المْقدم "
       contextLabel="II · Acteurs & composantes du patrimoine"
       notes="Transition vers le deuxième acteur de la Tbourida : le cavalier (العلام), avant de présenter la sorba et son organisation collective."
     />

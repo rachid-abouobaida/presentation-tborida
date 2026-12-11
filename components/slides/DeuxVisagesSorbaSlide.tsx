@@ -16,9 +16,28 @@ const MOQADDEM_RESPONSIBILITIES = [
 ] as const;
 
 const ALLAM_RESPONSIBILITIES = [
-  "Maîtrisent l'équitation et leur cheval.",
-  "Font preuve de courage et de discipline.",
-  "Respectent les consignes et contribuent à la réussite collective.",
+  {
+    key: "machiakha",
+    content: (
+      <>
+        A reçu la{" "}
+        <span className={styles.inlineArabic} dir="rtl" lang="ar">
+          المشيخة
+        </span>{" "}
+        de son Moqaddem.
+      </>
+    ),
+  },
+  {
+    key: "transmission-nouveaux",
+    content:
+      "Accompagne les nouveaux cavaliers et leur transmet le savoir-faire.",
+  },
+  {
+    key: "transmission-traditions",
+    content:
+      "Contribue à la transmission des traditions et des pratiques de la Sorba.",
+  },
 ] as const;
 
 export default function DeuxVisagesSorbaSlide() {
@@ -34,19 +53,27 @@ export default function DeuxVisagesSorbaSlide() {
           </p>
           <p>
             <strong>Clic 1 — Entrée en scène :</strong> La photographie du
-            Moqaddem se dévoile progressivement avec le terme « المقدم ».
+            Moqaddem se dévoile progressivement avec le terme « المْقدم ».
           </p>
           <p>
             <strong>Clic 2 — Le chef d’orchestre :</strong> Déploiement complet
-            du Moqaddem et de ses trois responsabilités (dirige la troupe, donne
-            les consignes, assure la coordination collective).
+            du Moqaddem et de ses trois responsabilités (dirige et encadre la
+            Sorba, donne les consignes et assure la coordination, veille à la
+            discipline et à la cohésion).
           </p>
           <p>
-            <strong>Clic 3 — L’entrée des Allam :</strong> Arrivée des cavaliers
-            (« العلام ») depuis la droite, en complémentarité avec le Moqaddem.
+            <strong>Clic 3 — L’entrée du العلَّام :</strong> Présentation du
+            cavalier ayant reçu la المشيخة de son Moqaddem, chargé d’accompagner
+            les nouveaux cavaliers et de transmettre le savoir-faire.
           </p>
           <p>
-            <strong>Clic 4 — Synthèse finale :</strong> Mise en lumière des deux
+            <strong>Clic 4 — Le troisième grade, الركَّاب :</strong> Apparition
+            sous العلَّام du grade الركَّاب, qui exécute les consignes du
+            Moqaddem et participe à la prestation collective, complétant la
+            hiérarchie المْقدم → العلَّام → الركَّاب.
+          </p>
+          <p>
+            <strong>Clic 5 — Synthèse finale :</strong> Mise en lumière des deux
             photographies et apparition au point de rencontre de la formule :
             « La relation entre le Moqaddem et les cavaliers est essentielle à
             la réussite de la Sorba. »
@@ -63,7 +90,7 @@ export default function DeuxVisagesSorbaSlide() {
         {/* En-tête aligné sur la hiérarchie globale de la présentation */}
         <header className={styles.header}>
           <p className={styles.eyebrow}>II · Les composantes · Les acteurs</p>
-          <h1 className={styles.title}>Les deux visages de la Sorba</h1>
+          <h1 className={styles.title}>Les trois visages de la Sorba</h1>
           <GoldDivider className="mt-4" width={340} />
         </header>
 
@@ -88,13 +115,13 @@ export default function DeuxVisagesSorbaSlide() {
             {/* ZONE GAUCHE — LE MOQADDEM (dominante) */}
             <div className={styles.zoneMoqaddem}>
               <div className={styles.moqaddemEditorial}>
-                {/* SÉQUENCE 1 (fragment 0) — Révélation de المقدم */}
+                {/* SÉQUENCE 1 (fragment 0) — Révélation de المْقدم */}
                 <div
                   className={`fragment custom ${styles.moqaddemArabicWrap}`}
                   data-fragment-index="0"
                 >
                   <h2 className={styles.arabicHeading} dir="rtl" lang="ar">
-                    المقدم
+                    المْقدم
                   </h2>
                 </div>
 
@@ -141,7 +168,7 @@ export default function DeuxVisagesSorbaSlide() {
                   <span className={styles.photoTag}>
                     <span>Le Moqaddem</span>
                     <span dir="rtl" lang="ar">
-                      المقدم
+                      المْقدم
                     </span>
                   </span>
                 </div>
@@ -153,7 +180,7 @@ export default function DeuxVisagesSorbaSlide() {
               <span className={styles.centerSeam} />
             </div>
 
-            {/* ZONE DROITE — LES ALLAM (SÉQUENCE 3, fragment 2) */}
+            {/* ZONE DROITE — العلَّام & الركَّاب (SÉQUENCES 3 & 4, fragments 2 & 3) */}
             <div
               className={`fragment custom ${styles.zoneAllam}`}
               data-fragment-index="2"
@@ -163,7 +190,7 @@ export default function DeuxVisagesSorbaSlide() {
                 <div className={styles.allamPhotoFrame}>
                   <Image
                     src={allamImg}
-                    alt="Les Allam, cavaliers de la Sorba de Tbourida"
+                    alt="Les cavaliers de la Sorba de Tbourida : العلَّام et الركَّاب"
                     fill
                     sizes="440px"
                     quality={80}
@@ -171,46 +198,77 @@ export default function DeuxVisagesSorbaSlide() {
                   />
                   <div className={styles.photoBottomScrim} aria-hidden="true" />
                   <span className={styles.photoTag}>
-                    <span>Les Allam</span>
-                    <span dir="rtl" lang="ar">
-                      العلام
+                    <span>Les cavaliers</span>
+                    <span className={styles.inlineArabicTag} dir="rtl" lang="ar">
+                      العلَّام · الركَّاب
                     </span>
                   </span>
                 </div>
               </div>
 
               <div className={styles.allamEditorial}>
-                <h2 className={styles.arabicHeading} dir="rtl" lang="ar">
-                  العلام
+                <h2
+                  className={`${styles.arabicHeading} ${styles.allamArabicHeading}`}
+                  dir="rtl"
+                  lang="ar"
+                >
+                  العلَّام
                 </h2>
-                <p className={styles.roleTitle}>Les cavaliers de la Sorba</p>
-                <p className={styles.roleQuote}>
-                  «&nbsp;Ceux qui donnent vie à la prestation collective&nbsp;»
+                <p className={styles.allamFunction}>
+                  Le cavalier ayant reçu la reconnaissance traditionnelle (
+                  <span className={styles.inlineArabic} dir="rtl" lang="ar">
+                    المشيخة
+                  </span>
+                  ) de son Moqaddem.
+                </p>
+                <p className={`${styles.roleQuote} ${styles.allamQuote}`}>
+                  «&nbsp;Celui qui accompagne et transmet le savoir-faire aux
+                  autres cavaliers.&nbsp;»
                 </p>
                 <div
                   className={`${styles.roleRule} ${styles.allamRule}`}
                   aria-hidden="true"
                 />
-                <p className={styles.respLabel}>Leurs responsabilités&nbsp;:</p>
-                <ul className={styles.respList}>
+                <p className={`${styles.respLabel} ${styles.allamRespLabel}`}>
+                  Ses responsabilités&nbsp;:
+                </p>
+                <ul className={`${styles.respList} ${styles.allamRespList}`}>
                   {ALLAM_RESPONSIBILITIES.map((item) => (
-                    <li key={item} className={styles.respItem}>
+                    <li
+                      key={item.key}
+                      className={`${styles.respItem} ${styles.allamRespItem}`}
+                    >
                       <span
                         className={`${styles.respDiamond} ${styles.respDiamondEmerald}`}
                         aria-hidden="true"
                       />
-                      <span>{item}</span>
+                      <span>{item.content}</span>
                     </li>
                   ))}
                 </ul>
+
+                {/* TROISIÈME GRADE (fragment 3) — الركَّاب, directement sous العلَّام */}
+                <div
+                  className={`fragment custom ${styles.rakkabStep}`}
+                  data-fragment-index="3"
+                >
+                  <div className={styles.rakkabDivider} aria-hidden="true" />
+                  <h3 className={styles.rakkabHeading} dir="rtl" lang="ar">
+                    الركَّاب
+                  </h3>
+                  <p className={styles.rakkabRole}>
+                    «&nbsp;Exécute les consignes du Moqaddem et participe à la
+                    prestation collective.&nbsp;»
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* SÉQUENCE 4 (fragment 3) — Formule de synthèse au point de rencontre */}
+          {/* SÉQUENCE 5 (fragment 4) — Formule de synthèse au point de rencontre */}
           <div
             className={`fragment custom ${styles.stageSynthesis}`}
-            data-fragment-index="3"
+            data-fragment-index="4"
           >
             <div className={styles.synthesisRibbon}>
               <MoroccanStar className={styles.synthesisStar} strokeWidth={4} />
@@ -234,6 +292,7 @@ export default function DeuxVisagesSorbaSlide() {
           <span className={`${styles.dot} ${styles.dot2}`} />
           <span className={`${styles.dot} ${styles.dot3}`} />
           <span className={`${styles.dot} ${styles.dot4}`} />
+          <span className={`${styles.dot} ${styles.dot5}`} />
         </div>
       </div>
     </Slide>

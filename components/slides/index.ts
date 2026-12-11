@@ -80,7 +80,7 @@ export const slides: SlideDefinition[] = [
   { id: "criteres-valeur", title: "Les critères de valeur du cheval", Component: CriteresValeurSlide },
   { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
   { id: "acteur-cavalier", title: "Deuxième acteur · Le cavalier (العلام)", Component: CavalierDividerSlide },
-  { id: "deux-visages-sorba", title: "Les deux visages de la Sorba", Component: DeuxVisagesSorbaSlide },
+  { id: "deux-visages-sorba", title: "Les trois visages de la Sorba", Component: DeuxVisagesSorbaSlide },
   { id: "composant-equipement", title: "Troisième composante · L’équipement traditionnel (العتاد)", Component: ActeursSorbaDividerSlide },
   { id: "equipement-intro", title: "العتاد التقليدي · Introduction", Component: EquipementIntroSlide },
   { id: "equipement-cheval", title: "عتاد الفرس · L’équipement du cheval", Component: EquipementChevalSlide },
