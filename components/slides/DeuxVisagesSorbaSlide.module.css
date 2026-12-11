@@ -191,6 +191,14 @@
   width: 100%;
   grid-template-columns: 1fr 48px 1fr;
   align-items: center;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: transform 0.9s var(--ease-cinematic);
+}
+
+/* À l'apparition de la phrase de synthèse (clic 4), les deux blocs glissent légèrement vers le haut */
+.stageRoot:has([data-fragment-index="3"]:global(.visible)) .splitGrid {
+  transform: translateY(-68px) scale(0.91);
 }
 
 /* ── ZONE GAUCHE — LE MOQADDEM (centré seul, puis glisse à gauche au clic 3) ── */
@@ -687,12 +695,13 @@
 .synthesisText {
   margin: 0;
   font-family: var(--font-fr);
-  font-size: 38px;
+  font-size: 35px;
   font-weight: 700;
   font-style: italic;
-  line-height: 1.24;
+  line-height: 1.26;
   color: var(--carmine);
   text-align: center;
+  text-wrap: balance;
 }
 
 .synthesisAccent {
@@ -813,10 +822,14 @@
   clip-path: none !important;
 }
 
-:global(html.reveal-print) .stageRoot * {
+:global(html.reveal-print) .stageRoot *:not(.splitGrid):not(.stageSynthesis) {
   transform: none !important;
   filter: none !important;
   animation: none !important;
+}
+
+:global(html.reveal-print) .splitGrid {
+  transform: translateY(-68px) scale(0.91) !important;
 }
 
 :global(html.reveal-print) .stageSynthesis {

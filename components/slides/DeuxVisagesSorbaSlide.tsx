@@ -48,7 +48,8 @@ export default function DeuxVisagesSorbaSlide() {
           <p>
             <strong>Clic 4 — Synthèse finale :</strong> Mise en lumière des deux
             photographies et apparition au point de rencontre de la formule :
-            « Une direction, plusieurs cavaliers, une seule Sorba. »
+            « La relation entre le Moqaddem et les cavaliers est essentielle à
+            la réussite de la Sorba. »
           </p>
         </>
       }
@@ -214,8 +215,11 @@ export default function DeuxVisagesSorbaSlide() {
             <div className={styles.synthesisRibbon}>
               <MoroccanStar className={styles.synthesisStar} strokeWidth={4} />
               <p className={styles.synthesisText}>
-                «&nbsp;Une direction, plusieurs cavaliers,{" "}
-                <span className={styles.synthesisAccent}>une seule Sorba</span>
+                «&nbsp;La relation entre le Moqaddem et les cavaliers est
+                essentielle à{" "}
+                <span className={styles.synthesisAccent}>
+                  la réussite de la Sorba
+                </span>
                 .&nbsp;»
               </p>
               <MoroccanStar className={styles.synthesisStar} strokeWidth={4} />
