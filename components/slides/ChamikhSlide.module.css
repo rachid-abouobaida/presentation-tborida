@@ -195,7 +195,7 @@
   pointer-events: none;
 }
 
-/* Séquence 5 (question finale plein écran) : disparaît totalement */
+/* Séquence 4b (vidéo témoin) et 5 (question finale) : le Short disparaît */
 .slide:has([data-fragment-index="3"]:global(.visible)) .videoAnchor {
   transform: translate(-204px, -48%) scale(0.88);
   opacity: 0;
@@ -722,13 +722,52 @@
     visibility 0s linear 0.8s;
 }
 
-.stageReveal:global(.current-fragment) {
+.stageReveal:global(.visible) {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition:
     opacity 0.85s var(--ease-cinematic),
     visibility 0s linear 0s;
+}
+
+/* Quand la question finale (fragment 4) apparaît, le prix s'efface */
+.slide:has([data-fragment-index="4"]:global(.visible)) .stageReveal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.75s var(--ease-cinematic),
+    visibility 0s linear 0.75s;
+}
+
+.revealHeaderGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(0) scale(1);
+  transform-origin: center center;
+  transition: transform 0.95s var(--ease-cinematic);
+}
+
+/* Au clic suivant (fragment 3), le prix glisse vers le haut pour laisser place au témoignage */
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .revealHeaderGroup {
+  transform: translateY(-282px) scale(0.56);
+}
+
+.revealFooterGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.75s var(--ease-cinematic);
+}
+
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .revealFooterGroup {
+  opacity: 0;
+  transform: translateY(-28px);
+  pointer-events: none;
 }
 
 .revealHalo {
@@ -762,7 +801,7 @@
   pointer-events: none;
 }
 
-.stageReveal:global(.current-fragment) .revealGoldBloom {
+.stageReveal:global(.visible) .revealGoldBloom {
   animation: bloomIn 1.3s var(--ease-cinematic) 0.1s both;
 }
 
@@ -779,7 +818,7 @@
   opacity: 0;
 }
 
-.stageReveal:global(.current-fragment) .revealEyebrow {
+.stageReveal:global(.visible) .revealEyebrow {
   animation: fadeRise 0.8s var(--ease-smooth) 0.1s both;
 }
 
@@ -793,7 +832,7 @@
   opacity: 0;
 }
 
-.stageReveal:global(.current-fragment) .revealPriceWrap {
+.stageReveal:global(.visible) .revealPriceWrap {
   animation: priceZoomReveal 1.15s var(--ease-cinematic) 0.24s both;
 }
 
@@ -827,7 +866,7 @@
   opacity: 0;
 }
 
-.stageReveal:global(.current-fragment) .revealDivider {
+.stageReveal:global(.visible) .revealDivider {
   animation: drawCenter 0.95s var(--ease-cinematic) 0.62s both;
 }
 
@@ -859,8 +898,70 @@
   opacity: 0;
 }
 
-.stageReveal:global(.current-fragment) .revealAttribution {
+.stageReveal:global(.visible) .revealAttribution {
   animation: fadeRise 0.95s var(--ease-smooth) 0.85s both;
+}
+
+/* ── SÉQUENCE 4b (fragment 3) : Vidéo témoin crédible sous le prix ──────── */
+.stageProof {
+  position: absolute;
+  z-index: 13;
+  top: 286px;
+  right: 120px;
+  bottom: 90px;
+  left: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(44px) scale(0.96);
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
+}
+
+.stageProof:global(.current-fragment) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.85s var(--ease-cinematic) 0.2s,
+    transform 0.95s var(--ease-cinematic) 0.2s,
+    visibility 0s linear 0s;
+}
+
+.proofFrame {
+  position: relative;
+  width: 980px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #141210;
+  box-shadow:
+    0 34px 76px -24px rgb(31 29 26 / 0.52),
+    0 0 0 1px rgb(197 155 39 / 0.52);
+}
+
+.proofIframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.proofMeta {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
 }
 
 /* ── SÉQUENCE 5 (fragment 3) : Question d'ouverture vers la suite ──────── */
@@ -985,7 +1086,8 @@
 .slide:has([data-fragment-index="0"]:global(.current-fragment)) .dot1,
 .slide:has([data-fragment-index="1"]:global(.current-fragment)) .dot2,
 .slide:has([data-fragment-index="2"]:global(.current-fragment)) .dot3,
-.slide:has([data-fragment-index="3"]:global(.visible)) .dot4 {
+.slide:has([data-fragment-index="3"]:global(.current-fragment)) .dot4,
+.slide:has([data-fragment-index="4"]:global(.visible)) .dot5 {
   width: 26px;
   background: var(--carmine);
 }
@@ -1133,6 +1235,7 @@
 :global(html.reveal-print) .stageDiscovery,
 :global(html.reveal-print) .stageStory,
 :global(html.reveal-print) .stageGuess,
+:global(html.reveal-print) .stageProof,
 :global(html.reveal-print) .stageOpening,
 :global(html.reveal-print) .videoAnchor,
 :global(html.reveal-print) .stepDots {

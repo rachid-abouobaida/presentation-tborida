@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 import MoroccanStar from "@/components/ui/MoroccanStar";
 
 import styles from "./ChamikhSlide.module.css";
@@ -5,6 +9,12 @@ import styles from "./ChamikhSlide.module.css";
 const SHORTS_ID = "xrqlxiM88y8";
 const SHORTS_EMBED_URL = `https://www.youtube.com/embed/${SHORTS_ID}?autoplay=1&mute=1&loop=1&playlist=${SHORTS_ID}&playsinline=1&rel=0&modestbranding=1&enablejsapi=1`;
 const SHORTS_WATCH_URL = `https://www.youtube.com/shorts/${SHORTS_ID}`;
+
+const PROOF_ID = "bApI7HLABGU";
+const PROOF_START_SECONDS = 82; // 01:22
+const PROOF_END_SECONDS = 112; // 01:52
+const PROOF_EMBED_URL = `https://www.youtube.com/embed/${PROOF_ID}?start=${PROOF_START_SECONDS}&end=${PROOF_END_SECONDS}&autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
+const PROOF_WATCH_URL = `https://www.youtube.com/watch?v=${PROOF_ID}&t=${PROOF_START_SECONDS}s`;
 
 const STORY_FACTS = [
   {
@@ -27,8 +37,60 @@ const STORY_FACTS = [
 ] as const;
 
 export default function ChamikhSlide() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const proofStageRef = useRef<HTMLDivElement>(null);
+  const proofIframeRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const proofStage = proofStageRef.current;
+    const iframe = proofIframeRef.current;
+    if (!section || !proofStage || !iframe) return;
+
+    let playing = false;
+
+    const syncProofVideo = () => {
+      const shouldPlay =
+        section.classList.contains("present") &&
+        proofStage.classList.contains("current-fragment");
+
+      if (shouldPlay && !playing) {
+        playing = true;
+        iframe.src = PROOF_EMBED_URL;
+      } else if (!shouldPlay && playing) {
+        playing = false;
+        try {
+          iframe.contentWindow?.postMessage(
+            '{"event":"command","func":"pauseVideo","args":""}',
+            "*"
+          );
+        } catch {
+          /* Ignore cross-origin postMessage errors if iframe is unloaded. */
+        }
+        iframe.setAttribute("src", "about:blank");
+        iframe.removeAttribute("src");
+      }
+    };
+
+    const observer = new MutationObserver(syncProofVideo);
+    observer.observe(section, { attributes: true, attributeFilter: ["class"] });
+    observer.observe(proofStage, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    syncProofVideo();
+
+    return () => {
+      observer.disconnect();
+      if (playing) {
+        iframe.setAttribute("src", "about:blank");
+        iframe.removeAttribute("src");
+      }
+    };
+  }, []);
+
   return (
-    <section id="chamikh" className={styles.slide}>
+    <section id="chamikh" ref={sectionRef} className={styles.slide}>
       {/* Ambiance patrimoniale : voile fondu sur les 4 côtés, grain sable, lumière chaude */}
       <div className={styles.bgAtmosphere} aria-hidden="true" />
       <div className={styles.grain} aria-hidden="true" />
@@ -169,7 +231,7 @@ export default function ChamikhSlide() {
         </div>
       </div>
 
-      {/* SÉQUENCE 4 (fragment 2) — La révélation du prix : 750 000 MAD */}
+      {/* SÉQUENCE 4 (fragment 2) — La révélation du prix : 750 000 MAD, puis glisse en haut au clic suivant */}
       <div
         className={`fragment custom ${styles.stageReveal}`}
         data-fragment-index="2"
@@ -177,32 +239,67 @@ export default function ChamikhSlide() {
         <div className={styles.revealHalo} aria-hidden="true" />
         <div className={styles.revealGoldBloom} aria-hidden="true" />
 
-        <p className={styles.revealEyebrow}>
-          <span className={styles.diamond} aria-hidden="true" />
-          Valeur annoncée pour Chamikh
-          <span className={styles.diamond} aria-hidden="true" />
-        </p>
+        <div className={styles.revealHeaderGroup}>
+          <p className={styles.revealEyebrow}>
+            <span className={styles.diamond} aria-hidden="true" />
+            Valeur annoncée pour Chamikh
+            <span className={styles.diamond} aria-hidden="true" />
+          </p>
 
-        <div className={styles.revealPriceWrap}>
-          <span className={styles.revealAmount}>750&nbsp;000</span>
-          <span className={styles.revealCurrency}>MAD</span>
+          <div className={styles.revealPriceWrap}>
+            <span className={styles.revealAmount}>750&nbsp;000</span>
+            <span className={styles.revealCurrency}>MAD</span>
+          </div>
         </div>
 
-        <div className={styles.revealDivider} aria-hidden="true">
-          <span className={styles.dividerLine} />
-          <MoroccanStar className={styles.dividerStar} strokeWidth={4} />
-          <span className={`${styles.dividerLine} ${styles.dividerLineRight}`} />
-        </div>
+        <div className={styles.revealFooterGroup}>
+          <div className={styles.revealDivider} aria-hidden="true">
+            <span className={styles.dividerLine} />
+            <MoroccanStar className={styles.dividerStar} strokeWidth={4} />
+            <span
+              className={`${styles.dividerLine} ${styles.dividerLineRight}`}
+            />
+          </div>
 
-        <p className={styles.revealAttribution}>
-          Montant annoncé pour Chamikh dans les informations communiquées.
-        </p>
+          <p className={styles.revealAttribution}>
+            Montant annoncé pour Chamikh dans les informations communiquées.
+          </p>
+        </div>
       </div>
 
-      {/* SÉQUENCE 5 (fragment 3) — Question d'ouverture vers la suite */}
+      {/* SÉQUENCE 4b (fragment 3) — Témoignage vidéo (01:22 → 01:52) sous le prix */}
+      <div
+        ref={proofStageRef}
+        className={`fragment custom ${styles.stageProof}`}
+        data-fragment-index="3"
+      >
+        <div className={styles.proofFrame}>
+          <iframe
+            ref={proofIframeRef}
+            className={styles.proofIframe}
+            title="Témoignage sur la valeur de Chamikh (01:22 à 01:52)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+        <div className={styles.proofMeta}>
+          <span>Témoignage · Extrait 01:22 – 01:52</span>
+          <a
+            className={styles.videoLink}
+            href={PROOF_WATCH_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ouvrir sur YouTube ↗
+          </a>
+        </div>
+      </div>
+
+      {/* SÉQUENCE 5 (fragment 4) — Question d'ouverture vers la suite */}
       <div
         className={`fragment custom ${styles.stageOpening}`}
-        data-fragment-index="3"
+        data-fragment-index="4"
       >
         <div className={styles.openingOrnament} aria-hidden="true">
           <span className={styles.openingLine} />
@@ -233,6 +330,7 @@ export default function ChamikhSlide() {
         <span className={`${styles.dot} ${styles.dot2}`} />
         <span className={`${styles.dot} ${styles.dot3}`} />
         <span className={`${styles.dot} ${styles.dot4}`} />
+        <span className={`${styles.dot} ${styles.dot5}`} />
       </div>
 
       <aside className="notes">
@@ -259,7 +357,13 @@ export default function ChamikhSlide() {
           réagir la salle quelques secondes.
         </p>
         <p>
-          <strong>Clic 4 — Transition :</strong> Lire la question d’ouverture
+          <strong>Clic 4 — Témoignage vidéo (01:22 → 01:52) :</strong> Le prix
+          glisse vers le haut et la séquence YouTube d’un témoin du domaine
+          démarre automatiquement de 1:22 à 1:52 pour appuyer la crédibilité du
+          montant annoncé.
+        </p>
+        <p>
+          <strong>Clic 5 — Transition :</strong> Lire la question d’ouverture
           sans y répondre : « Mais qu&apos;est-ce qui fait qu&apos;un cheval
           peut atteindre une telle valeur ? » puis passer au slide suivant.
         </p>
