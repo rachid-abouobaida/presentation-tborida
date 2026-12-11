@@ -75,7 +75,7 @@ export const slides: SlideDefinition[] = [
   { id: "cheval-tbourida", title: "Les robes recherchées", Component: RobesChevalSlide },
   { id: "acteur-cavalier", title: "Deuxième acteur · Le cavalier (العلام)", Component: CavalierDividerSlide },
   { id: "deux-visages-sorba", title: "Les deux visages de la Sorba", Component: DeuxVisagesSorbaSlide },
-  { id: "composantes-acteurs-sorba", title: "II · Les composantes · Les acteurs de la Sorba", Component: ActeursSorbaDividerSlide },
+  { id: "composant-equipement", title: "Troisième composante · L’équipement traditionnel (العتاد)", Component: ActeursSorbaDividerSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "moussem", title: "Le moussem", Component: MoussemSlide },
   { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
