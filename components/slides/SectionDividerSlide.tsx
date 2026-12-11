@@ -189,3 +189,49 @@ export function CavalierDividerSlide() {
     />
   );
 }
+
+export function ActeursSorbaDividerSlide() {
+  return (
+    <Slide
+      id="composantes-acteurs-sorba"
+      background={coverBackground}
+      notes="Transition vers la sous-partie II · Les composantes de la Tbourida : les acteurs de la Sorba."
+    >
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(31_29_26/0.12)_0%,rgb(31_29_26/0.34)_100%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative flex h-full w-full items-center justify-center px-[160px] py-[120px]">
+        <div className="tb-fade relative flex min-h-[520px] w-full max-w-[1320px] flex-col items-center justify-center bg-white/88 px-[110px] py-[84px] text-center shadow-[0_24px_70px_-20px_rgb(31_29_26/0.55)] backdrop-blur-[3px]">
+          <SlideFrame inset={20} />
+
+          <p
+            className="tb-rise flex items-center gap-4 text-[24px] font-bold uppercase tracking-[0.32em] text-emerald"
+            style={delay(120)}
+          >
+            <span className="h-2 w-2 rotate-45 bg-carmine" />
+            II
+            <span className="h-2 w-2 rotate-45 bg-carmine" />
+          </p>
+
+          <h1
+            className="tb-rise mt-8 max-w-[1060px] text-balance text-[84px] font-bold leading-[1.08] tracking-[-0.01em] text-carmine"
+            style={delay(260)}
+          >
+            Les composantes de la Tbourida
+          </h1>
+
+          <GoldDivider className="mt-10" width={480} delay={440} />
+
+          <p
+            className="tb-rise mt-9 text-[34px] font-bold leading-snug tracking-[0.06em] text-emerald"
+            style={delay(580)}
+          >
+            Les acteurs de la Sorba
+          </p>
+        </div>
+      </div>
+    </Slide>
+  );
+}
