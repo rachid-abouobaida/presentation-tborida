@@ -320,6 +320,20 @@ export default function RobesChevalSlide() {
         </div>
       </div>
 
+      {/* Précision permanente et discrète en bas du slide */}
+      <p className={styles.precisionNote} role="note">
+        <span className={styles.precisionDot} aria-hidden="true" />
+        <span>
+          <em>À noter :</em> la robe (
+          <span className={styles.precisionArabic} dir="rtl" lang="ar">
+            الجلابة
+          </span>
+          ) n’est que la cerise sur le gâteau — le cheval doit déjà réunir les
+          cinq autres critères précités.
+        </span>
+        <span className={styles.precisionDot} aria-hidden="true" />
+      </p>
+
       {/* Indicateur de progression discret synchronisé avec Reveal.js */}
       <div className={styles.stepDots} aria-hidden="true">
         <span className={`${styles.dot} ${styles.dot0}`} />
@@ -355,6 +369,9 @@ export default function RobesChevalSlide() {
           vers le haut en se réduisant légèrement pour laisser apparaître en bas
           « أولا خوي السوق » et sa signification : si l&apos;on ne trouve pas le
           cheval recherché, mieux vaut quitter le marché que choisir par défaut.
+          Rappeler aussitôt pour éviter toute confusion que la robe (الجلابة)
+          n’est que la cerise sur le gâteau : le cheval doit déjà réunir les
+          cinq autres critères précités.
         </p>
       </aside>
     </section>

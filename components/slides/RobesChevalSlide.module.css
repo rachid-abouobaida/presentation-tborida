@@ -850,7 +850,7 @@
 
 /* Au clic suivant (fragment 5), le triptyque glisse doucement vers le haut et se réduit légèrement */
 .slide:has([data-fragment-index="5"]:global(.visible)) .triptychGroup {
-  transform: translate(-50%, calc(-50% - 148px)) scale(0.84);
+  transform: translate(-50%, calc(-50% - 166px)) scale(0.81);
 }
 
 .triptychGrid {
@@ -1030,7 +1030,7 @@
 .chuteDock {
   position: absolute;
   z-index: 12;
-  bottom: 106px;
+  bottom: 108px;
   left: 50%;
   width: 100%;
   max-width: 1540px;
@@ -1061,7 +1061,7 @@
   justify-content: space-between;
   gap: 44px;
   overflow: hidden;
-  padding: 32px 56px;
+  padding: 28px 54px;
   border: 1px solid rgb(197 155 39 / 0.55);
   border-left: 4px solid var(--carmine);
   border-right: 4px solid var(--carmine);
@@ -1158,11 +1158,84 @@
   animation: chuteReveal 0.95s var(--ease-cinematic) 0.38s both;
 }
 
+/* Précision permanente et discrète avec animation continue douce */
+.precisionNote {
+  position: absolute;
+  z-index: 15;
+  bottom: 62px;
+  left: 50%;
+  margin: 0;
+  display: flex;
+  width: 100%;
+  max-width: 1540px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: var(--font-fr);
+  font-size: 19px;
+  line-height: 1.35;
+  color: rgb(74 70 63 / 0.85);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0.72;
+  animation: precisionBreathe 5.2s ease-in-out infinite;
+}
+
+.precisionNote em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.precisionDot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  background: rgb(197 155 39 / 0.85);
+  transform: rotate(45deg);
+  animation: precisionDotGlow 5.2s ease-in-out infinite;
+}
+
+.precisionArabic {
+  font-family: var(--font-ar);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: rgb(14 90 54 / 0.88);
+  unicode-bidi: isolate;
+}
+
+@keyframes precisionBreathe {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    opacity: 0.94;
+    transform: translateX(-50%) translateY(-2px);
+  }
+}
+
+@keyframes precisionDotGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: rotate(45deg) scale(0.9);
+    box-shadow: 0 0 0 0 rgb(197 155 39 / 0);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.18);
+    box-shadow: 0 0 10px 2px rgb(197 155 39 / 0.42);
+  }
+}
+
 /* ── Indicateur de rythme discret en bas de diapositive ─────────────────── */
 .stepDots {
   position: absolute;
   z-index: 16;
-  bottom: 42px;
+  bottom: 32px;
   left: 50%;
   display: flex;
   align-items: center;
@@ -1368,7 +1441,13 @@
 }
 
 :global(html.reveal-print) .triptychGroup {
-  transform: translate(-50%, calc(-50% - 148px)) scale(0.84) !important;
+  transform: translate(-50%, calc(-50% - 166px)) scale(0.81) !important;
+}
+
+:global(html.reveal-print) .precisionNote {
+  opacity: 0.9 !important;
+  animation: none !important;
+  transform: translateX(-50%) !important;
 }
 
 :global(html.reveal-print) .stageFinale *:not(.triptychGroup),
