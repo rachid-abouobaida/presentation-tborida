@@ -114,7 +114,7 @@ export default function ChamikhSlide() {
       {/* En-tête éditorial sobre */}
       <header className={styles.topBar}>
         <div className={styles.topLeft}>
-          <span className={styles.slideTag}>04</span>
+          <span className={styles.slideTag}>03</span>
           <span className={styles.topRule} aria-hidden="true" />
           <span className={styles.eyebrow}>
             Chamikh · Un cheval d’exception
