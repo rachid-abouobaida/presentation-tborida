@@ -26,7 +26,7 @@ const STORY_FACTS = [
     value: "Associé au Haras Touissi, à Béni Mellal.",
   },
   {
-    label: "Renommée",
+    label: "Réputation",
     value:
       "Étalon connu dans les milieux des passionnés de chevaux et de Tbourida.",
   },
