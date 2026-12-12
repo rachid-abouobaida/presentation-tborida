@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import Image from "next/image";
 
 import MoroccanStar from "@/components/ui/MoroccanStar";
+import moqaddemNaciriImg from "@/public/images/mkadem-taoufik-naciri.png";
 
 import styles from "./ChamikhSlide.module.css";
 
@@ -16,14 +18,38 @@ const PROOF_END_SECONDS = 112; // 01:52
 const PROOF_EMBED_URL = `https://www.youtube.com/embed/${PROOF_ID}?start=${PROOF_START_SECONDS}&end=${PROOF_END_SECONDS}&autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
 const PROOF_WATCH_URL = `https://www.youtube.com/watch?v=${PROOF_ID}&t=${PROOF_START_SECONDS}s`;
 
-const STORY_FACTS = [
+type StoryFact = {
+  label: string;
+  value: ReactNode;
+};
+
+const STORY_FACTS: readonly StoryFact[] = [
   {
     label: "Origine",
     value: "Lignée des Oulad Youssef, région de Béni Mellal.",
   },
   {
-    label: "Élevage",
-    value: "Associé au Haras Touissi, à Béni Mellal.",
+    label: "Parcours et élevage",
+    value: (
+      <div className={styles.storyValueWithPortrait}>
+        <p className={styles.storyValueText}>
+          Étalon agréé par la SOREC sous l&apos;impulsion du{" "}
+          <strong className={styles.personName}>
+            Moqaddem Taoufik Naciri
+          </strong>
+          , qui a révélé son potentiel et bâti toute sa légende.
+        </p>
+        <div className={styles.personMedallion}>
+          <Image
+            src={moqaddemNaciriImg}
+            alt="Moqaddem Taoufik Naciri"
+            fill
+            sizes="160px"
+            className={styles.personAvatarImg}
+          />
+        </div>
+      </div>
+    ),
   },
   {
     label: "Réputation",
@@ -34,7 +60,7 @@ const STORY_FACTS = [
     label: "Utilisation rapportée",
     value: "Reproduction et amélioration de la descendance.",
   },
-] as const;
+];
 
 export default function ChamikhSlide() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -138,7 +164,7 @@ export default function ChamikhSlide() {
           />
         </div>
         <div className={styles.videoMeta}>
-          <span>Extrait vidéo · Lecture en boucle</span>
+          <span>Extrait vidéo de Chamikh · </span>
           <a
             className={styles.videoLink}
             href={SHORTS_WATCH_URL}
@@ -341,9 +367,10 @@ export default function ChamikhSlide() {
         </p>
         <p>
           <strong>Clic 1 — Son histoire :</strong> Rappeler les repères
-          rapportés : lignée des Oulad Youssef (Béni Mellal), association au
-          Haras Touissi, renommée dans les milieux équestres et utilisation
-          rapportée pour la reproduction.
+          rapportés : lignée des Oulad Youssef (Béni Mellal), étalon agréé par
+          la SOREC sous l&apos;impulsion du Moqaddem Taoufik Naciri, réputation
+          dans les milieux équestres et utilisation rapportée pour la
+          reproduction.
         </p>
         <p>
           <strong>Clic 2 — Moment interactif :</strong> Poser la question au
