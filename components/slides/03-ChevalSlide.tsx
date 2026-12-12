@@ -196,31 +196,26 @@ export function HorseOriginsSlide() {
 }
 
 const barbStrengths = [
-  "Robustesse et rusticité.",
-  "Endurance et résistance.",
-  "Adaptation aux conditions difficiles.",
+  "Cheval de guerre, courageux et robuste.",
+  "Garde son calme même dans des conditions difficiles.",
+  "Supporte les efforts et les terrains exigeants.",
 ];
 
 const barbLimits = [
   "Moins de finesse morphologique que le Pur-Sang Arabe.",
-  "Moins orienté vers la légèreté et l’élégance recherchées chez le Pur-Sang Arabe.",
+  "Moins de légèreté et d’élégance dans sa silhouette.",
 ];
 
 const arabStrengths = [
-  "Élégance et finesse morphologique.",
-  "Légèreté et vivacité.",
-  "Grande aptitude à l’effort et à l’endurance.",
+  "Grande élégance et morphologie fine.",
+  "Léger, vif et réactif.",
+  "Très belle aptitude à l’effort.",
 ];
 
 const arabLimits = [
+  "Plus sensible aux bruits et aux stimuli extérieurs.",
+  "Peut réagir fortement dans des situations inhabituelles.",
   "Constitution généralement plus fine que celle du Barbe.",
-  "Moins rustique face à certaines conditions difficiles.",
-];
-
-const crossResultPoints = [
-  "La robustesse et la rusticité du Barbe.",
-  "La finesse et l’élégance du Pur-Sang Arabe.",
-  "Un équilibre recherché entre résistance, endurance et qualités équestres.",
 ];
 
 function BreedNotes({
@@ -234,31 +229,31 @@ function BreedNotes({
 }) {
   return (
     <div
-      className="fragment fade-up mt-3 w-full border-t border-gold/45 bg-white/75 px-4 py-3 text-left font-serif shadow-sm"
+      className="fragment fade-up mt-3 w-full border-t-2 border-gold/60 bg-white/90 px-5 py-4 text-left font-serif shadow-sm"
       data-fragment-index={fragmentIndex}
     >
-      <div className="text-[14px] font-bold uppercase tracking-[0.16em] text-emerald">
+      <div className="text-[17px] font-bold uppercase tracking-[0.15em] text-emerald">
         Atouts
       </div>
-      <ul className="mt-1.5 space-y-1 text-[16.5px] leading-[1.3] text-ink">
+      <ul className="mt-2 space-y-1.5 text-[20px] leading-[1.35] text-ink">
         {strengths.map((item) => (
-          <li key={item} className="flex items-start gap-2">
+          <li key={item} className="flex items-start gap-2.5">
             <span
-              className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-emerald"
+              className="mt-[10px] h-2 w-2 shrink-0 rotate-45 bg-emerald"
               aria-hidden="true"
             />
             <span>{item}</span>
           </li>
         ))}
       </ul>
-      <div className="mt-2.5 text-[14px] font-bold uppercase tracking-[0.16em] text-carmine">
+      <div className="mt-3.5 text-[17px] font-bold uppercase tracking-[0.15em] text-carmine">
         Limites relatives
       </div>
-      <ul className="mt-1.5 space-y-1 text-[16px] leading-[1.3] text-ink-soft">
+      <ul className="mt-2 space-y-1.5 text-[20px] leading-[1.35] text-ink-soft">
         {limits.map((item) => (
-          <li key={item} className="flex items-start gap-2">
+          <li key={item} className="flex items-start gap-2.5">
             <span
-              className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold"
+              className="mt-[10px] h-2 w-2 shrink-0 rotate-45 bg-gold"
               aria-hidden="true"
             />
             <span>{item}</span>
@@ -274,11 +269,11 @@ export function HorseCrossSlide() {
     <section id="cheval-croisement" className={styles.slide}>
       <div className={styles.grain} aria-hidden="true" />
       <SceneHeader step="02" label="Le croisement" />
-      <header className="pointer-events-none absolute inset-x-[260px] top-[56px] z-10 text-center font-serif">
-        <h1 className="text-[48px] font-bold leading-tight text-carmine">
+      <header className="pointer-events-none absolute inset-x-[340px] top-[48px] z-10 text-center font-serif">
+        <h1 className="text-[54px] font-bold leading-tight text-carmine">
           Aux origines de l&apos;Arabe-Barbe
         </h1>
-        <p className="mt-1 text-[24px] italic leading-snug text-ink-soft">
+        <p className="mt-1.5 text-[27px] italic leading-snug text-ink-soft">
           Deux héritages, des qualités complémentaires.
         </p>
       </header>
@@ -286,7 +281,7 @@ export function HorseCrossSlide() {
         <div className={styles.parentPhoto}>
           <Portrait src={barb} alt="Cheval Barbe" />
         </div>
-        <p>Le Barbe</p>
+        <p>Le cheval Barbe</p>
         <BreedNotes
           strengths={barbStrengths}
           limits={barbLimits}
@@ -313,33 +308,28 @@ export function HorseCrossSlide() {
             src={arabBarb}
             alt="Cheval Arabe-Barbe issu de ce croisement"
             fill
-            sizes="28vw"
+            sizes="30vw"
             className={styles.cutout}
           />
         </div>
         <span className={styles.centerName}>L’Arabe-Barbe</span>
       </div>
       <div className={styles.crossStatement}>
-        <div className="mx-auto max-w-[760px] translate-y-[52px]">
-          <div
-            className="fragment fade-up border-t-2 border-gold/60 bg-white/85 px-6 py-4 text-left font-serif shadow-sm"
-            data-fragment-index="2"
-          >
-            <h2 className="text-center text-[24px] font-bold leading-snug text-carmine">
-              L&apos;Arabe-Barbe&nbsp;: la complémentarité des deux héritages
-            </h2>
-            <ul className="mt-2.5 space-y-1.5 text-[19px] leading-snug text-ink">
-              {crossResultPoints.map((point) => (
-                <li key={point} className="flex items-start gap-2.5">
-                  <span
-                    className="mt-2.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-gold"
-                    aria-hidden="true"
-                  />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div
+          className="fragment fade-up border-t-2 border-gold/70 bg-white/92 px-7 py-5 text-center font-serif shadow-sm"
+          data-fragment-index="2"
+        >
+          <p className="text-[16px] font-bold uppercase tracking-[0.18em] text-emerald">
+            Le résultat du croisement
+          </p>
+          <h2 className="mt-1 text-[30px] font-bold leading-snug text-carmine">
+            L&apos;Arabe-Barbe
+          </h2>
+          <p className="mt-2.5 text-[23px] leading-[1.42] text-ink">
+            Le croisement entre le Barbe et le Pur-Sang Arabe réunit des
+            qualités recherchées chez les deux races&nbsp;: robustesse,
+            endurance, élégance et vivacité.
+          </p>
         </div>
       </div>
       <SourceNote />
