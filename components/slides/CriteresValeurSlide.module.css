@@ -447,7 +447,12 @@
   top: 652px;
 }
 
-/* Ajustement discret de la colonne droite pour accueillir le dicton de morphologie */
+/* Ajustement discret des colonnes hautes pour accueillir les encadrés enrichis */
+.criterionPedigree {
+  top: 162px;
+  padding: 16px 24px 16px;
+}
+
 .criterionMorphologie {
   top: 162px;
   padding: 15px 24px 14px;
@@ -547,6 +552,59 @@
   margin: 12px 0 0;
   font-size: 21px;
   line-height: 1.36;
+  color: var(--ink);
+}
+
+.criterionSorecBox {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-top: 1px solid rgb(197 155 39 / 0.44);
+  border-left: 2.5px solid var(--gold);
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    rgb(197 155 39 / 0.12) 0%,
+    rgb(255 253 248 / 0.65) 100%
+  );
+}
+
+.criterionSorecTitle {
+  display: block;
+  font-family: var(--font-fr);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.criterionSorecRow {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.criterionSorecLogo {
+  display: block;
+  width: auto;
+  height: 28px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.criterionSorecDivider {
+  width: 1px;
+  height: 22px;
+  background: rgb(197 155 39 / 0.6);
+  flex-shrink: 0;
+}
+
+.criterionSorecName {
+  font-family: var(--font-fr);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--ink);
 }
 

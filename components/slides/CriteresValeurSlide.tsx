@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import MoroccanStar from "@/components/ui/MoroccanStar";
 import arabBarbImg from "@/public/images/cheval-arabe-barbe-noir.png";
+import sorecLogo from "@/public/images/sorec.png";
 
 import styles from "./CriteresValeurSlide.module.css";
 
@@ -13,6 +14,7 @@ type CriterionItem = {
   termAr: string;
   description: string;
   proverbAr?: string;
+  showSorecBadge?: boolean;
   sideClass: string;
   posClass: string;
   extraClass?: string;
@@ -30,8 +32,10 @@ const CRITERIA: readonly CriterionItem[] = [
     titleFr: "Le pedigree",
     termAr: "عود ميّصل",
     description: "Un cheval issu d’une lignée reconnue et appréciée.",
+    showSorecBadge: true,
     sideClass: styles.sideLeft,
     posClass: styles.posTop,
+    extraClass: styles.criterionPedigree,
     leaderClass: styles.leader0,
     pathD: "M 604 282 L 690 282 L 758 310",
     anchorX: 758,
@@ -295,6 +299,26 @@ export default function CriteresValeurSlide() {
             </div>
           </div>
           <p className={styles.criterionDesc}>{item.description}</p>
+          {item.showSorecBadge ? (
+            <div className={styles.criterionSorecBox}>
+              <span className={styles.criterionSorecTitle}>
+                Encadrement institutionnel : SOREC
+              </span>
+              <div className={styles.criterionSorecRow}>
+                <Image
+                  src={sorecLogo}
+                  alt="Logo SOREC"
+                  width={120}
+                  height={28}
+                  className={styles.criterionSorecLogo}
+                />
+                <span className={styles.criterionSorecDivider} aria-hidden="true" />
+                <span className={styles.criterionSorecName}>
+                  Société Royale d&apos;Encouragement du Cheval
+                </span>
+              </div>
+            </div>
+          ) : null}
           {item.proverbAr ? (
             <div className={styles.criterionProverbBox}>
               <span className={styles.criterionProverbNote}>
