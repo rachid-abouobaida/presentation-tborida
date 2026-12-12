@@ -160,19 +160,19 @@
 .qualities li { padding: 7px 10px; border: 1px solid rgb(154 116 29 / 0.42); color: rgb(31 29 26 / 0.84); font-family: Arial, sans-serif; font-size: 14px; letter-spacing: 0.02em; }
 .originThread { position: absolute; top: 528px; left: 50%; width: 1px; height: 136px; background: linear-gradient(transparent, var(--gold), transparent); transform-origin: top; transform: scaleY(0); opacity: 0.65; }
 
-.parent { position: absolute; z-index: 1; top: 150px; display: flex; width: 540px; flex-direction: column; align-items: center; opacity: 0; }
-.parentLeft { left: 64px; }
-.parentRight { right: 64px; }
-.parentPhoto { position: relative; width: 455px; height: 390px; filter: drop-shadow(0 24px 24px rgb(0 0 0 / 0.36)); }
-.parent p { margin: 12px 0 0; color: var(--green); font-size: 32px; font-weight: 700; line-height: 1.15; }
-.convergeLine { position: absolute; z-index: 0; top: 382px; width: 480px; height: 2px; opacity: 0.85; }
+.parent { position: absolute; z-index: 1; top: 142px; display: flex; width: 575px; flex-direction: column; align-items: center; opacity: 0; }
+.parentLeft { left: 56px; }
+.parentRight { right: 56px; }
+.parentPhoto { position: relative; width: 455px; height: 375px; filter: drop-shadow(0 24px 24px rgb(0 0 0 / 0.36)); }
+.parent p { margin: 8px 0 0; color: var(--green); font-size: 34px; font-weight: 700; line-height: 1.15; }
+.convergeLine { position: absolute; z-index: 0; top: 368px; width: 480px; height: 2px; opacity: 0.85; }
 .lineLeft { left: 480px; background: linear-gradient(90deg, transparent, var(--gold)); transform-origin: left center; transform: scaleX(0); }
 .lineRight { right: 480px; background: linear-gradient(90deg, var(--gold), transparent); transform-origin: right center; transform: scaleX(0); }
-.crossCenter { position: absolute; z-index: 2; top: 192px; left: 50%; display: flex; width: 520px; flex-direction: column; align-items: center; transform: translateX(-50%); }
-.centerHalo { position: absolute; top: -20px; width: 490px; height: 490px; border: 1px solid rgb(215 183 106 / 0.33); border-radius: 50%; box-shadow: 0 0 70px rgb(215 183 106 / 0.12), inset 0 0 55px rgb(215 183 106 / 0.08); transform: scale(0.7); opacity: 0; }
-.centerHorse { position: relative; width: 455px; height: 455px; opacity: 0; filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.4)); }
-.centerName { margin-top: 2px; color: var(--green); font-size: 32px; font-weight: 700; letter-spacing: 0.08em; opacity: 0; }
-.crossStatement { position: absolute; z-index: 3; right: 632px; bottom: 112px; left: 632px; margin: 0; color: var(--night); text-align: center; opacity: 0; }
+.crossCenter { position: absolute; z-index: 2; top: 176px; left: 50%; display: flex; width: 520px; flex-direction: column; align-items: center; transform: translateX(-50%); }
+.centerHalo { position: absolute; top: -20px; width: 480px; height: 480px; border: 1px solid rgb(215 183 106 / 0.33); border-radius: 50%; box-shadow: 0 0 70px rgb(215 183 106 / 0.12), inset 0 0 55px rgb(215 183 106 / 0.08); transform: scale(0.7); opacity: 0; }
+.centerHorse { position: relative; width: 445px; height: 445px; opacity: 0; filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.4)); }
+.centerName { margin-top: 2px; color: var(--green); font-size: 34px; font-weight: 700; letter-spacing: 0.08em; opacity: 0; }
+.crossStatement { position: absolute; z-index: 3; right: 650px; bottom: 96px; left: 650px; margin: 0; color: var(--night); text-align: center; opacity: 0; }
 
 .profileHorse { position: absolute; top: 155px; left: 510px; width: 850px; height: 810px; opacity: 0; filter: drop-shadow(0 32px 34px rgb(0 0 0 / 0.4)); }
 .profileRing { position: absolute; top: 85px; left: 100px; width: 640px; height: 640px; border: 1px solid rgb(215 183 106 / 0.32); border-radius: 50%; box-shadow: 0 0 70px rgb(215 183 106 / 0.08); }
