@@ -17,7 +17,7 @@ const SIZE = 300; // côté de l'icône
 const SPACING = 128; // pas entre cavaliers sur la ligne d'arrivée
 const FEET_Y = 850; // pieds sur la ligne blanche
 const FINAL_TOP = FEET_Y - 0.9 * SIZE;
-const VANISH = { y: 388, scale: 0.24 }; // point de fuite (porte au fond du Mehrek)
+const VANISH = { y: 388, scale: 0.17 }; // point de fuite (porte au fond du Mehrek)
 
 type Role = "moqaddem" | "kthaf" | "maazate" | "autre";
 type Rider = {
