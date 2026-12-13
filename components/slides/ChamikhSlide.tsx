@@ -13,8 +13,8 @@ const SHORTS_EMBED_URL = `https://www.youtube.com/embed/${SHORTS_ID}?autoplay=1&
 const SHORTS_WATCH_URL = `https://www.youtube.com/shorts/${SHORTS_ID}`;
 
 const PROOF_ID = "bApI7HLABGU";
-const PROOF_START_SECONDS = 86; // 01:26
-const PROOF_END_SECONDS = 107; // 01:47
+const PROOF_START_SECONDS = 88; // 01:28
+const PROOF_END_SECONDS = 108; // 01:48
 const PROOF_EMBED_URL = `https://www.youtube.com/embed/${PROOF_ID}?start=${PROOF_START_SECONDS}&end=${PROOF_END_SECONDS}&autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
 const PROOF_WATCH_URL = `https://www.youtube.com/watch?v=${PROOF_ID}&t=${PROOF_START_SECONDS}s`;
 
