@@ -196,7 +196,7 @@ export function ActeursSorbaDividerSlide() {
       id="composant-equipement"
       eyebrow="Troisième composante de la Tbourida"
       title="L’équipement traditionnel"
-      arabicTerm="العتاد"
+      arabicTerm="العدَّة"
       contextLabel="II · Acteurs & composantes du patrimoine"
       notes="Transition vers la troisième composante de la Tbourida : l’équipement traditionnel (العتاد)."
     />

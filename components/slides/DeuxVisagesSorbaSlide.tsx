@@ -158,19 +158,40 @@ export default function DeuxVisagesSorbaSlide() {
                 <div className={styles.moqaddemPhotoFrame}>
                   <Image
                     src={moqaddemImg}
-                    alt="Le Moqaddem dirigeant la Sorba de Tbourida"
+                    alt="Le Moqaddem El Fatihi Jghou (الفاتحي جغو) dirigeant la Sorba de Tbourida"
                     fill
                     sizes="500px"
                     quality={80}
                     className={styles.moqaddemImg}
                   />
-                  <div className={styles.photoBottomScrim} aria-hidden="true" />
-                  <span className={styles.photoTag}>
-                    <span>Le Moqaddem</span>
-                    <span dir="rtl" lang="ar">
-                      المْقدم
+                  <div
+                    className={`${styles.photoBottomScrim} ${styles.moqaddemScrim}`}
+                    aria-hidden="true"
+                  />
+                  <div className={styles.moqaddemCaption}>
+                    <div className={styles.moqaddemNameRow}>
+                      <span className={styles.moqaddemPhotoNameFr}>
+                        El Fatihi Jghou
+                      </span>
+                      <span
+                        className={styles.moqaddemPhotoNameAr}
+                        dir="rtl"
+                        lang="ar"
+                      >
+                        الفاتحي جغو
+                      </span>
+                    </div>
+                    <span className={styles.moqaddemPhotoTag}>
+                      <span>Le Moqaddem</span>
+                      <span
+                        className={styles.inlineArabicTag}
+                        dir="rtl"
+                        lang="ar"
+                      >
+                        المْقدم
+                      </span>
                     </span>
-                  </span>
+                  </div>
                 </div>
               </div>
             </div>
