@@ -306,6 +306,7 @@ type HorseTackComponent = {
   arabicName: string;
   titleFr: string;
   description?: string;
+  secondaryDesc?: string;
   keywords?: readonly string[];
   centralPill?: string;
   image: StaticImageData;
@@ -353,19 +354,22 @@ const HORSE_TACK_COMPONENTS: readonly HorseTackComponent[] = [
     number: "02",
     arabicName: "الدِّير",
     titleFr: "Eddir · Élément du harnachement",
+    description:
+      "Élément du harnachement placé sur la poitrine du cheval, contribuant au maintien et à la fixation du Sell.",
+    secondaryDesc:
+      "",
     image: equipementChevalEddirImg,
     alt: "Détail d’Eddir (الدِّير), élément brodé du harnachement sur le poitrail du cheval",
     sideClass: chevalStyles.sideLeft,
     posClass: chevalStyles.posEddir,
     thumbClass: chevalStyles.thumbEddir,
     imgClass: chevalStyles.imgEddir,
-    arabicClass: chevalStyles.partArLarge,
     leaderClass: chevalStyles.leader1,
-    pathD: "M 936 616 L 716 654 L 656 654",
+    pathD: "M 936 616 L 716 664 L 656 664",
     anchorX: 936,
     anchorY: 616,
     endX: 656,
-    endY: 654,
+    endY: 664,
   },
   {
     id: "serj",
@@ -435,8 +439,10 @@ export function EquipementChevalSlide() {
             harmonie avec la selle.
           </p>
           <p>
-            <strong>Clic 2 — 02 الدِّير (Eddir) :</strong> Présenter sobrement
-            cet élément traditionnel du harnachement visible sur le portrait.
+            <strong>Clic 2 — 02 الدِّير (Eddir) :</strong> Présenter cette pièce
+            placée sur la poitrine du cheval pour l&apos;ornementer et compléter
+            sa parure traditionnelle, reconnaissable à ses broderies, motifs
+            décoratifs et franges colorées.
           </p>
           <p>
             <strong>Clic 3 — 03 السرج (Serj) :</strong> Mettre en valeur la
@@ -643,6 +649,14 @@ export function EquipementChevalSlide() {
 
               {item.description ? (
                 <p className={chevalStyles.partDesc}>{item.description}</p>
+              ) : null}
+
+              {item.secondaryDesc ? (
+                <p
+                  className={`${chevalStyles.partDesc} ${chevalStyles.partDescSecondary}`}
+                >
+                  {item.secondaryDesc}
+                </p>
               ) : null}
 
               {item.keywords ? (
