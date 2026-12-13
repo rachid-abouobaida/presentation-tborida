@@ -46,6 +46,7 @@ export default function Presentation({ children, config }: PresentationProps) {
   const deckRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<RevealApi | null>(null);
   const [ready, setReady] = useState(false);
+  const [jumpInput, setJumpInput] = useState("");
 
   useEffect(() => {
     // Garde contre le double montage de React Strict Mode et les démontages
@@ -56,6 +57,49 @@ export default function Presentation({ children, config }: PresentationProps) {
       revealRef.current?.next();
     };
     window.addEventListener("tb:reveal-next", handleRevealNext);
+
+    // Saut direct : taper un numéro (pavé numérique ou rangée de chiffres) puis Entrée.
+    let buffer = "";
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const resetJump = () => {
+      buffer = "";
+      setJumpInput("");
+      if (timer) clearTimeout(timer);
+    };
+    const handleJumpKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+      const deck = revealRef.current;
+      if (!deck) return;
+
+      if (/^[0-9]$/.test(event.key)) {
+        buffer = (buffer + event.key).slice(0, 3);
+        setJumpInput(buffer);
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(resetJump, 4000);
+        event.preventDefault();
+        event.stopPropagation();
+      } else if (buffer && event.key === "Enter") {
+        const total = deck.getTotalSlides();
+        const n = Math.min(Math.max(parseInt(buffer, 10), 1), total);
+        resetJump();
+        deck.slide(n - 1, 0);
+        event.preventDefault();
+        event.stopPropagation();
+      } else if (buffer && event.key === "Escape") {
+        resetJump();
+        event.preventDefault();
+        event.stopPropagation();
+      } else if (buffer && event.key === "Backspace") {
+        buffer = buffer.slice(0, -1);
+        setJumpInput(buffer);
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    // Phase de capture : évite que Reveal traite Entrée/Échap pendant la saisie.
+    window.addEventListener("keydown", handleJumpKey, true);
 
     const init = async () => {
       const [{ default: Reveal }, { default: Notes }, { default: Zoom }] =
@@ -85,6 +129,8 @@ export default function Presentation({ children, config }: PresentationProps) {
     return () => {
       cancelled = true;
       window.removeEventListener("tb:reveal-next", handleRevealNext);
+      window.removeEventListener("keydown", handleJumpKey, true);
+      if (timer) clearTimeout(timer);
       try {
         revealRef.current?.destroy();
       } catch {
@@ -105,6 +151,12 @@ export default function Presentation({ children, config }: PresentationProps) {
       <div ref={deckRef} className="reveal">
         <div className="slides">{children}</div>
       </div>
+      {jumpInput ? (
+        <div className="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded border border-gold/70 bg-white/95 px-6 py-3 font-serif text-2xl text-ink shadow-lg">
+          Aller au slide <span className="font-bold text-carmine">{jumpInput}</span>
+          <span className="ml-3 text-base text-ink-soft">Entrée ↵</span>
+        </div>
+      ) : null}
     </div>
   );
 }
