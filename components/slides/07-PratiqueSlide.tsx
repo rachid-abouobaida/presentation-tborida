@@ -13,6 +13,7 @@ import styles from "./PratiqueSlide.module.css";
 /* ── Simulation du premier temps (identique au slide 16 : Mehrek + 15 cavaliers) ── */
 const FACE_DIR = "/images/icons/face";
 const SALUT_DIR = "/images/icons/salut";
+const RIGHT_DIR = "/images/icons/right";
 const RIDER_FILES = {
   moqaddem: "cavalier-face-noir.png",
   kthaf: "cavalier-face-gris-pommele.png",
@@ -26,9 +27,11 @@ const SPACING = 128;
 const FEET_Y = 850;
 const FINAL_TOP = FEET_Y - 0.9 * SIZE;
 const VANISH = { y: 388, scale: 0.17 };
+const EXIT_SPEED_PX_PER_S = 520;
 
 const simRiders = Array.from({ length: 15 }, (_, i) => {
   const d = Math.abs(i - 7);
+  const isClair = d !== 0 && d !== 1 && d !== 7 && d % 2 !== 0;
   const file =
     d === 0
       ? RIDER_FILES.moqaddem
@@ -39,6 +42,8 @@ const simRiders = Array.from({ length: 15 }, (_, i) => {
           : d % 2 === 0
             ? RIDER_FILES.blanc
             : RIDER_FILES.clair;
+  // Le dossier `right/` contient 4 robes ; les chevaux bai clair reprennent `bai-brule` éclairci
+  const rightFile = isClair ? RIDER_FILES.maazate : file;
   const alt =
     d === 0
       ? "Moqaddem"
@@ -50,6 +55,8 @@ const simRiders = Array.from({ length: 15 }, (_, i) => {
   return {
     faceSrc: `${FACE_DIR}/${file}`,
     salutSrc: `${SALUT_DIR}/${file}`,
+    rightSrc: `${RIGHT_DIR}/${rightFile}`,
+    isClair,
     alt,
   };
 });
@@ -227,6 +234,13 @@ export default function PratiqueSlide() {
           className={`fragment custom ${styles.simStage}`}
           data-fragment-index="4"
         >
+          {/* Déclencheur Reveal.js (Fragment 5) : déboîtement de droite à gauche et sortie */}
+          <span
+            className={`fragment custom ${styles.simExitTrigger}`}
+            data-fragment-index="5"
+            aria-hidden="true"
+          />
+
           <div className={styles.simBackdrop}>
             <Image
               src="/images/icons/face/mahrek-tbourida.jpeg"
@@ -252,12 +266,18 @@ export default function PratiqueSlide() {
             const k = i - 7;
             const dx = k * SPACING * (VANISH.scale - 1);
             const dy = VANISH.y - (FINAL_TOP + 0.88 * SIZE);
+            const exitOrder = 14 - i; // droite (14) → gauche (0)
+            const exitDx = 1180 - k * SPACING; // distance pour sortir hors cadre à droite
+            const exitDur = Math.max(0.85, exitDx / EXIT_SPEED_PX_PER_S);
             const style = {
               left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
               top: FINAL_TOP,
               "--dx": `${dx}px`,
               "--dy": `${dy}px`,
               "--s": VANISH.scale,
+              "--exit-dx": `${exitDx}px`,
+              "--exit-delay": `${(exitOrder * 0.24).toFixed(2)}s`,
+              "--exit-dur": `${exitDur.toFixed(2)}s`,
               zIndex: 10 + (7 - Math.abs(k)),
             } as CSSProperties;
 
@@ -282,18 +302,38 @@ export default function PratiqueSlide() {
                     sizes="300px"
                     className={`${styles.simSprite} ${styles.simSpriteSalut}`}
                   />
+                  <Image
+                    src={r.rightSrc}
+                    alt={`${r.alt} se déboîtant vers la droite`}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={`${styles.simSprite} ${styles.simSpriteRight} ${
+                      r.isClair ? styles.simSpriteClairTint : ""
+                    }`}
+                  />
                 </div>
               </div>
             );
           })}
 
-          <div className={styles.simBanner}>
+          <div className={`${styles.simBanner} ${styles.simBannerSalut}`}>
             <p className={styles.simBannerTitle}>
               Le Salut (<span dir="rtl" lang="ar">الهدَّة</span>)
             </p>
             <p className={styles.simBannerText}>
               Les 15 cavaliers avancent lentement sur une seule ligne, au trot
-              maîtrisé, jusqu’à la ligne d’arrivée.
+              maîtrisé, puis présentent leur salut à la ligne d’arrivée.
+            </p>
+          </div>
+
+          <div className={`${styles.simBanner} ${styles.simBannerExit}`}>
+            <p className={styles.simBannerTitle}>
+              Fin du Salut · Déboîtement de la Sorba
+            </p>
+            <p className={styles.simBannerText}>
+              Les cavaliers se déboîtent dans l’ordre, de droite à gauche, et
+              quittent le Mehrek pour se repositionner avant la charge.
             </p>
           </div>
 

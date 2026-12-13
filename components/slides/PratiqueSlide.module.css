@@ -937,6 +937,17 @@
   transition: opacity 0.4s ease 0s;
 }
 
+.simSpriteRight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease 0s;
+}
+
+.simSpriteClairTint {
+  filter: drop-shadow(0 10px 8px rgba(60, 35, 10, 0.35)) brightness(1.18) saturate(1.12);
+}
+
 .simStage:global(.visible) .simSpriteFace {
   opacity: 0;
   transition: opacity 0.45s var(--ease-solemn) 6.15s;
@@ -945,6 +956,45 @@
 .simStage:global(.visible) .simSpriteSalut {
   opacity: 1;
   transition: opacity 0.45s var(--ease-solemn) 6.15s;
+}
+
+/* ── Fragment 5 : Déboîtement de droite à gauche et sortie hors du Mehrek ── */
+.simExitTrigger {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simRider {
+  transform: translate(var(--exit-dx), 0) scale(1);
+  transition: transform var(--exit-dur) cubic-bezier(0.25, 0.06, 0.28, 1) calc(var(--exit-delay) + 0.14s);
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simSpriteFace {
+  opacity: 0;
+  transition: none;
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simSpriteSalut {
+  opacity: 0;
+  transition: opacity 0.22s ease var(--exit-delay);
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simSpriteRight {
+  opacity: 1;
+  transition: opacity 0.22s ease var(--exit-delay);
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simBob {
+  animation: exitTrot var(--exit-dur) linear calc(var(--exit-delay) + 0.14s) both;
+}
+
+@keyframes exitTrot {
+  0%, 100% { transform: translateY(0); }
+  12%, 37%, 62%, 87% { transform: translateY(-7px); }
+  25%, 50%, 75% { transform: translateY(0); }
 }
 
 .simShadow {
@@ -1001,7 +1051,27 @@
     transform 0.75s var(--ease-solemn) 6.35s;
 }
 
-.simStage:global(.visible) .simBanner {
+.simStage:global(.visible) .simBannerSalut {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simBannerSalut {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.4s ease 0s,
+    transform 0.4s ease 0s;
+}
+
+.simBannerExit {
+  border-top-color: var(--gold);
+  transition:
+    opacity 0.65s var(--ease-solemn) 0.25s,
+    transform 0.65s var(--ease-solemn) 0.25s;
+}
+
+.simStage:has(.simExitTrigger:global(.visible)) .simBannerExit {
   opacity: 1;
   transform: translate(-50%, 0);
 }
