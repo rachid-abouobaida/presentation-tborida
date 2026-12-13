@@ -1,0 +1,1056 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Slide 15 — « عتاد الفرس | L'équipement du cheval »
+ *  CSS Module 100 % isolé (aucun impact sur les autres diapositives).
+ *  Planche illustrée interactive : portrait central du cheval équipé +
+ *  4 composants positionnés autour selon leur emplacement réel, reliés par
+ *  des lignes de repérage SVG animées (fragments Reveal.js 0 .. 5).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+.bgAtmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 118% 96% at 50% 44%,
+    #fbf8f1 0%,
+    #f2e8d5 58%,
+    #e6d7bd 100%
+  );
+  opacity: 0.92;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.grain {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.sunGlow {
+  position: absolute;
+  z-index: 0;
+  top: -150px;
+  left: 50%;
+  width: 1180px;
+  height: 840px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(226 196 106 / 0.24) 0%,
+    rgb(197 155 39 / 0.09) 48%,
+    transparent 74%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+/* ── Scène principale (1920 × 1080) ─────────────────────────────────────── */
+.stageRoot {
+  --carmine: #b81d24;
+  --carmine-deep: #96141b;
+  --emerald: #0e5a36;
+  --gold: #c59b27;
+  --gold-light: #e4c76e;
+  --gold-deep: #967218;
+  --ink: #1f1d1a;
+  --ink-soft: #4a463f;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-fr: "Times New Roman", Times, serif;
+  --font-ar: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Amiri",
+    "Noto Sans Arabic", "DejaVu Sans", serif;
+
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-fr);
+  color: var(--ink);
+}
+
+/* ── Repères éditoriaux supérieurs ──────────────────────────────────────── */
+.topBar {
+  position: absolute;
+  z-index: 16;
+  top: 52px;
+  left: 84px;
+  right: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.topLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topTag {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.topRule {
+  width: 38px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.72;
+}
+
+.topEyebrow {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.topRight {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgb(31 29 26 / 0.5);
+}
+
+/* ── En-tête centré (Séquence 1) ────────────────────────────────────────── */
+.header {
+  position: absolute;
+  z-index: 14;
+  top: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.titleAr {
+  margin: 0;
+  font-family: var(--font-ar);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: 0;
+  color: var(--carmine);
+  unicode-bidi: isolate;
+  opacity: 0;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-fr);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--emerald);
+  opacity: 0;
+}
+
+.headerRule {
+  margin-top: 10px;
+  width: 320px;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold) 22%,
+    var(--carmine) 50%,
+    var(--gold) 78%,
+    transparent
+  );
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+:global(.reveal section.present) .titleAr {
+  animation: focusRise 1s var(--ease-cinematic) 0.16s both;
+}
+
+:global(.reveal section.present) .subtitle {
+  animation: fadeRise 0.9s var(--ease-smooth) 0.36s both;
+}
+
+:global(.reveal section.present) .headerRule {
+  animation: drawCenter 0.95s var(--ease-cinematic) 0.52s both;
+}
+
+/* ── PORTRAIT CENTRAL DU CHEVAL ÉQUIPÉ (480 × 588, centré à 960, 528) ──── */
+.centerStage {
+  position: absolute;
+  z-index: 6;
+  top: 528px;
+  left: 960px;
+  width: 680px;
+  height: 680px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.portraitAura {
+  position: absolute;
+  z-index: 0;
+  width: 620px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(226 196 106 / 0.34) 0%,
+    rgb(184 29 36 / 0.1) 50%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  opacity: 0;
+}
+
+.compassSvg {
+  position: absolute;
+  z-index: 1;
+  width: 670px;
+  height: 670px;
+  color: var(--gold);
+  opacity: 0;
+}
+
+.compassRingSpin {
+  transform-origin: 335px 335px;
+  animation: slowSpin 110s linear infinite;
+}
+
+.portraitFrame {
+  position: relative;
+  z-index: 3;
+  width: 480px;
+  height: 588px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #1a1815;
+  box-shadow:
+    0 30px 68px -20px rgb(31 29 26 / 0.46),
+    0 0 0 1.5px rgb(197 155 39 / 0.65);
+  opacity: 0;
+  transition:
+    box-shadow 0.9s var(--ease-smooth),
+    transform 1s var(--ease-cinematic);
+}
+
+/* Double filet intérieur doré façon planche d'archive */
+.portraitFrame::after {
+  position: absolute;
+  z-index: 6;
+  inset: 10px;
+  border: 1px solid rgb(228 199 110 / 0.45);
+  border-radius: 2px;
+  content: "";
+  pointer-events: none;
+}
+
+.portraitImg {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.06);
+  transition:
+    transform 1.6s var(--ease-cinematic),
+    filter 0.9s var(--ease-smooth);
+}
+
+:global(.reveal section.present) .portraitAura {
+  animation: fadeScale 1.15s var(--ease-cinematic) 0.12s both;
+}
+
+:global(.reveal section.present) .compassSvg {
+  animation: fadeScale 1.25s var(--ease-cinematic) 0.24s both;
+}
+
+:global(.reveal section.present) .portraitFrame {
+  animation: portraitEnter 1.15s var(--ease-cinematic) 0.18s both;
+}
+
+:global(.reveal section.present) .portraitImg {
+  transform: scale(1);
+}
+
+/* Séquence 3 (Vue d'ensemble) : halo renforcé autour du portrait complet */
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .portraitFrame {
+  box-shadow:
+    0 34px 74px -18px rgb(197 155 39 / 0.48),
+    0 0 0 2px rgb(197 155 39 / 0.92);
+}
+
+/* Zones de mise en évidence anatomiques (sans déformer l'image) */
+.zoneSpot {
+  position: absolute;
+  z-index: 5;
+  border-radius: 50%;
+  border: 2px solid rgb(228 199 110 / 0.92);
+  background: radial-gradient(
+    circle at center,
+    rgb(228 199 110 / 0.24) 0%,
+    rgb(184 29 36 / 0.08) 60%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 22px rgb(228 199 110 / 0.55),
+    inset 0 0 14px rgb(228 199 110 / 0.3);
+  transform: translate(-50%, -50%) scale(0.65);
+  opacity: 0;
+  transition:
+    opacity 0.6s var(--ease-smooth),
+    transform 0.75s var(--ease-cinematic);
+  pointer-events: none;
+}
+
+.spotLjam {
+  left: 26%;
+  top: 38%;
+  width: 158px;
+  height: 176px;
+}
+
+.spotEddir {
+  left: 56%;
+  top: 63%;
+  width: 176px;
+  height: 142px;
+}
+
+.spotSerj {
+  left: 84%;
+  top: 17%;
+  width: 148px;
+  height: 148px;
+}
+
+.spotRkabates {
+  left: 91%;
+  top: 67%;
+  width: 112px;
+  height: 112px;
+}
+
+.stageRoot:has([data-fragment-index="0"]:global(.current-fragment)) .spotLjam,
+.stageRoot:has([data-fragment-index="1"]:global(.current-fragment)) .spotEddir,
+.stageRoot:has([data-fragment-index="2"]:global(.current-fragment)) .spotSerj,
+.stageRoot:has([data-fragment-index="3"]:global(.current-fragment)) .spotRkabates {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* En vue d'ensemble (Séquence 3), légère lueur maintenue sur la zone du Serj */
+.stageRoot:has([data-fragment-index="4"]:global(.current-fragment)) .spotSerj {
+  opacity: 0.75;
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+/* ── INVITE INITIALE (disparaît dès le premier composant) ───────────────── */
+.initialPrompt {
+  position: absolute;
+  z-index: 10;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 25px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition:
+    opacity 0.55s var(--ease-smooth),
+    transform 0.65s var(--ease-cinematic);
+  pointer-events: none;
+}
+
+:global(.reveal section.present) .initialPrompt {
+  animation: fadeRise 0.85s var(--ease-smooth) 0.78s both;
+}
+
+.stageRoot:has([data-fragment-index="0"]:global(.visible)) .initialPrompt {
+  opacity: 0 !important;
+  transform: translate(-50%, 14px);
+}
+
+/* ── LIGNES DE REPÉRAGE SVG (tracées DEPUIS le cheval VERS chaque carte) ── */
+.leadersSvg {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.leaderGroup {
+  opacity: 0;
+  transition: opacity 0.65s var(--ease-smooth);
+}
+
+.leaderPath {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  transition:
+    stroke-dashoffset 0.8s var(--ease-cinematic),
+    stroke 0.45s var(--ease-smooth),
+    stroke-width 0.45s var(--ease-smooth);
+}
+
+.leaderRing {
+  fill: rgb(255 253 248 / 0.92);
+  stroke: var(--carmine);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition:
+    opacity 0.5s var(--ease-smooth),
+    transform 0.65s var(--ease-cinematic),
+    stroke 0.45s var(--ease-smooth);
+}
+
+.leaderDot {
+  fill: var(--carmine);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition:
+    opacity 0.45s var(--ease-smooth),
+    transform 0.6s var(--ease-cinematic);
+}
+
+.leaderEndDot {
+  fill: var(--gold);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.3);
+  transition:
+    opacity 0.45s var(--ease-smooth) 0.55s,
+    transform 0.55s var(--ease-cinematic) 0.55s;
+}
+
+/* Activation progressive de chaque ligne */
+.stageRoot:has([data-fragment-index="0"]:global(.visible)) .leader0,
+.stageRoot:has([data-fragment-index="1"]:global(.visible)) .leader1,
+.stageRoot:has([data-fragment-index="2"]:global(.visible)) .leader2,
+.stageRoot:has([data-fragment-index="3"]:global(.visible)) .leader3 {
+  opacity: 1;
+}
+
+.stageRoot:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderPath,
+.stageRoot:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderPath,
+.stageRoot:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderPath,
+.stageRoot:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderPath {
+  stroke-dashoffset: 0;
+}
+
+.stageRoot:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderRing,
+.stageRoot:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderRing,
+.stageRoot:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderRing,
+.stageRoot:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderRing,
+.stageRoot:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderDot,
+.stageRoot:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderDot,
+.stageRoot:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderDot,
+.stageRoot:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderDot,
+.stageRoot:has([data-fragment-index="0"]:global(.visible)) .leader0 .leaderEndDot,
+.stageRoot:has([data-fragment-index="1"]:global(.visible)) .leader1 .leaderEndDot,
+.stageRoot:has([data-fragment-index="2"]:global(.visible)) .leader2 .leaderEndDot,
+.stageRoot:has([data-fragment-index="3"]:global(.visible)) .leader3 .leaderEndDot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Mise en relief carmin de la ligne active + du Serj en Séquence 3 */
+.stageRoot:has([data-fragment-index="0"]:global(.current-fragment)) .leader0 .leaderPath,
+.stageRoot:has([data-fragment-index="1"]:global(.current-fragment)) .leader1 .leaderPath,
+.stageRoot:has([data-fragment-index="2"]:global(.current-fragment)) .leader2 .leaderPath,
+.stageRoot:has([data-fragment-index="3"]:global(.current-fragment)) .leader3 .leaderPath,
+.stageRoot:has([data-fragment-index="4"]:global(.current-fragment)) .leader2 .leaderPath {
+  stroke: var(--carmine);
+  stroke-width: 2.3;
+}
+
+/* ── CARTES DES QUATRE COMPOSANTS (disposition semi-circulaire) ─────────── */
+.partCard {
+  position: absolute;
+  z-index: 11;
+  width: 560px;
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 4px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 253 248 / 0.94) 0%,
+    rgb(250 245 235 / 0.84) 100%
+  );
+  box-shadow:
+    0 18px 42px -22px rgb(31 29 26 / 0.3),
+    inset 0 0 0 1px rgb(197 155 39 / 0.36);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.78s var(--ease-cinematic) 0.18s,
+    transform 0.92s var(--ease-cinematic) 0.18s,
+    box-shadow 0.55s var(--ease-smooth),
+    border-color 0.55s var(--ease-smooth),
+    visibility 0s linear 0.78s;
+}
+
+.sideLeft {
+  border-right: 3px solid var(--gold);
+  transform: translateX(-34px);
+}
+
+.sideRight {
+  border-left: 3px solid var(--gold);
+  transform: translateX(34px);
+}
+
+.posLjam {
+  top: 184px;
+  left: 72px;
+}
+
+.posEddir {
+  top: 534px;
+  left: 96px;
+  align-items: center;
+}
+
+.posSerj {
+  top: 184px;
+  right: 72px;
+}
+
+.posRkabates {
+  top: 538px;
+  right: 96px;
+  align-items: center;
+}
+
+.partCard:global(.visible) {
+  opacity: 0.94;
+  visibility: visible;
+  transform: translateX(0);
+  transition:
+    opacity 0.8s var(--ease-cinematic) 0.18s,
+    transform 0.92s var(--ease-cinematic) 0.18s,
+    box-shadow 0.55s var(--ease-smooth),
+    border-color 0.55s var(--ease-smooth),
+    visibility 0s linear 0s;
+}
+
+.partCard:global(.current-fragment) {
+  opacity: 1;
+  border-color: var(--carmine);
+  box-shadow:
+    0 24px 52px -20px rgb(158 23 30 / 0.3),
+    inset 0 0 0 1px rgb(197 155 39 / 0.62);
+}
+
+/* Séquence 3 (Vue d'ensemble) : toutes visibles, avec mise en valeur subtile du Serj */
+.stageRoot:has([data-fragment-index="4"]:global(.visible)) .partCard {
+  opacity: 0.94;
+}
+
+.stageRoot:has([data-fragment-index="4"]:global(.current-fragment)) .cardSerj {
+  opacity: 1;
+  border-color: var(--carmine);
+  box-shadow:
+    0 26px 58px -18px rgb(184 29 36 / 0.34),
+    0 0 0 1.5px rgb(197 155 39 / 0.85);
+  transform: translateX(0) scale(1.025);
+}
+
+/* Séquence 4 (Transition) : composition finale apaisée et harmonieuse */
+.stageRoot:has([data-fragment-index="5"]:global(.visible)) .partCard {
+  opacity: 0.88;
+  transform: translateX(0) scale(1);
+}
+
+/* ── Miniatures photographiques généreuses (sans déformation) ───────────── */
+.partThumb {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #1d1b18;
+  box-shadow:
+    0 12px 26px -14px rgb(31 29 26 / 0.45),
+    0 0 0 1px rgb(197 155 39 / 0.52);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.85s var(--ease-cinematic) 0.24s;
+}
+
+.partCard:global(.visible) .partThumb {
+  clip-path: inset(0 0 0 0);
+}
+
+.thumbLjam {
+  width: 156px;
+  height: 256px;
+}
+
+.thumbEddir {
+  width: 248px;
+  height: 204px;
+}
+
+.thumbSerj {
+  width: 222px;
+  height: 256px;
+}
+
+.thumbRkabates {
+  width: 228px;
+  height: 186px;
+  background: #c8c6c2;
+}
+
+.partThumbImg {
+  object-fit: cover;
+  transform: scale(1.1);
+  transition: transform 1.25s var(--ease-cinematic) 0.26s;
+}
+
+.partCard:global(.visible) .partThumbImg {
+  transform: scale(1);
+}
+
+.imgLjam {
+  object-position: 50% 42%;
+}
+
+.imgEddir {
+  object-position: 50% 46%;
+}
+
+.imgSerj {
+  object-position: 50% 45%;
+}
+
+.imgRkabates {
+  object-position: 50% 52%;
+}
+
+/* ── Contenu éditorial de chaque composant ──────────────────────────────── */
+.partBody {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.partTopRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.65s var(--ease-cinematic) 0.36s,
+    transform 0.75s var(--ease-cinematic) 0.36s;
+}
+
+.partCard:global(.visible) .partTopRow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.partIndexGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.partNum {
+  font-family: var(--font-fr);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-deep);
+}
+
+.partCentralPill {
+  padding: 2px 8px;
+  border: 1px solid rgb(184 29 36 / 0.42);
+  border-radius: 2px;
+  background: rgb(184 29 36 / 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--carmine);
+}
+
+.partAr {
+  font-family: var(--font-ar);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0;
+  color: var(--carmine);
+  unicode-bidi: isolate;
+}
+
+.partArLarge {
+  font-size: 44px;
+}
+
+.partRule {
+  margin: 8px 0 10px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(197 155 39 / 0.65), transparent);
+}
+
+.partTitleFr {
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--emerald);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.65s var(--ease-cinematic) 0.42s,
+    transform 0.75s var(--ease-cinematic) 0.42s;
+}
+
+.partCard:global(.visible) .partTitleFr {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.partDesc {
+  margin: 9px 0 0;
+  font-family: var(--font-fr);
+  font-size: 19px;
+  line-height: 1.34;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.65s var(--ease-cinematic) 0.5s,
+    transform 0.75s var(--ease-cinematic) 0.5s;
+}
+
+.partCard:global(.visible) .partDesc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.keywordsRow {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.65s var(--ease-cinematic) 0.58s,
+    transform 0.75s var(--ease-cinematic) 0.58s;
+}
+
+.partCard:global(.visible) .keywordsRow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.keywordTag {
+  padding: 3px 9px;
+  border: 1px solid rgb(197 155 39 / 0.52);
+  border-radius: 2px;
+  background: rgb(251 248 241 / 0.9);
+  font-family: var(--font-fr);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+}
+
+/* ── SÉQUENCES 3 & 4 — RUBANS DE SYNTHÈSE ET DE TRANSITION ──────────────── */
+.bottomBand {
+  position: absolute;
+  z-index: 15;
+  bottom: 70px;
+  left: 50%;
+  width: 100%;
+  max-width: 1340px;
+  transform: translate(-50%, 24px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.9s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
+}
+
+.bottomBand:global(.current-fragment) {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.85s var(--ease-cinematic) 0.12s,
+    transform 0.95s var(--ease-cinematic) 0.12s,
+    visibility 0s linear 0s;
+}
+
+.bandInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  overflow: hidden;
+  padding: 16px 48px;
+  border-top: 1.5px solid rgb(197 155 39 / 0.68);
+  border-bottom: 1.5px solid rgb(197 155 39 / 0.68);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(255 253 248 / 0.95) 14%,
+    rgb(255 253 248 / 0.95) 86%,
+    transparent
+  );
+  box-shadow: 0 18px 42px -22px rgb(31 29 26 / 0.24);
+  backdrop-filter: blur(3px);
+}
+
+.bandStar {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.bandText {
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 29px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+  text-align: center;
+}
+
+.bandAccent {
+  font-weight: 700;
+  color: var(--carmine);
+}
+
+.bandAccentEmerald {
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+/* ── Indicateur de progression discret (7 états : intro + 4 pièces + vue + transition) ── */
+.stepDots {
+  position: absolute;
+  z-index: 18;
+  bottom: 36px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(150 114 24 / 0.28);
+  transition:
+    width 0.4s var(--ease-cinematic),
+    background-color 0.4s var(--ease-smooth);
+}
+
+.stageRoot:not(:has([data-fragment-index="0"]:global(.visible))) .dot0,
+.stageRoot:has([data-fragment-index="0"]:global(.current-fragment)) .dot1,
+.stageRoot:has([data-fragment-index="1"]:global(.current-fragment)) .dot2,
+.stageRoot:has([data-fragment-index="2"]:global(.current-fragment)) .dot3,
+.stageRoot:has([data-fragment-index="3"]:global(.current-fragment)) .dot4,
+.stageRoot:has([data-fragment-index="4"]:global(.current-fragment)) .dot5,
+.stageRoot:has([data-fragment-index="5"]:global(.visible)) .dot6 {
+  width: 24px;
+  background: var(--carmine);
+}
+
+/* ── Keyframes ──────────────────────────────────────────────────────────── */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes focusRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes drawCenter {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes portraitEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(14px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes slowSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Accessibilité & mode impression (?print-pdf) ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .stageRoot *,
+  .stageRoot *::before,
+  .stageRoot *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+:global(html.reveal-print) .initialPrompt,
+:global(html.reveal-print) .stepDots,
+:global(html.reveal-print) .bandOverview {
+  display: none !important;
+}
+
+:global(html.reveal-print) .titleAr,
+:global(html.reveal-print) .subtitle,
+:global(html.reveal-print) .headerRule,
+:global(html.reveal-print) .portraitAura,
+:global(html.reveal-print) .compassSvg,
+:global(html.reveal-print) .portraitFrame,
+:global(html.reveal-print) .partCard,
+:global(html.reveal-print) .partTopRow,
+:global(html.reveal-print) .partTitleFr,
+:global(html.reveal-print) .partDesc,
+:global(html.reveal-print) .keywordsRow,
+:global(html.reveal-print) .leaderGroup,
+:global(html.reveal-print) .leaderRing,
+:global(html.reveal-print) .leaderDot,
+:global(html.reveal-print) .leaderEndDot,
+:global(html.reveal-print) .bandTransition {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+:global(html.reveal-print) .partCard,
+:global(html.reveal-print) .partTopRow,
+:global(html.reveal-print) .partTitleFr,
+:global(html.reveal-print) .partDesc,
+:global(html.reveal-print) .keywordsRow,
+:global(html.reveal-print) .portraitFrame,
+:global(html.reveal-print) .portraitImg,
+:global(html.reveal-print) .partThumbImg,
+:global(html.reveal-print) .leaderRing,
+:global(html.reveal-print) .leaderDot,
+:global(html.reveal-print) .leaderEndDot {
+  transform: none !important;
+}
+
+:global(html.reveal-print) .headerRule {
+  transform: scaleX(1) !important;
+}
+
+:global(html.reveal-print) .partThumb {
+  clip-path: inset(0 0 0 0) !important;
+}
+
+:global(html.reveal-print) .leaderPath {
+  stroke-dashoffset: 0 !important;
+}
+
+:global(html.reveal-print) .bandTransition {
+  transform: translateX(-50%) !important;
+}

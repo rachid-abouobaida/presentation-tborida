@@ -1,15 +1,20 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 
 import GoldDivider from "@/components/ui/GoldDivider";
 import MoroccanStar from "@/components/ui/MoroccanStar";
 import Slide from "@/components/ui/Slide";
 import SlideFrame from "@/components/ui/SlideFrame";
 import equipementChevalImg from "@/public/images/equipement-cheval.jpg";
+import equipementChevalLjamImg from "@/public/images/equipement-cheval-ljam.jpg";
+import equipementChevalEddirImg from "@/public/images/equipement-cheval-eddir.jpg";
+import serjDetailImg from "@/public/images/serj.jpg";
+import rekabatesImg from "@/public/images/rekabates.png";
 import equipementCavalierImg from "@/public/images/equipement-cavalier.jpeg";
 import bridleDetailImg from "@/public/images/cheval-bergui-mahrouq.jpg";
 import riderBootsImg from "@/public/images/equipement-bott.jpeg";
 import tentHeritageImg from "@/public/images/bg-slide0.jpeg";
 
+import chevalStyles from "./EquipementChevalSlide.module.css";
 import introStyles from "./EquipementIntroSlide.module.css";
 import styles from "./EquipementSlides.module.css";
 
@@ -294,8 +299,124 @@ export function EquipementIntroSlide() {
   );
 }
 
+type HorseTackComponent = {
+  id: string;
+  fragmentIndex: number;
+  number: string;
+  arabicName: string;
+  titleFr: string;
+  description?: string;
+  keywords?: readonly string[];
+  centralPill?: string;
+  image: StaticImageData;
+  alt: string;
+  sideClass: string;
+  posClass: string;
+  extraCardClass?: string;
+  thumbClass: string;
+  imgClass: string;
+  arabicClass?: string;
+  leaderClass: string;
+  pathD: string;
+  anchorX: number;
+  anchorY: number;
+  endX: number;
+  endY: number;
+};
+
+const HORSE_TACK_COMPONENTS: readonly HorseTackComponent[] = [
+  {
+    id: "ljam",
+    fragmentIndex: 0,
+    number: "01",
+    arabicName: "اللجام",
+    titleFr: "Ljam · Le harnachement de conduite",
+    description:
+      "Équipement permettant de guider et de maîtriser le cheval, également orné en harmonie avec la selle.",
+    keywords: ["Conduite", "Maîtrise", "Ornementation"],
+    image: equipementChevalLjamImg,
+    alt: "Détail du Ljam (اللجام), harnachement de tête brodé et orné de pompons",
+    sideClass: chevalStyles.sideLeft,
+    posClass: chevalStyles.posLjam,
+    thumbClass: chevalStyles.thumbLjam,
+    imgClass: chevalStyles.imgLjam,
+    leaderClass: chevalStyles.leader0,
+    pathD: "M 797 440 L 696 330 L 632 330",
+    anchorX: 797,
+    anchorY: 440,
+    endX: 632,
+    endY: 330,
+  },
+  {
+    id: "eddir",
+    fragmentIndex: 1,
+    number: "02",
+    arabicName: "الدِّير",
+    titleFr: "Eddir · Élément du harnachement",
+    image: equipementChevalEddirImg,
+    alt: "Détail d’Eddir (الدِّير), élément brodé du harnachement sur le poitrail du cheval",
+    sideClass: chevalStyles.sideLeft,
+    posClass: chevalStyles.posEddir,
+    thumbClass: chevalStyles.thumbEddir,
+    imgClass: chevalStyles.imgEddir,
+    arabicClass: chevalStyles.partArLarge,
+    leaderClass: chevalStyles.leader1,
+    pathD: "M 936 616 L 716 654 L 656 654",
+    anchorX: 936,
+    anchorY: 616,
+    endX: 656,
+    endY: 654,
+  },
+  {
+    id: "serj",
+    fragmentIndex: 2,
+    number: "03",
+    arabicName: "السرج",
+    titleFr: "Serj · La selle traditionnelle",
+    description:
+      "Pièce centrale de la parure du cheval, mêlant forme traditionnelle, riches broderies et intégration harmonieuse au harnachement.",
+    keywords: ["Tradition", "Broderies & ornements", "Cœur du harnachement"],
+    centralPill: "Pièce centrale",
+    image: serjDetailImg,
+    alt: "Serj (السرج), selle traditionnelle marocaine richement brodée d’or et de carmin",
+    sideClass: chevalStyles.sideRight,
+    posClass: chevalStyles.posSerj,
+    extraCardClass: chevalStyles.cardSerj,
+    thumbClass: chevalStyles.thumbSerj,
+    imgClass: chevalStyles.imgSerj,
+    leaderClass: chevalStyles.leader2,
+    pathD: "M 1118 334 L 1228 330 L 1288 330",
+    anchorX: 1118,
+    anchorY: 334,
+    endX: 1288,
+    endY: 330,
+  },
+  {
+    id: "rkabates",
+    fragmentIndex: 3,
+    number: "04",
+    arabicName: "الركاب",
+    titleFr: "Rkābates · Les étriers",
+    description:
+      "Éléments associés à la selle, permettant au cavalier de prendre appui durant la prestation.",
+    image: rekabatesImg,
+    alt: "Rkābates (الركاب), étriers traditionnels associés à la selle de Tbourida",
+    sideClass: chevalStyles.sideRight,
+    posClass: chevalStyles.posRkabates,
+    thumbClass: chevalStyles.thumbRkabates,
+    imgClass: chevalStyles.imgRkabates,
+    leaderClass: chevalStyles.leader3,
+    pathD: "M 1157 628 L 1216 652 L 1264 652",
+    anchorX: 1157,
+    anchorY: 628,
+    endX: 1264,
+    endY: 652,
+  },
+];
+
 /**
- * Slide 16 — عتاد الفرس : L’équipement du cheval
+ * Slide 15 — عتاد الفرس : L’équipement du cheval
+ * Planche illustrée interactive autour du portrait central du cheval équipé.
  */
 export function EquipementChevalSlide() {
   return (
@@ -304,148 +425,282 @@ export function EquipementChevalSlide() {
       notes={
         <>
           <p>
-            <strong>Ouverture — السرج (Serj) :</strong> Mettre en valeur la
-            selle traditionnelle comme pièce maîtresse de l’équipement du
-            cheval, en soulignant le travail artisanal (broderie, motif étoilé,
-            galons et franges).
+            <strong>Séquence 1 — Le cheval au centre (entrée) :</strong> Laisser
+            l&apos;audience observer le portrait du cheval équipé avant de
+            détailler les quatre pièces du harnachement traditionnel.
           </p>
           <p>
-            <strong>Clic 1 — اللجام (Ljam) :</strong> Présenter l’équipement de
-            tête permettant de guider et de maîtriser le cheval pendant la
-            prestation.
+            <strong>Clic 1 — 01 اللجام (Ljam) :</strong> Montrer le harnachement
+            de conduite permettant de guider et maîtriser le cheval, orné en
+            harmonie avec la selle.
           </p>
           <p>
-            <strong>Clic 2 — الركاب (Rkāb) :</strong> Présenter les étriers
-            traditionnels qui assurent l’appui du cavalier.
+            <strong>Clic 2 — 02 الدِّير (Eddir) :</strong> Présenter sobrement
+            cet élément traditionnel du harnachement visible sur le portrait.
           </p>
           <p>
-            <strong>Clic 3 — Transition :</strong> Enchaîner naturellement vers
-            la tenue traditionnelle du cavalier (عتاد الفارس).
+            <strong>Clic 3 — 03 السرج (Serj) :</strong> Mettre en valeur la
+            selle traditionnelle comme élément central de la parure, avec ses
+            broderies et son intégration dans l&apos;ensemble du harnachement.
+          </p>
+          <p>
+            <strong>Clic 4 — 04 الركاب (Rkābates) :</strong> Présenter les
+            étriers associés à la selle permettant au cavalier de prendre appui.
+          </p>
+          <p>
+            <strong>Clic 5 — Vue d&apos;ensemble :</strong> Montrer comment les
+            quatre éléments s&apos;organisent autour du Serj pour former une
+            parure cohérente.
+          </p>
+          <p>
+            <strong>Clic 6 — Transition :</strong> Annoncer la découverte de la
+            tenue traditionnelle du cavalier (عتاد الفارس) sur le slide suivant.
           </p>
         </>
       }
     >
-      <div className={styles.bgAtmosphere} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
+      <div className={chevalStyles.bgAtmosphere} aria-hidden="true" />
+      <div className={chevalStyles.grain} aria-hidden="true" />
+      <div className={chevalStyles.sunGlow} aria-hidden="true" />
       <SlideFrame />
 
-      <div className={styles.stageRoot}>
-        <header className={styles.header}>
-          <p className={styles.eyebrow}>
-            II · L’équipement traditionnel · Le cheval
-          </p>
-          <div className={styles.headerRow}>
-            <h1 className={styles.titleFr}>L’équipement du cheval</h1>
-            <p className={styles.titleArSide} dir="rtl" lang="ar">
-              عتاد الفرس
-            </p>
+      <div className={chevalStyles.stageRoot}>
+        {/* Repères éditoriaux discrets */}
+        <div className={chevalStyles.topBar}>
+          <div className={chevalStyles.topLeft}>
+            <span className={chevalStyles.topTag}>II · Composantes</span>
+            <span className={chevalStyles.topRule} aria-hidden="true" />
+            <span className={chevalStyles.topEyebrow}>
+              L&apos;équipement du cheval
+            </span>
           </div>
-          <GoldDivider className="mt-4" width={360} />
+          <span className={chevalStyles.topRight}>01 · Le cheval</span>
+        </div>
+
+        {/* En-tête centré (Séquence 1) */}
+        <header className={chevalStyles.header}>
+          <h1 className={chevalStyles.titleAr} dir="rtl" lang="ar">
+            عتاد الفرس
+          </h1>
+          <p className={chevalStyles.subtitle}>
+            Les éléments du harnachement traditionnel
+          </p>
+          <div className={chevalStyles.headerRule} aria-hidden="true" />
         </header>
 
-        <div className={styles.horseGrid}>
-          {/* Mise en valeur centrale du Serj et de son travail artisanal */}
-          <article className={styles.serjSpotlight}>
-            <div className={styles.serjPhotoFrame}>
-              <Image
-                src={SERJ_IMG_SRC}
-                alt="Serj, selle traditionnelle marocaine de Tbourida richement brodée"
-                fill
-                sizes="960px"
-                quality={80}
-                className={styles.serjImg}
+        {/* Portrait central du cheval équipé + halo et repères anatomiques */}
+        <div className={chevalStyles.centerStage} aria-hidden="true">
+          <div className={chevalStyles.portraitAura} />
+          <svg
+            viewBox="0 0 670 670"
+            fill="none"
+            className={chevalStyles.compassSvg}
+          >
+            <g className={chevalStyles.compassRingSpin}>
+              <circle
+                cx="335"
+                cy="335"
+                r="316"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="4 10"
+                opacity="0.52"
               />
-              <span className={styles.serjBadge}>
-                Pièce maîtresse · Travail artisanal
-              </span>
+              <polygon
+                points="335,13 340,19 335,25 330,19"
+                fill="currentColor"
+                opacity="0.72"
+              />
+              <polygon
+                points="335,645 340,651 335,657 330,651"
+                fill="currentColor"
+                opacity="0.72"
+              />
+              <polygon
+                points="13,335 19,330 25,335 19,340"
+                fill="currentColor"
+                opacity="0.72"
+              />
+              <polygon
+                points="645,335 651,330 657,335 651,340"
+                fill="currentColor"
+                opacity="0.72"
+              />
+            </g>
+            <circle
+              cx="335"
+              cy="335"
+              r="268"
+              stroke="currentColor"
+              strokeWidth="1"
+              opacity="0.26"
+            />
+          </svg>
+
+          <div className={chevalStyles.portraitFrame}>
+            <Image
+              src={equipementChevalImg}
+              alt="Portrait central du cheval de Tbourida équipé de son harnachement traditionnel"
+              fill
+              sizes="540px"
+              quality={85}
+              className={chevalStyles.portraitImg}
+            />
+            <span
+              className={`${chevalStyles.zoneSpot} ${chevalStyles.spotLjam}`}
+            />
+            <span
+              className={`${chevalStyles.zoneSpot} ${chevalStyles.spotEddir}`}
+            />
+            <span
+              className={`${chevalStyles.zoneSpot} ${chevalStyles.spotSerj}`}
+            />
+            <span
+              className={`${chevalStyles.zoneSpot} ${chevalStyles.spotRkabates}`}
+            />
+          </div>
+        </div>
+
+        {/* Invite discrète affichée avant l'apparition du premier composant */}
+        <p className={chevalStyles.initialPrompt}>
+          Quatre pièces emblématiques composent la parure du cheval…
+        </p>
+
+        {/* Lignes de repérage SVG animées depuis le portrait central */}
+        <svg
+          viewBox="0 0 1920 1080"
+          className={chevalStyles.leadersSvg}
+          aria-hidden="true"
+        >
+          {HORSE_TACK_COMPONENTS.map((item) => (
+            <g
+              key={item.id}
+              className={`${chevalStyles.leaderGroup} ${item.leaderClass}`}
+            >
+              <path d={item.pathD} className={chevalStyles.leaderPath} />
+              <circle
+                cx={item.anchorX}
+                cy={item.anchorY}
+                r="9"
+                className={chevalStyles.leaderRing}
+              />
+              <circle
+                cx={item.anchorX}
+                cy={item.anchorY}
+                r="4"
+                className={chevalStyles.leaderDot}
+              />
+              <circle
+                cx={item.endX}
+                cy={item.endY}
+                r="3.5"
+                className={chevalStyles.leaderEndDot}
+              />
+            </g>
+          ))}
+        </svg>
+
+        {/* SÉQUENCE 2 (fragments 0 → 3) : Les 4 composants autour du cheval */}
+        {HORSE_TACK_COMPONENTS.map((item) => (
+          <article
+            key={item.id}
+            className={`fragment custom ${chevalStyles.partCard} ${item.sideClass} ${item.posClass} ${item.extraCardClass ?? ""}`}
+            data-fragment-index={item.fragmentIndex}
+          >
+            <div className={`${chevalStyles.partThumb} ${item.thumbClass}`}>
+              <Image
+                src={item.image}
+                alt={item.alt}
+                fill
+                sizes="280px"
+                quality={85}
+                className={`${chevalStyles.partThumbImg} ${item.imgClass}`}
+              />
             </div>
 
-            <div className={styles.serjCaptionBox}>
-              <div className={styles.termHeader}>
-                <h2 className={styles.termFrHero}>Serj · Selle traditionnelle</h2>
-                <span className={styles.termArHero} dir="rtl" lang="ar">
-                  السرج
+            <div className={chevalStyles.partBody}>
+              <div className={chevalStyles.partTopRow}>
+                <div className={chevalStyles.partIndexGroup}>
+                  <span className={chevalStyles.partNum}>{item.number}</span>
+                  {item.centralPill ? (
+                    <span className={chevalStyles.partCentralPill}>
+                      {item.centralPill}
+                    </span>
+                  ) : null}
+                </div>
+                <span
+                  className={`${chevalStyles.partAr} ${item.arabicClass ?? ""}`}
+                  dir="rtl"
+                  lang="ar"
+                >
+                  {item.arabicName}
                 </span>
               </div>
-              <p className={styles.termDescHero}>
-                Pièce centrale du harnachement, façonnée et ornée à la main :
-                tissus brodés, galons tressés, motifs géométriques et franges
-                d’apparat.
-              </p>
+
+              <div className={chevalStyles.partRule} aria-hidden="true" />
+
+              <h2 className={chevalStyles.partTitleFr}>{item.titleFr}</h2>
+
+              {item.description ? (
+                <p className={chevalStyles.partDesc}>{item.description}</p>
+              ) : null}
+
+              {item.keywords ? (
+                <div className={chevalStyles.keywordsRow}>
+                  {item.keywords.map((kw) => (
+                    <span key={kw} className={chevalStyles.keywordTag}>
+                      {kw}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
           </article>
+        ))}
 
-          {/* Apparition progressive du Ljam et du Rkāb */}
-          <div className={styles.horseSideStack}>
-            <article
-              className={`fragment custom ${styles.revealSide} ${styles.tackItemCard}`}
-              data-fragment-index="0"
-            >
-              <div className={styles.tackThumb}>
-                <Image
-                  src={bridleDetailImg}
-                  alt="Détail du Ljam, bride et harnachement brodé sur la tête d’un cheval de Tbourida"
-                  fill
-                  sizes="260px"
-                  quality={80}
-                  className={styles.ljamImg}
-                />
-              </div>
-              <div className={styles.tackMeta}>
-                <div className={styles.tackTitleRow}>
-                  <h2 className={styles.termFr}>Ljam</h2>
-                  <span className={styles.termAr} dir="rtl" lang="ar">
-                    اللجام
-                  </span>
-                </div>
-                <p className={styles.termRole}>Conduite &amp; maîtrise</p>
-                <p className={styles.termDesc}>
-                  Équipement permettant de guider le cheval, également orné en
-                  harmonie avec la selle.
-                </p>
-              </div>
-            </article>
-
-            <article
-              className={`fragment custom ${styles.revealSide} ${styles.tackItemCard} ${styles.tackItemCardGold}`}
-              data-fragment-index="1"
-            >
-              <div className={styles.tackThumb}>
-                <Image
-                  src={SERJ_IMG_SRC}
-                  alt="Gros plan sur le Rkāb, étrier traditionnel suspendu sous la selle"
-                  fill
-                  sizes="260px"
-                  quality={80}
-                  className={styles.rkabImg}
-                />
-              </div>
-              <div className={styles.tackMeta}>
-                <div className={styles.tackTitleRow}>
-                  <h2 className={styles.termFr}>Rkāb</h2>
-                  <span className={styles.termAr} dir="rtl" lang="ar">
-                    الركاب
-                  </span>
-                </div>
-                <p className={styles.termRole}>Appui &amp; équilibre</p>
-                <p className={styles.termDesc}>
-                  Étriers traditionnels offrant au cavalier stabilité et
-                  maintien durant la charge.
-                </p>
-              </div>
-            </article>
-
-            <div
-              className={`fragment custom ${styles.revealUp} ${styles.horseTransitionNote}`}
-              data-fragment-index="2"
-            >
-              <MoroccanStar className={styles.bridgeStar} strokeWidth={4} />
-              <span>
-                En écho à la parure du cheval, la tenue du cavalier obéit aux
-                mêmes codes traditionnels…
-              </span>
-            </div>
+        {/* SÉQUENCE 3 (fragment 4) — Vue d'ensemble centrée autour du Serj */}
+        <div
+          className={`fragment custom ${chevalStyles.bottomBand} ${chevalStyles.bandOverview}`}
+          data-fragment-index="4"
+        >
+          <div className={chevalStyles.bandInner}>
+            <MoroccanStar className={chevalStyles.bandStar} strokeWidth={4} />
+            <p className={chevalStyles.bandText}>
+              Autour du{" "}
+              <span className={chevalStyles.bandAccent}>Serj (السرج)</span>,
+              chaque élément s&apos;intègre pour former une parure harmonieuse.
+            </p>
+            <MoroccanStar className={chevalStyles.bandStar} strokeWidth={4} />
           </div>
+        </div>
+
+        {/* SÉQUENCE 4 (fragment 5) — Transition fluide vers l'équipement du cavalier */}
+        <div
+          className={`fragment custom ${chevalStyles.bottomBand} ${chevalStyles.bandTransition}`}
+          data-fragment-index="5"
+        >
+          <div className={chevalStyles.bandInner}>
+            <MoroccanStar className={chevalStyles.bandStar} strokeWidth={4} />
+            <p className={chevalStyles.bandText}>
+              Après la parure du cheval, découvrons{" "}
+              <span className={chevalStyles.bandAccentEmerald}>
+                la tenue traditionnelle du cavalier
+              </span>
+              …
+            </p>
+            <MoroccanStar className={chevalStyles.bandStar} strokeWidth={4} />
+          </div>
+        </div>
+
+        {/* Indicateur de progression discret */}
+        <div className={chevalStyles.stepDots} aria-hidden="true">
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot0}`} />
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot1}`} />
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot2}`} />
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot3}`} />
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot4}`} />
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot5}`} />
+          <span className={`${chevalStyles.dot} ${chevalStyles.dot6}`} />
         </div>
       </div>
     </Slide>
