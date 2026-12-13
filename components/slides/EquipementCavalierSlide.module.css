@@ -137,7 +137,7 @@
 .header {
   position: absolute;
   z-index: 14;
-  top: 36px;
+  top: 56px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -147,32 +147,20 @@
   pointer-events: none;
 }
 
-.titleAr {
+.titleFr {
   margin: 0;
-  font-family: var(--font-ar);
-  font-size: 54px;
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: 0;
-  color: var(--carmine);
-  unicode-bidi: isolate;
-  opacity: 0;
-}
-
-.subtitle {
-  margin: 2px 0 0;
   font-family: var(--font-fr);
-  font-size: 26px;
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.2;
-  color: var(--emerald);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--carmine);
+  white-space: nowrap;
   opacity: 0;
 }
 
 .headerRule {
-  margin-top: 10px;
-  width: 320px;
+  margin-top: 12px;
+  width: 340px;
   height: 1.5px;
   background: linear-gradient(
     90deg,
@@ -186,16 +174,12 @@
   opacity: 0;
 }
 
-:global(.reveal section.present) .titleAr {
+:global(.reveal section.present) .titleFr {
   animation: focusRise 1s var(--ease-cinematic) 0.16s both;
 }
 
-:global(.reveal section.present) .subtitle {
-  animation: fadeRise 0.9s var(--ease-smooth) 0.36s both;
-}
-
 :global(.reveal section.present) .headerRule {
-  animation: drawCenter 0.95s var(--ease-cinematic) 0.52s both;
+  animation: drawCenter 0.95s var(--ease-cinematic) 0.42s both;
 }
 
 /* ── PORTRAIT CENTRAL DU CAVALIER (394 × 650, centré à 960, 532) ────────── */
@@ -1071,8 +1055,7 @@
   display: none !important;
 }
 
-:global(html.reveal-print) .titleAr,
-:global(html.reveal-print) .subtitle,
+:global(html.reveal-print) .titleFr,
 :global(html.reveal-print) .headerRule,
 :global(html.reveal-print) .portraitAura,
 :global(html.reveal-print) .compassSvg,

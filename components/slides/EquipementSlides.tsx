@@ -490,12 +490,9 @@ export function EquipementChevalSlide() {
 
         {/* En-tête centré (Séquence 1) */}
         <header className={chevalStyles.header}>
-          <h1 className={chevalStyles.titleAr} dir="rtl" lang="ar">
-            عتاد الفرس
-          </h1>
-          <p className={chevalStyles.subtitle}>
+          <h1 className={chevalStyles.titleFr}>
             Les éléments du harnachement traditionnel
-          </p>
+          </h1>
           <div className={chevalStyles.headerRule} aria-hidden="true" />
         </header>
 
@@ -847,12 +844,9 @@ export function EquipementCavalierSlide() {
 
         {/* SÉQUENCE 1 — En-tête centré */}
         <header className={cavalierStyles.header}>
-          <h1 className={cavalierStyles.titleAr} dir="rtl" lang="ar">
-            عتاد الفارس
-          </h1>
-          <p className={cavalierStyles.subtitle}>
+          <h1 className={cavalierStyles.titleFr}>
             L&apos;équipement traditionnel du cavalier
-          </p>
+          </h1>
           <div className={cavalierStyles.headerRule} aria-hidden="true" />
         </header>
 
