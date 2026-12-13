@@ -13,10 +13,11 @@ const SRC = {
 };
 
 /* Géométrie (canevas 1920×1080) */
-const SIZE = 260; // côté de l'icône
-const SPACING = 120; // pas entre cavaliers sur la ligne d'arrivée
-const FINAL_TOP = 616; // pieds sur la ligne blanche (y ≈ 850)
-const VANISH = { y: 392, scale: 0.06 }; // point de fuite (porte au fond du Mehrek)
+const SIZE = 300; // côté de l'icône
+const SPACING = 128; // pas entre cavaliers sur la ligne d'arrivée
+const FEET_Y = 850; // pieds sur la ligne blanche
+const FINAL_TOP = FEET_Y - 0.9 * SIZE;
+const VANISH = { y: 388, scale: 0.24 }; // point de fuite (porte au fond du Mehrek)
 
 type Role = "moqaddem" | "kthaf" | "maazate" | "autre";
 type Rider = {
@@ -88,7 +89,7 @@ export default function SorbaSlide() {
         {riders.map((r, i) => {
           const k = i - 7;
           const dx = k * SPACING * (VANISH.scale - 1);
-          const dy = VANISH.y - (FINAL_TOP + SIZE / 2);
+          const dy = VANISH.y - (FINAL_TOP + 0.88 * SIZE);
           const style = {
             left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
             top: FINAL_TOP,
@@ -97,14 +98,14 @@ export default function SorbaSlide() {
             "--s": VANISH.scale,
             "--delay": `${r.delay}s`,
             // plus les cavaliers sont éloignés du centre, plus ils sont à l'arrière-plan pendant l'approche
-            zIndex: 10 + (r.role === "moqaddem" ? 3 : r.role === "kthaf" ? 2 : 1),
+            zIndex: 10 + (7 - Math.abs(k)),
           } as CSSProperties;
           return (
             <div key={i} className={`${styles.rider} fragment`} data-fragment-index={r.step} style={style}>
               <div className={styles.bob}>
                 <span className={styles.shadow} />
                 <span className={styles.dust} />
-                <Image src={r.src} alt={r.label ? r.label.fr : "Cavalier"} width={2048} height={2048} sizes="260px" className={styles.sprite} />
+                <Image src={r.src} alt={r.label ? r.label.fr : "Cavalier"} width={2048} height={2048} sizes="300px" className={styles.sprite} />
                 {r.label ? (
                   <div className={styles.label}>
                     <span className={`${styles.labelFr} ${r.role === "moqaddem" ? styles.labelFrStrong : ""}`}>{r.label.fr}</span>
