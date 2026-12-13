@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Slide from "@/components/ui/Slide";
+import SlideFrame from "@/components/ui/SlideFrame";
 import styles from "./SorbaSlide.module.css";
 
 const F = "/images/icons/face";
@@ -68,15 +69,18 @@ export default function SorbaSlide() {
       notes="Exemple d’une sorba de 15 cavaliers dans le Mehrek (المحرك). Les cavaliers apparaissent au point de fuite, puis avancent jusqu’à la ligne d’arrivée : d’abord le Moqaddem (المقدم) au centre, puis les deux Kthaf Al Moqaddem (كثاف المقدم), puis les deux Maâzates (المعزات) aux extrémités, enfin les dix autres cavaliers. Durée : 1 min 30."
     >
       <div className={styles.stage}>
-        <Image
-          src="/images/icons/face/mahrek-tbourida.jpeg"
-          alt="Le Mehrek vu de face, bordé de tentes et de drapeaux"
-          fill
-          priority
-          sizes="1920px"
-          className="object-cover"
-        />
-        <div className={styles.veil} />
+        <div className={styles.backdrop}>
+  <Image
+            src="/images/icons/face/mahrek-tbourida.jpeg"
+            alt="Le Mehrek vu de face, bordé de tentes et de drapeaux"
+            fill
+            priority
+            sizes="1920px"
+            className="object-cover"
+          />
+        </div>
+
+        <SlideFrame />
 
         <header className={styles.plaque}>
           <p className={styles.eyebrow}>II · Les composantes</p>
