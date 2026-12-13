@@ -13,8 +13,8 @@ const SHORTS_EMBED_URL = `https://www.youtube.com/embed/${SHORTS_ID}?autoplay=1&
 const SHORTS_WATCH_URL = `https://www.youtube.com/shorts/${SHORTS_ID}`;
 
 const PROOF_ID = "bApI7HLABGU";
-const PROOF_START_SECONDS = 82; // 01:22
-const PROOF_END_SECONDS = 112; // 01:52
+const PROOF_START_SECONDS = 86; // 01:26
+const PROOF_END_SECONDS = 107; // 01:47
 const PROOF_EMBED_URL = `https://www.youtube.com/embed/${PROOF_ID}?start=${PROOF_START_SECONDS}&end=${PROOF_END_SECONDS}&autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1`;
 const PROOF_WATCH_URL = `https://www.youtube.com/watch?v=${PROOF_ID}&t=${PROOF_START_SECONDS}s`;
 
@@ -156,7 +156,7 @@ export default function ChamikhSlide() {
         info?: number | { playerState?: number; currentTime?: number };
       };
 
-      // État YouTube 1 = PLAYING, 0 = ENDED (fin de l'extrait à 01:52)
+      // État YouTube 1 = PLAYING, 0 = ENDED (fin de l'extrait à 01:47)
       if (data.event === "onStateChange") {
         if (data.info === 1) {
           hasStartedPlaying = true;
@@ -426,7 +426,7 @@ export default function ChamikhSlide() {
         </div>
       </div>
 
-      {/* SÉQUENCE 4b (fragment 3) — Témoignage vidéo (01:22 → 01:52) sous le prix */}
+      {/* SÉQUENCE 4b (fragment 3) — Témoignage vidéo (01:26 → 01:47) sous le prix */}
       <div
         ref={proofStageRef}
         className={`fragment custom ${styles.stageProof}`}
@@ -436,14 +436,14 @@ export default function ChamikhSlide() {
           <iframe
             ref={proofIframeRef}
             className={styles.proofIframe}
-            title="Témoignage sur la valeur de Chamikh (01:22 à 01:52)"
+            title="Témoignage sur la valeur de Chamikh (01:26 à 01:47)"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
           />
         </div>
         <div className={styles.proofMeta}>
-          <span>Témoignage · Extrait 01:22 – 01:52</span>
+          <span>Témoignage · Extrait 01:26 – 01:47</span>
           <a
             className={styles.videoLink}
             href={PROOF_WATCH_URL}
@@ -517,9 +517,9 @@ export default function ChamikhSlide() {
           réagir la salle quelques secondes.
         </p>
         <p>
-          <strong>Clic 4 — Témoignage vidéo (01:22 → 01:52) :</strong> Le prix
+          <strong>Clic 4 — Témoignage vidéo (01:26 → 01:47) :</strong> Le prix
           glisse vers le haut et la séquence YouTube d’un témoin du domaine
-          démarre automatiquement de 1:22 à 1:52 pour appuyer la crédibilité du
+          démarre automatiquement de 1:26 à 1:47 pour appuyer la crédibilité du
           montant annoncé.
         </p>
         <p>
