@@ -399,12 +399,12 @@ const HORSE_TACK_COMPONENTS: readonly HorseTackComponent[] = [
     id: "rkabates",
     fragmentIndex: 3,
     number: "04",
-    arabicName: "الركاب",
+    arabicName: "الركَّابات",
     titleFr: "Rkābates · Les étriers",
     description:
       "Éléments associés à la selle, permettant au cavalier de prendre appui durant la prestation.",
     image: rekabatesImg,
-    alt: "Rkābates (الركاب), étriers traditionnels associés à la selle de Tbourida",
+    alt: "Rkābates (الركَّابات), étriers traditionnels associés à la selle de Tbourida",
     sideClass: chevalStyles.sideRight,
     posClass: chevalStyles.posRkabates,
     thumbClass: chevalStyles.thumbRkabates,
@@ -450,7 +450,7 @@ export function EquipementChevalSlide() {
             broderies et son intégration dans l&apos;ensemble du harnachement.
           </p>
           <p>
-            <strong>Clic 4 — 04 الركاب (Rkābates) :</strong> Présenter les
+            <strong>Clic 4 — 04 الركَّابات (Rkābates) :</strong> Présenter les
             étriers associés à la selle permettant au cavalier de prendre appui.
           </p>
           <p>
