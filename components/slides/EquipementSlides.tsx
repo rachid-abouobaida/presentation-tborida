@@ -10,10 +10,15 @@ import equipementChevalEddirImg from "@/public/images/equipement-cheval-eddir.jp
 import serjDetailImg from "@/public/images/serj.jpg";
 import rekabatesImg from "@/public/images/rekabates.png";
 import equipementCavalierImg from "@/public/images/equipement-cavalier.jpeg";
+import cavalierHabillementImg from "@/public/images/cavalier-habillement.png";
+import cavalierTmagImg from "@/public/images/equipement-cavalier-tmag.jpeg";
+import cavalierMekhlaImg from "@/public/images/equipement-cavalier-fuse.jpeg";
+import cavalierSekineImg from "@/public/images/equipement-cavalier-sekine.jpeg";
 import bridleDetailImg from "@/public/images/cheval-bergui-mahrouq.jpg";
 import riderBootsImg from "@/public/images/equipement-bott.jpeg";
 import tentHeritageImg from "@/public/images/bg-slide0.jpeg";
 
+import cavalierStyles from "./EquipementCavalierSlide.module.css";
 import chevalStyles from "./EquipementChevalSlide.module.css";
 import introStyles from "./EquipementIntroSlide.module.css";
 import styles from "./EquipementSlides.module.css";
@@ -721,8 +726,66 @@ export function EquipementChevalSlide() {
   );
 }
 
+const REGIONAL_STYLES = [
+  "Nasiria",
+  "Khiyatiya",
+  "Charkaouia",
+  "Rahalia",
+  "…",
+] as const;
+
+type RiderLeader = {
+  id: string;
+  leaderClass: string;
+  pathD: string;
+  anchorX: number;
+  anchorY: number;
+  endX: number;
+  endY: number;
+};
+
+const RIDER_LEADERS: readonly RiderLeader[] = [
+  {
+    id: "habillement",
+    leaderClass: cavalierStyles.leader0,
+    pathD: "M 897 493 L 724 319 L 658 319",
+    anchorX: 897,
+    anchorY: 493,
+    endX: 658,
+    endY: 319,
+  },
+  {
+    id: "tmag",
+    leaderClass: cavalierStyles.leader1,
+    pathD: "M 968 812 L 732 634 L 668 634",
+    anchorX: 968,
+    anchorY: 812,
+    endX: 668,
+    endY: 634,
+  },
+  {
+    id: "mekhla",
+    leaderClass: cavalierStyles.leader2,
+    pathD: "M 1074 428 L 1208 329 L 1272 329",
+    anchorX: 1074,
+    anchorY: 428,
+    endX: 1272,
+    endY: 329,
+  },
+  {
+    id: "sekine",
+    leaderClass: cavalierStyles.leader3,
+    pathD: "M 1157 681 L 1272 681",
+    anchorX: 1157,
+    anchorY: 681,
+    endX: 1272,
+    endY: 681,
+  },
+];
+
 /**
- * Slide 17 — عتاد الفارس : L’équipement du cavalier
+ * Slide 16 — عتاد الفارس : L’équipement du cavalier
+ * Planche illustrée interactive autour du portrait central du cavalier.
  */
 export function EquipementCavalierSlide() {
   return (
@@ -731,162 +794,392 @@ export function EquipementCavalierSlide() {
       notes={
         <>
           <p>
-            <strong>Ouverture :</strong> Observer la photographie authentique
-            d’un cavalier se préparant sous la tente avant la Tbourida.
+            <strong>Séquence 1 — Apparition du cavalier (entrée) :</strong>{" "}
+            Laisser le public observer le portrait central du cavalier avant de
+            dévoiler ses attributs un à un.
           </p>
           <p>
-            <strong>Clics 1 à 3 — La tenue traditionnelle :</strong> Présenter
-            successivement la Jellaba (الجلابة), la Rezza (الرزة) et les bottes
-            traditionnelles montantes en cuir appelées Tmag (التماڭ) — bien
-            distinctes des babouches ordinaires.
+            <strong>Clic 1 — 01 الزي التقليدي (L&apos;habillement traditionnel) :</strong>{" "}
+            Expliquer que l&apos;habillement varie selon l&apos;identité
+            régionale de la Sorba et l&apos;école ou le style de Tbourida
+            qu&apos;elle pratique (ex. Nasiria, Khiyatiya, Charkaouia,
+            Rahalia…).
           </p>
           <p>
-            <strong>Clic 4 — La Mekḥla (المكحلة) :</strong> Préciser
-            séparément que le fusil traditionnel est un élément associé à la
-            prestation de la Tbourida, et non un vêtement.
+            <strong>Clic 2 — 02 TMAG :</strong> Présenter la chaussure
+            traditionnelle montante du cavalier de Tbourida, distincte de la
+            Belgha ou d&apos;une chaussure ordinaire.
+          </p>
+          <p>
+            <strong>Clic 3 — 03 المكحلة (La Mekḥla) :</strong> Mettre en valeur
+            le fusil traditionnel emblématique, indissociable de l&apos;identité
+            visuelle de la prestation de Tbourida.
+          </p>
+          <p>
+            <strong>Clic 4 — 04 سْكِين (Sekine) :</strong> Présenter sobrement
+            cet attribut sous son appellation traditionnelle.
+          </p>
+          <p>
+            <strong>Clic 5 — Composition finale :</strong> Vue d&apos;ensemble
+            rassemblant les quatre attributs autour du portrait central du
+            cavalier.
           </p>
         </>
       }
     >
-      <div className={styles.bgAtmosphere} aria-hidden="true" />
-      <div className={styles.grain} aria-hidden="true" />
+      <div className={cavalierStyles.bgAtmosphere} aria-hidden="true" />
+      <div className={cavalierStyles.grain} aria-hidden="true" />
+      <div className={cavalierStyles.sunGlow} aria-hidden="true" />
       <SlideFrame />
 
-      <div className={styles.stageRoot}>
-        <header className={styles.header}>
-          <p className={styles.eyebrow}>
-            II · L’équipement traditionnel · Le cavalier
-          </p>
-          <div className={styles.headerRow}>
-            <h1 className={styles.titleFr}>L’équipement du cavalier</h1>
-            <p className={styles.titleArSide} dir="rtl" lang="ar">
-              عتاد الفارس
-            </p>
+      <div className={cavalierStyles.stageRoot}>
+        {/* Repères éditoriaux supérieurs */}
+        <div className={cavalierStyles.topBar}>
+          <div className={cavalierStyles.topLeft}>
+            <span className={cavalierStyles.topTag}>II · Composantes</span>
+            <span className={cavalierStyles.topRule} aria-hidden="true" />
+            <span className={cavalierStyles.topEyebrow}>
+              L&apos;équipement du cavalier
+            </span>
           </div>
-          <GoldDivider className="mt-4" width={360} />
+          <span className={cavalierStyles.topRight}>02 · Le cavalier</span>
+        </div>
+
+        {/* SÉQUENCE 1 — En-tête centré */}
+        <header className={cavalierStyles.header}>
+          <h1 className={cavalierStyles.titleAr} dir="rtl" lang="ar">
+            عتاد الفارس
+          </h1>
+          <p className={cavalierStyles.subtitle}>
+            L&apos;équipement traditionnel du cavalier
+          </p>
+          <div className={cavalierStyles.headerRule} aria-hidden="true" />
         </header>
 
-        <div className={styles.riderGrid}>
-          {/* Photographie authentique du cavalier en préparation */}
-          <div className={styles.riderPortraitCol}>
-            <div className={`${styles.photoFrame} ${styles.riderPhotoFrame}`}>
-              <Image
-                src={riderBootsImg}
-                alt="Cavalier de Tbourida portant Jellaba, Rezza, bottes traditionnelles montantes en cuir Tmag et Mekḥla en bandoulière"
-                fill
-                sizes="520px"
-                quality={80}
-                className={styles.riderHeroImg}
+        {/* Portrait central du cavalier + rose dorée + zones anatomiques */}
+        <div className={cavalierStyles.centerStage} aria-hidden="true">
+          <div className={cavalierStyles.portraitAura} />
+          <svg
+            viewBox="0 0 676 676"
+            fill="none"
+            className={cavalierStyles.compassSvg}
+          >
+            <g className={cavalierStyles.compassRingSpin}>
+              <circle
+                cx="338"
+                cy="338"
+                r="318"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="4 10"
+                opacity="0.52"
               />
-              <div className={styles.photoScrim} aria-hidden="true" />
-              <div className={styles.photoCaption}>
-                <span>Préparation du cavalier</span>
-                <span className={styles.arabicInline} dir="rtl" lang="ar">
-                  عتاد الفارس
+              <polygon
+                points="338,14 343,20 338,26 333,20"
+                fill="currentColor"
+                opacity="0.72"
+              />
+              <polygon
+                points="338,650 343,656 338,662 333,656"
+                fill="currentColor"
+                opacity="0.72"
+              />
+              <polygon
+                points="14,338 20,333 26,338 20,343"
+                fill="currentColor"
+                opacity="0.72"
+              />
+              <polygon
+                points="650,338 656,333 662,338 656,343"
+                fill="currentColor"
+                opacity="0.72"
+              />
+            </g>
+            <circle
+              cx="338"
+              cy="338"
+              r="268"
+              stroke="currentColor"
+              strokeWidth="1"
+              opacity="0.24"
+            />
+          </svg>
+
+          <div className={cavalierStyles.portraitFrame}>
+            <Image
+              src={equipementCavalierImg}
+              alt="Portrait central du cavalier de Tbourida dans sa tenue traditionnelle avec sa Mekḥla et ses bottes TMAG"
+              fill
+              sizes="480px"
+              quality={85}
+              className={cavalierStyles.portraitImg}
+            />
+            <span
+              className={`${cavalierStyles.zoneSpot} ${cavalierStyles.spotHabillement}`}
+            />
+            <span
+              className={`${cavalierStyles.zoneSpot} ${cavalierStyles.spotTmag}`}
+            />
+            <span
+              className={`${cavalierStyles.zoneSpot} ${cavalierStyles.spotMekhla}`}
+            />
+          </div>
+        </div>
+
+        {/* Invite initiale discrète */}
+        <p className={cavalierStyles.initialPrompt}>
+          Quatre attributs emblématiques composent la tenue du cavalier…
+        </p>
+
+        {/* Lignes de repérage SVG animées */}
+        <svg
+          viewBox="0 0 1920 1080"
+          className={cavalierStyles.leadersSvg}
+          aria-hidden="true"
+        >
+          {RIDER_LEADERS.map((leader) => (
+            <g
+              key={leader.id}
+              className={`${cavalierStyles.leaderGroup} ${leader.leaderClass}`}
+            >
+              <path d={leader.pathD} className={cavalierStyles.leaderPath} />
+              <circle
+                cx={leader.anchorX}
+                cy={leader.anchorY}
+                r="9"
+                className={cavalierStyles.leaderRing}
+              />
+              <circle
+                cx={leader.anchorX}
+                cy={leader.anchorY}
+                r="4"
+                className={cavalierStyles.leaderDot}
+              />
+              <circle
+                cx={leader.endX}
+                cy={leader.endY}
+                r="3.5"
+                className={cavalierStyles.leaderEndDot}
+              />
+            </g>
+          ))}
+        </svg>
+
+        {/* SÉQUENCE 2 (fragment 0) — 01 الزي التقليدي | L'habillement traditionnel */}
+        <article
+          className={`fragment custom ${cavalierStyles.itemPlate} ${cavalierStyles.posHabillement}`}
+          data-fragment-index="0"
+        >
+          <div className={cavalierStyles.plateRow}>
+            <div
+              className={`${cavalierStyles.thumbWrap} ${cavalierStyles.thumbMaskLeft} ${cavalierStyles.thumbHabillement}`}
+            >
+              <Image
+                src={cavalierHabillementImg}
+                alt="Cavaliers de Tbourida en tenue traditionnelle illustrant la diversité régionale de l’habillement"
+                fill
+                sizes="300px"
+                quality={85}
+                className={`${cavalierStyles.thumbImg} ${cavalierStyles.imgHabillement}`}
+              />
+            </div>
+
+            <div className={cavalierStyles.plateBody}>
+              <div className={cavalierStyles.topRow}>
+                <span className={cavalierStyles.itemNum}>01</span>
+                <span
+                  className={`${cavalierStyles.itemAr} ${cavalierStyles.itemArCompact}`}
+                  dir="rtl"
+                  lang="ar"
+                >
+                  الزي التقليدي
+                </span>
+              </div>
+              <div className={cavalierStyles.itemRule} aria-hidden="true" />
+              <h2 className={cavalierStyles.itemTitleFr}>
+                L&apos;habillement traditionnel
+              </h2>
+              <p className={cavalierStyles.itemDesc}>
+                L&apos;habillement varie selon l&apos;identité régionale de la
+                Sorba et l&apos;école ou le style de Tbourida qu&apos;elle
+                pratique.
+              </p>
+            </div>
+          </div>
+
+          <div className={cavalierStyles.regionalStrip}>
+            <span className={cavalierStyles.regionalLabel}>
+              Nous citons à titre d&apos;exemple
+            </span>
+            <div className={cavalierStyles.regionalPills}>
+              {REGIONAL_STYLES.map((name) => (
+                <span key={name} className={cavalierStyles.regionalPill}>
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        {/* SÉQUENCE 3 (fragment 1) — 02 TMAG | La chaussure traditionnelle */}
+        <article
+          className={`fragment custom ${cavalierStyles.itemPlate} ${cavalierStyles.posTmag}`}
+          data-fragment-index="1"
+        >
+          <div className={cavalierStyles.plateRow}>
+            <div
+              className={`${cavalierStyles.thumbWrap} ${cavalierStyles.thumbMaskZoom} ${cavalierStyles.thumbTmag}`}
+            >
+              <Image
+                src={cavalierTmagImg}
+                alt="TMAG, chaussure montante traditionnelle en cuir brodé du cavalier de Tbourida"
+                fill
+                sizes="300px"
+                quality={85}
+                className={`${cavalierStyles.thumbImg} ${cavalierStyles.imgTmag}`}
+              />
+            </div>
+
+            <div className={cavalierStyles.plateBody}>
+              <div className={cavalierStyles.topRow}>
+                <span className={cavalierStyles.itemNum}>02</span>
+                <span className={cavalierStyles.itemAr} dir="rtl" lang="ar">
+                  التماڭ
+                </span>
+              </div>
+              <div className={cavalierStyles.itemRule} aria-hidden="true" />
+              <h2 className={cavalierStyles.itemTitleFr}>
+                TMAG · La chaussure traditionnelle
+              </h2>
+              <p className={cavalierStyles.itemDesc}>
+                Chaussure traditionnelle du cavalier de Tbourida, à la forme
+                montante caractéristique, conçue pour la tenue équestre.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        {/* SÉQUENCE 4 (fragment 2) — 03 المكحلة | La Mekḥla */}
+        <article
+          className={`fragment custom ${cavalierStyles.itemPlate} ${cavalierStyles.posMekhla}`}
+          data-fragment-index="2"
+        >
+          <div className={cavalierStyles.plateRow}>
+            <div
+              className={`${cavalierStyles.thumbWrap} ${cavalierStyles.thumbMaskTop} ${cavalierStyles.thumbMekhla}`}
+            >
+              <Image
+                src={cavalierMekhlaImg}
+                alt="La Mekḥla (المكحلة), fusil traditionnel orné associé à la prestation de Tbourida"
+                fill
+                sizes="180px"
+                quality={85}
+                className={`${cavalierStyles.thumbImg} ${cavalierStyles.imgMekhla}`}
+              />
+            </div>
+
+            <div className={cavalierStyles.plateBody}>
+              <div className={cavalierStyles.topRow}>
+                <span className={cavalierStyles.itemNum}>03</span>
+                <span className={cavalierStyles.itemAr} dir="rtl" lang="ar">
+                  المكحلة
+                </span>
+              </div>
+              <div className={cavalierStyles.itemRule} aria-hidden="true" />
+              <h2 className={cavalierStyles.itemTitleFr}>La Mekḥla</h2>
+              <p className={cavalierStyles.itemDesc}>
+                Fusil traditionnel associé à la prestation de Tbourida, pièce
+                emblématique de son identité visuelle.
+              </p>
+              <div className={cavalierStyles.keywordsRow}>
+                <span className={cavalierStyles.keywordTag}>
+                  Prestation traditionnelle
+                </span>
+                <span className={cavalierStyles.keywordTag}>
+                  Identité visuelle
                 </span>
               </div>
             </div>
           </div>
+        </article>
 
-          {/* Tenue traditionnelle + bloc distinct pour la Mekḥla */}
-          <div className={styles.riderContentCol}>
-            <div className={styles.attireSection}>
-              <div className={styles.sectionChip}>
-                <span className={styles.chipDiamond} aria-hidden="true" />
-                <span>La tenue traditionnelle</span>
-              </div>
-
-              <div className={styles.attireList}>
-                <article
-                  className={`fragment custom ${styles.revealSide} ${styles.attireRow}`}
-                  data-fragment-index="0"
-                >
-                  <span className={styles.attireNum}>01</span>
-                  <div className={styles.attireMain}>
-                    <div className={styles.attireHead}>
-                      <h2 className={styles.attireFr}>Jellaba</h2>
-                      <span className={styles.attireAr} dir="rtl" lang="ar">
-                        الجلابة
-                      </span>
-                    </div>
-                    <p className={styles.attireDesc}>
-                      Vêtement traditionnel porté par les cavaliers de la Sorba.
-                    </p>
-                  </div>
-                </article>
-
-                <article
-                  className={`fragment custom ${styles.revealSide} ${styles.attireRow}`}
-                  data-fragment-index="1"
-                >
-                  <span className={styles.attireNum}>02</span>
-                  <div className={styles.attireMain}>
-                    <div className={styles.attireHead}>
-                      <h2 className={styles.attireFr}>Rezza</h2>
-                      <span className={styles.attireAr} dir="rtl" lang="ar">
-                        الرزة
-                      </span>
-                    </div>
-                    <p className={styles.attireDesc}>
-                      Turban traditionnel noué sur la tête du cavalier.
-                    </p>
-                  </div>
-                </article>
-
-                <article
-                  className={`fragment custom ${styles.revealSide} ${styles.attireRow} ${styles.attireRowHighlight}`}
-                  data-fragment-index="2"
-                >
-                  <span className={styles.attireNum}>03</span>
-                  <div className={styles.attireMain}>
-                    <div className={styles.attireHead}>
-                      <h2 className={styles.attireFr}>Tmag</h2>
-                      <span className={styles.attireAr} dir="rtl" lang="ar">
-                        التماڭ
-                      </span>
-                    </div>
-                    <p className={styles.attireDesc}>
-                      Bottes traditionnelles montantes en cuir, souvent ornées
-                      de broderies.
-                    </p>
-                  </div>
-                </article>
-              </div>
+        {/* SÉQUENCE 5 (fragment 3) — 04 سْكِين | Sekine (présentation sobre) */}
+        <article
+          className={`fragment custom ${cavalierStyles.itemPlate} ${cavalierStyles.posSekine}`}
+          data-fragment-index="3"
+        >
+          <div className={cavalierStyles.plateRow}>
+            <div
+              className={`${cavalierStyles.thumbWrap} ${cavalierStyles.thumbMaskBottom} ${cavalierStyles.thumbSekine}`}
+            >
+              <Image
+                src={cavalierSekineImg}
+                alt="Sekine (سْكِين), attribut traditionnel du cavalier de Tbourida"
+                fill
+                sizes="140px"
+                quality={85}
+                className={`${cavalierStyles.thumbImg} ${cavalierStyles.imgSekine}`}
+              />
             </div>
 
-            {/* Élément distinct : la Mekḥla (non vêtement) */}
-            <aside
-              className={`fragment custom ${styles.revealUp} ${styles.mekhlaSeparate}`}
-              data-fragment-index="3"
-              aria-label="Élément associé à la prestation : la Mekḥla"
-            >
-              <div className={styles.mekhlaThumb}>
-                <Image
-                  src={riderBootsImg}
-                  alt="Détail de la Mekḥla, fusil traditionnel marocain orné"
-                  fill
-                  sizes="200px"
-                  quality={80}
-                  className={styles.mekhlaImg}
-                />
+            <div className={cavalierStyles.plateBody}>
+              <div className={cavalierStyles.topRow}>
+                <span className={cavalierStyles.itemNum}>04</span>
+                <span
+                  className={`${cavalierStyles.itemAr} ${cavalierStyles.itemArHero}`}
+                  dir="rtl"
+                  lang="ar"
+                >
+                  سْكِين
+                </span>
               </div>
-              <div>
-                <p className={styles.mekhlaKicker}>
-                  Élément associé à la prestation · hors tenue vestimentaire
-                </p>
-                <div className={styles.mekhlaHead}>
-                  <h2 className={styles.mekhlaFr}>Mekḥla</h2>
-                  <span className={styles.mekhlaAr} dir="rtl" lang="ar">
-                    المكحلة
-                  </span>
-                </div>
-                <p className={styles.mekhlaDesc}>
-                  Fusil traditionnel de Tbourida, porté par le cavalier pour la
-                  salve collective.
-                </p>
-              </div>
-            </aside>
+              <div className={cavalierStyles.itemRule} aria-hidden="true" />
+              <h2
+                className={`${cavalierStyles.itemTitleFr} ${cavalierStyles.itemTitleLarge}`}
+              >
+                Sekine
+              </h2>
+              <p className={cavalierStyles.itemSubtleNote}>
+                Appellation traditionnelle
+              </p>
+            </div>
           </div>
+        </article>
+
+        {/* SÉQUENCE 6 (fragment 4) — Composition finale autour du cavalier */}
+        <div
+          className={`fragment custom ${cavalierStyles.finalBand}`}
+          data-fragment-index="4"
+        >
+          <div className={cavalierStyles.finalBandInner}>
+            <MoroccanStar
+              className={cavalierStyles.bandStar}
+              strokeWidth={4}
+            />
+            <p className={cavalierStyles.bandText}>
+              <span className={cavalierStyles.bandAccentEmerald}>
+                Habillement régional
+              </span>
+              , <span className={cavalierStyles.bandAccent}>TMAG</span>,{" "}
+              <span className={cavalierStyles.bandAccent}>Mekḥla</span> et{" "}
+              <span className={cavalierStyles.bandAccent}>Sekine</span>{" "}
+              composent l&apos;allure traditionnelle du cavalier.
+            </p>
+            <MoroccanStar
+              className={cavalierStyles.bandStar}
+              strokeWidth={4}
+            />
+          </div>
+        </div>
+
+        {/* Indicateur de progression discret (6 séquences) */}
+        <div className={cavalierStyles.stepDots} aria-hidden="true">
+          <span className={`${cavalierStyles.dot} ${cavalierStyles.dot0}`} />
+          <span className={`${cavalierStyles.dot} ${cavalierStyles.dot1}`} />
+          <span className={`${cavalierStyles.dot} ${cavalierStyles.dot2}`} />
+          <span className={`${cavalierStyles.dot} ${cavalierStyles.dot3}`} />
+          <span className={`${cavalierStyles.dot} ${cavalierStyles.dot4}`} />
+          <span className={`${cavalierStyles.dot} ${cavalierStyles.dot5}`} />
         </div>
       </div>
     </Slide>
