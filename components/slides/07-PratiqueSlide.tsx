@@ -11,13 +11,14 @@ import talqaImg from "@/public/images/talqa-taoufiq-naciri.png";
 import styles from "./PratiqueSlide.module.css";
 
 /* ── Simulation du premier temps (identique au slide 16 : Mehrek + 15 cavaliers) ── */
-const F = "/images/icons/face";
-const SRC = {
-  moqaddem: `${F}/cavalier-face-noir.png`,
-  kthaf: `${F}/cavalier-face-gris-pommele.png`,
-  maazate: `${F}/cavalier-face-bai-brule.png`,
-  blanc: `${F}/cavalier-face-blanc-eclat.png`,
-  clair: `${F}/cavalier-face-bai-clair.png`,
+const FACE_DIR = "/images/icons/face";
+const SALUT_DIR = "/images/icons/salut";
+const RIDER_FILES = {
+  moqaddem: "cavalier-face-noir.png",
+  kthaf: "cavalier-face-gris-pommele.png",
+  maazate: "cavalier-face-bai-brule.png",
+  blanc: "cavalier-face-blanc-eclat.png",
+  clair: "cavalier-face-bai-clair.png",
 };
 
 const SIZE = 300;
@@ -28,10 +29,29 @@ const VANISH = { y: 388, scale: 0.17 };
 
 const simRiders = Array.from({ length: 15 }, (_, i) => {
   const d = Math.abs(i - 7);
-  if (d === 0) return { src: SRC.moqaddem, alt: "Moqaddem" };
-  if (d === 1) return { src: SRC.kthaf, alt: "Kthaf Al Moqaddem" };
-  if (d === 7) return { src: SRC.maazate, alt: "Maâzate" };
-  return { src: d % 2 === 0 ? SRC.blanc : SRC.clair, alt: "Cavalier" };
+  const file =
+    d === 0
+      ? RIDER_FILES.moqaddem
+      : d === 1
+        ? RIDER_FILES.kthaf
+        : d === 7
+          ? RIDER_FILES.maazate
+          : d % 2 === 0
+            ? RIDER_FILES.blanc
+            : RIDER_FILES.clair;
+  const alt =
+    d === 0
+      ? "Moqaddem"
+      : d === 1
+        ? "Kthaf Al Moqaddem"
+        : d === 7
+          ? "Maâzate"
+          : "Cavalier";
+  return {
+    faceSrc: `${FACE_DIR}/${file}`,
+    salutSrc: `${SALUT_DIR}/${file}`,
+    alt,
+  };
 });
 
 export default function PratiqueSlide() {
@@ -247,12 +267,20 @@ export default function PratiqueSlide() {
                   <span className={styles.simShadow} />
                   <span className={styles.simDust} />
                   <Image
-                    src={r.src}
+                    src={r.faceSrc}
                     alt={r.alt}
                     width={2048}
                     height={2048}
                     sizes="300px"
-                    className={styles.simSprite}
+                    className={`${styles.simSprite} ${styles.simSpriteFace}`}
+                  />
+                  <Image
+                    src={r.salutSrc}
+                    alt={`${r.alt} en position de salut`}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={`${styles.simSprite} ${styles.simSpriteSalut}`}
                   />
                 </div>
               </div>

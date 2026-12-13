@@ -924,6 +924,29 @@
   filter: drop-shadow(0 10px 8px rgba(60, 35, 10, 0.35));
 }
 
+/* Passage fluide de la posture de marche (face) à la posture de salut (salut) dès l'arrivée */
+.simSpriteFace {
+  opacity: 1;
+  transition: opacity 0.4s ease 0s;
+}
+
+.simSpriteSalut {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease 0s;
+}
+
+.simStage:global(.visible) .simSpriteFace {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-solemn) 6.15s;
+}
+
+.simStage:global(.visible) .simSpriteSalut {
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-solemn) 6.15s;
+}
+
 .simShadow {
   position: absolute;
   left: 50%;
@@ -974,8 +997,8 @@
   box-shadow: 0 8px 28px rgba(40, 25, 10, 0.32);
   opacity: 0;
   transition:
-    opacity 0.75s var(--ease-solemn) 5.5s,
-    transform 0.75s var(--ease-solemn) 5.5s;
+    opacity 0.75s var(--ease-solemn) 6.35s,
+    transform 0.75s var(--ease-solemn) 6.35s;
 }
 
 .simStage:global(.visible) .simBanner {
