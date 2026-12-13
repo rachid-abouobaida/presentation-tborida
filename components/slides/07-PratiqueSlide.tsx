@@ -14,6 +14,7 @@ import styles from "./PratiqueSlide.module.css";
 const FACE_DIR = "/images/icons/face";
 const SALUT_DIR = "/images/icons/salut";
 const RIGHT_DIR = "/images/icons/right";
+const CHARGE_DIR = "/images/icons/charge";
 const RIDER_FILES = {
   moqaddem: "cavalier-face-noir.png",
   kthaf: "cavalier-face-gris-pommele.png",
@@ -56,6 +57,7 @@ const simRiders = Array.from({ length: 15 }, (_, i) => {
     faceSrc: `${FACE_DIR}/${file}`,
     salutSrc: `${SALUT_DIR}/${file}`,
     rightSrc: `${RIGHT_DIR}/${rightFile}`,
+    chargeSrc: `${CHARGE_DIR}/${file}`,
     isClair,
     alt,
   };
@@ -334,6 +336,93 @@ export default function PratiqueSlide() {
             <p className={styles.simBannerText}>
               Les cavaliers se déboîtent dans l’ordre, de droite à gauche, et
               quittent le Mehrek pour se repositionner avant la charge.
+            </p>
+          </div>
+
+          <p className={styles.simSource}>
+            Sources : UNESCO, dossier 01483 ; règlement officiel des concours de
+            Tbourida.
+          </p>
+        </div>
+
+        {/* ── ÉTAPE SUIVANTE (Fragment 6) : Simulation du Deuxième Temps (La Charge) ── */}
+        <div
+          className={`fragment custom ${styles.chargeStage}`}
+          data-fragment-index="6"
+        >
+          <div className={styles.simBackdrop}>
+            <Image
+              src="/images/icons/face/mahrek-tbourida.jpeg"
+              alt="Le Mehrek vu de face, bordé de tentes et de drapeaux"
+              fill
+              sizes="1920px"
+              className="object-cover"
+            />
+          </div>
+
+          <header className={`${styles.simPlaque} ${styles.chargePlaque}`}>
+            <p className={`${styles.simEyebrow} ${styles.chargeEyebrow}`}>
+              Deuxième temps · Simulation
+            </p>
+            <h2 className={styles.simTitle}>La Charge</h2>
+            <p className={styles.simSubtitle}>
+              <span className={styles.simSubtitleAr} dir="rtl" lang="ar">
+                الطَّلقة
+              </span>{" "}
+              · Galop en ligne et tir synchronisé
+            </p>
+          </header>
+
+          {/* Onde de fumée et d'éclair de poudre au moment du tir synchronisé */}
+          <div className={styles.chargeSmokeBand} aria-hidden="true" />
+          <div className={styles.chargeShotFlash} aria-hidden="true" />
+
+          {simRiders.map((r, i) => {
+            const k = i - 7;
+            const dx = k * SPACING * (VANISH.scale - 1);
+            const dy = VANISH.y - (FINAL_TOP + 0.88 * SIZE);
+            const style = {
+              left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
+              top: FINAL_TOP,
+              "--dx": `${dx}px`,
+              "--dy": `${dy}px`,
+              "--s": VANISH.scale,
+              zIndex: 10 + (7 - Math.abs(k)),
+            } as CSSProperties;
+
+            return (
+              <div key={i} className={styles.chargeRider} style={style}>
+                <div className={styles.chargeBob}>
+                  <span className={styles.simShadow} />
+                  <span className={styles.chargeDust} />
+                  <Image
+                    src={r.faceSrc}
+                    alt={r.alt}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={`${styles.simSprite} ${styles.chargeSpriteFace}`}
+                  />
+                  <Image
+                    src={r.chargeSrc}
+                    alt={`${r.alt} déclenchant le tir de la Charge`}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={`${styles.simSprite} ${styles.chargeSpriteFire}`}
+                  />
+                </div>
+              </div>
+            );
+          })}
+
+          <div className={`${styles.simBanner} ${styles.chargeBanner}`}>
+            <p className={`${styles.simBannerTitle} ${styles.chargeBannerTitle}`}>
+              La Charge (<span dir="rtl" lang="ar">الطَّلقة</span>)
+            </p>
+            <p className={styles.simBannerText}>
+              Les 15 cavaliers s’élancent au galop sur une même ligne et
+              déclenchent un tir à blanc parfaitement synchronisé.
             </p>
           </div>
 

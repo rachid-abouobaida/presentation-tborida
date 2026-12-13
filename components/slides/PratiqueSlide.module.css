@@ -810,6 +810,12 @@
   transition: opacity 0.7s var(--ease-solemn);
 }
 
+/* Quand la simulation de La Charge (fragment 6) est active, la scène du Salut s'efface */
+.slide:has([data-fragment-index="6"]:global(.visible)) .simStage {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .simBackdrop {
   position: absolute;
   inset: 0;
@@ -1099,6 +1105,192 @@
   font-size: 15px;
   color: rgba(255, 252, 244, 0.9);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ *  ÉTAPE SUIVANTE (Fragment 6) — SIMULATION DU DEUXIÈME TEMPS (LA CHARGE)
+ *  Les 15 cavaliers s'élancent ensemble au galop sur une même ligne jusqu'à
+ *  la ligne blanche, puis déclenchent tous le tir synchronisé (charge/).
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.chargeStage {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden;
+  transition: opacity 0.55s var(--ease-solemn);
+}
+
+.chargePlaque {
+  border-left-color: var(--carmine-bright);
+}
+
+.chargeEyebrow {
+  color: var(--carmine-bright);
+}
+
+.chargeRider {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  transform-origin: 50% 88%;
+  transform: translate(var(--dx), var(--dy)) scale(var(--s));
+  filter: brightness(1.05) saturate(0.9);
+  transition:
+    transform 2.2s cubic-bezier(0.32, 0.04, 0.22, 1) 0.55s,
+    filter 2.2s ease-out 0.55s;
+  will-change: transform;
+}
+
+.chargeStage:global(.visible) .chargeRider {
+  transform: translate(0, 0) scale(1);
+  filter: none;
+}
+
+.chargeBob {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.chargeStage:global(.visible) .chargeBob {
+  animation: chargeGallop 2.2s ease-out 0.55s both;
+}
+
+@keyframes chargeGallop {
+  0% { transform: translateY(0) rotate(0deg); }
+  8% { transform: translateY(-16px) rotate(-1.2deg); }
+  16% { transform: translateY(0) rotate(0.9deg); }
+  24% { transform: translateY(-15px) rotate(-1deg); }
+  32% { transform: translateY(0) rotate(0.8deg); }
+  40% { transform: translateY(-13px) rotate(-0.8deg); }
+  48% { transform: translateY(0) rotate(0.6deg); }
+  56% { transform: translateY(-11px) rotate(-0.6deg); }
+  64% { transform: translateY(0) rotate(0.5deg); }
+  72% { transform: translateY(-8px) rotate(-0.4deg); }
+  80% { transform: translateY(0) rotate(0.2deg); }
+  90% { transform: translateY(-4px) rotate(0deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Bascule nette et synchronisée vers l'image de tir (charge/) dès l'arrivée (2,75 s) */
+.chargeSpriteFace {
+  opacity: 1;
+  transition: opacity 0.2s ease 0s;
+}
+
+.chargeSpriteFire {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease 0s;
+}
+
+.chargeStage:global(.visible) .chargeSpriteFace {
+  opacity: 0;
+  transition: opacity 0.16s ease-out 2.75s;
+}
+
+.chargeStage:global(.visible) .chargeSpriteFire {
+  opacity: 1;
+  transition: opacity 0.16s ease-out 2.75s;
+}
+
+/* Poussière plus dense soulevée par le galop */
+.chargeDust {
+  position: absolute;
+  left: 50%;
+  top: 82%;
+  width: 96%;
+  height: 18%;
+  transform: translateX(-50%) scale(0.4);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(226, 190, 135, 0.95), rgba(226, 190, 135, 0) 70%);
+  opacity: 0;
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.chargeStage:global(.visible) .chargeDust {
+  animation: chargeDustPuff 1.6s ease-out 2.25s both;
+}
+
+@keyframes chargeDustPuff {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.4); }
+  25% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateX(-50%) scale(2.4, 1.7); }
+}
+
+/* Panache de fumée blanche synchronisé derrière la ligne de tir */
+.chargeSmokeBand {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 470px;
+  height: 190px;
+  z-index: 5;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 253, 248, 0.85) 0%,
+    rgba(242, 236, 224, 0.65) 45%,
+    rgba(242, 236, 224, 0) 76%
+  );
+  filter: blur(18px);
+  opacity: 0;
+  transform: scale(0.82, 0.45);
+  pointer-events: none;
+}
+
+.chargeStage:global(.visible) .chargeSmokeBand {
+  animation: smokeBloom 2.6s cubic-bezier(0.16, 1, 0.3, 1) 2.78s forwards;
+}
+
+@keyframes smokeBloom {
+  0% { opacity: 0; transform: scale(0.82, 0.45) translateY(18px); }
+  22% { opacity: 0.92; transform: scale(1.03, 1.05) translateY(-10px); }
+  100% { opacity: 0.48; transform: scale(1.12, 1.35) translateY(-48px); }
+}
+
+/* Brève lueur chaude à l'instant exact de la détonation */
+.chargeShotFlash {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: radial-gradient(
+    ellipse 88% 36% at 50% 56%,
+    rgba(255, 248, 220, 0.55) 0%,
+    rgba(255, 230, 170, 0.18) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chargeStage:global(.visible) .chargeShotFlash {
+  animation: shotFlash 0.55s ease-out 2.75s forwards;
+}
+
+@keyframes shotFlash {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.chargeBanner {
+  border-top-color: var(--carmine-bright);
+  transition:
+    opacity 0.65s var(--ease-solemn) 3.05s,
+    transform 0.65s var(--ease-solemn) 3.05s;
+}
+
+.chargeBannerTitle {
+  color: var(--carmine-bright);
+}
+
+.chargeStage:global(.visible) .chargeBanner {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* Accessibilité : réduction des mouvements */
