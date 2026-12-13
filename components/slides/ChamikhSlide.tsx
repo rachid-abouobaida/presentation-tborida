@@ -421,7 +421,7 @@ export default function ChamikhSlide() {
           </div>
 
           <p className={styles.revealAttribution}>
-            Montant annoncé pour Chamikh dans les informations communiquées.
+            Montant rapporté par l’acheteur de Chamikh et confirmé par des connaisseurs du domaine.
           </p>
         </div>
       </div>
