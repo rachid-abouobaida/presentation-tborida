@@ -15,8 +15,6 @@ import RobesChevalSlide from "./RobesChevalSlide";
 import DeuxVisagesSorbaSlide from "./DeuxVisagesSorbaSlide";
 import EquipementUnifiedSlide from "./EquipementUnifiedSlide";
 import SorbaSlide from "./04-SorbaSlide";
-import MoussemSlide from "./05-MoussemSlide";
-import ArtisanatSlide from "./06-ArtisanatSlide";
 import PratiqueSlide from "./07-PratiqueSlide";
 import VideoSlide from "./08-VideoSlide";
 import PreservationSlide from "./09-PreservationSlide";
@@ -77,8 +75,6 @@ export const slides: SlideDefinition[] = [
   { id: "composant-equipement", title: "Troisième composante · L’équipement traditionnel (العتاد)", Component: ActeursSorbaDividerSlide },
   { id: "equipement-intro", title: "العتاد التقليدي · Cheval & cavalier", Component: EquipementUnifiedSlide },
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
-  { id: "moussem", title: "Le moussem", Component: MoussemSlide },
-  { id: "artisanat", title: "Objets et savoir-faire", Component: ArtisanatSlide },
   {
     id: stepPratique.id,
     title: `${stepPratique.roman} · ${stepPratique.title}`,

@@ -74,6 +74,118 @@ export default function ChamikhSlide() {
     if (!section || !proofStage || !iframe) return;
 
     let playing = false;
+    let hasStartedPlaying = false;
+    let hasAdvanced = false;
+    let handshakeTimer: number | null = null;
+    let ytConnected = false;
+
+    const clearHandshake = () => {
+      if (handshakeTimer !== null) {
+        window.clearInterval(handshakeTimer);
+        handshakeTimer = null;
+      }
+    };
+
+    const sendListeningHandshake = () => {
+      if (!playing || !iframe.contentWindow) return;
+      try {
+        iframe.contentWindow.postMessage(
+          JSON.stringify({
+            event: "listening",
+            id: "chamikh-proof",
+            channel: "widget",
+          }),
+          "*"
+        );
+        iframe.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: "addEventListener",
+            args: ["onStateChange"],
+          }),
+          "*"
+        );
+      } catch {
+        /* Ignore cross-origin postMessage errors if iframe is unloaded. */
+      }
+    };
+
+    const advanceAfterVideoEnd = () => {
+      if (hasAdvanced) return;
+      if (
+        !section.classList.contains("present") ||
+        !proofStage.classList.contains("current-fragment")
+      ) {
+        return;
+      }
+      hasAdvanced = true;
+      clearHandshake();
+      if (document.activeElement === iframe) {
+        iframe.blur();
+      }
+      window.dispatchEvent(new CustomEvent("tb:reveal-next"));
+    };
+
+    const handleYouTubeMessage = (event: MessageEvent) => {
+      if (!playing) return;
+      if (
+        event.origin !== "https://www.youtube.com" &&
+        event.origin !== "https://www.youtube-nocookie.com"
+      ) {
+        return;
+      }
+      if (iframe.contentWindow && event.source !== iframe.contentWindow) {
+        return;
+      }
+
+      let payload: unknown = event.data;
+      if (typeof payload === "string") {
+        try {
+          payload = JSON.parse(payload);
+        } catch {
+          return;
+        }
+      }
+      if (!payload || typeof payload !== "object") return;
+
+      ytConnected = true;
+      clearHandshake();
+
+      const data = payload as {
+        event?: string;
+        info?: number | { playerState?: number; currentTime?: number };
+      };
+
+      // État YouTube 1 = PLAYING, 0 = ENDED (fin de l'extrait à 01:52)
+      if (data.event === "onStateChange") {
+        if (data.info === 1) {
+          hasStartedPlaying = true;
+        } else if (data.info === 0) {
+          advanceAfterVideoEnd();
+        }
+        return;
+      }
+
+      if (data.event === "infoDelivery" && data.info && typeof data.info === "object") {
+        const { playerState, currentTime } = data.info;
+        if (playerState === 1) {
+          hasStartedPlaying = true;
+        }
+        if (
+          playerState === 0 ||
+          (hasStartedPlaying &&
+            typeof currentTime === "number" &&
+            currentTime >= PROOF_END_SECONDS - 0.15)
+        ) {
+          advanceAfterVideoEnd();
+        }
+      }
+    };
+
+    const handleIframeLoad = () => {
+      if (!playing) return;
+      sendListeningHandshake();
+    };
 
     const syncProofVideo = () => {
       const shouldPlay =
@@ -82,9 +194,24 @@ export default function ChamikhSlide() {
 
       if (shouldPlay && !playing) {
         playing = true;
-        iframe.src = PROOF_EMBED_URL;
+        hasStartedPlaying = false;
+        hasAdvanced = false;
+        ytConnected = false;
+        const originParam = `&origin=${encodeURIComponent(window.location.origin)}`;
+        iframe.src = `${PROOF_EMBED_URL}${originParam}`;
+        clearHandshake();
+        let attempts = 0;
+        handshakeTimer = window.setInterval(() => {
+          attempts += 1;
+          if (!playing || ytConnected || attempts > 24) {
+            clearHandshake();
+            return;
+          }
+          sendListeningHandshake();
+        }, 300);
       } else if (!shouldPlay && playing) {
         playing = false;
+        clearHandshake();
         try {
           iframe.contentWindow?.postMessage(
             '{"event":"command","func":"pauseVideo","args":""}',
@@ -98,6 +225,9 @@ export default function ChamikhSlide() {
       }
     };
 
+    window.addEventListener("message", handleYouTubeMessage);
+    iframe.addEventListener("load", handleIframeLoad);
+
     const observer = new MutationObserver(syncProofVideo);
     observer.observe(section, { attributes: true, attributeFilter: ["class"] });
     observer.observe(proofStage, {
@@ -107,6 +237,9 @@ export default function ChamikhSlide() {
     syncProofVideo();
 
     return () => {
+      clearHandshake();
+      window.removeEventListener("message", handleYouTubeMessage);
+      iframe.removeEventListener("load", handleIframeLoad);
       observer.disconnect();
       if (playing) {
         iframe.setAttribute("src", "about:blank");

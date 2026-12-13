@@ -52,6 +52,11 @@ export default function Presentation({ children, config }: PresentationProps) {
     // survenant avant la fin de l'import dynamique.
     let cancelled = false;
 
+    const handleRevealNext = () => {
+      revealRef.current?.next();
+    };
+    window.addEventListener("tb:reveal-next", handleRevealNext);
+
     const init = async () => {
       const [{ default: Reveal }, { default: Notes }, { default: Zoom }] =
         await Promise.all([
@@ -79,6 +84,7 @@ export default function Presentation({ children, config }: PresentationProps) {
 
     return () => {
       cancelled = true;
+      window.removeEventListener("tb:reveal-next", handleRevealNext);
       try {
         revealRef.current?.destroy();
       } catch {
