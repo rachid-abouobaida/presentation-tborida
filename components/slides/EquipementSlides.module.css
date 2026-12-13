@@ -13,12 +13,10 @@
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: radial-gradient(
-    ellipse 118% 96% at 50% 42%,
-    #fbf8f1 0%,
-    #f2e8d5 58%,
-    #e6d7bd 100%
-  );
+  background: radial-gradient(ellipse 118% 96% at 50% 42%,
+      #fbf8f1 0%,
+      #f2e8d5 58%,
+      #e6d7bd 100%);
   opacity: 0.92;
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%),
@@ -191,11 +189,9 @@
 .photoScrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 62%,
-    rgb(31 29 26 / 0.52) 100%
-  );
+  background: linear-gradient(180deg,
+      transparent 62%,
+      rgb(31 29 26 / 0.52) 100%);
   pointer-events: none;
 }
 
@@ -279,11 +275,9 @@
   align-items: center;
   gap: 24px;
   padding: 20px 24px 20px 20px;
-  background: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.94) 0%,
-    rgb(250 248 245 / 0.86) 100%
-  );
+  background: linear-gradient(135deg,
+      rgb(255 255 255 / 0.94) 0%,
+      rgb(250 248 245 / 0.86) 100%);
   border: 1px solid rgb(197 155 39 / 0.36);
   border-left: 4px solid var(--carmine);
   border-radius: 3px;
@@ -371,13 +365,11 @@
   padding: 16px 24px;
   border-top: 1.5px solid rgb(197 155 39 / 0.65);
   border-bottom: 1.5px solid rgb(197 155 39 / 0.65);
-  background: linear-gradient(
-    90deg,
-    rgb(255 255 255 / 0.45) 0%,
-    rgb(255 255 255 / 0.9) 20%,
-    rgb(255 255 255 / 0.9) 80%,
-    rgb(255 255 255 / 0.45) 100%
-  );
+  background: linear-gradient(90deg,
+      rgb(255 255 255 / 0.45) 0%,
+      rgb(255 255 255 / 0.9) 20%,
+      rgb(255 255 255 / 0.9) 80%,
+      rgb(255 255 255 / 0.45) 100%);
 }
 
 .bridgeStar {
@@ -413,11 +405,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.95) 0%,
-    rgb(250 248 245 / 0.9) 100%
-  );
+  background: linear-gradient(180deg,
+      rgb(255 255 255 / 0.95) 0%,
+      rgb(250 248 245 / 0.9) 100%);
   border: 1px solid rgb(197 155 39 / 0.48);
   border-radius: 3px;
   padding: 18px;
@@ -519,11 +509,9 @@
   gap: 24px;
   flex: 1;
   padding: 18px 24px 18px 18px;
-  background: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.94) 0%,
-    rgb(250 248 245 / 0.88) 100%
-  );
+  background: linear-gradient(135deg,
+      rgb(255 255 255 / 0.94) 0%,
+      rgb(250 248 245 / 0.88) 100%);
   border: 1px solid rgb(197 155 39 / 0.4);
   border-left: 4px solid var(--emerald);
   border-radius: 3px;
@@ -698,11 +686,9 @@
   align-items: center;
   gap: 20px;
   padding: 20px 28px;
-  background: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.94) 0%,
-    rgb(250 248 245 / 0.88) 100%
-  );
+  background: linear-gradient(135deg,
+      rgb(255 255 255 / 0.94) 0%,
+      rgb(250 248 245 / 0.88) 100%);
   border: 1px solid rgb(197 155 39 / 0.36);
   border-left: 4px solid var(--carmine);
   border-radius: 3px;
@@ -711,11 +697,9 @@
 
 .attireRowHighlight {
   border-left-color: var(--gold);
-  background: linear-gradient(
-    135deg,
-    rgb(255 255 255 / 0.98) 0%,
-    rgb(248 242 227 / 0.94) 100%
-  );
+  background: linear-gradient(135deg,
+      rgb(255 255 255 / 0.98) 0%,
+      rgb(248 242 227 / 0.94) 100%);
 }
 
 .attireNum {
@@ -770,7 +754,7 @@
   color: var(--ink-soft);
 }
 
-/* Bloc séparé pour la Mekḥla (élément associé à la prestation, hors vêtement) */
+/* Bloc séparé pour Fusil (élément associé à la prestation, hors vêtement) */
 .mekhlaSeparate {
   display: grid;
   grid-template-columns: 186px 1fr;
@@ -779,12 +763,10 @@
   padding: 18px 26px 18px 18px;
   border-top: 2px solid var(--emerald);
   border-bottom: 2px solid rgb(197 155 39 / 0.65);
-  background: linear-gradient(
-    90deg,
-    rgb(14 90 54 / 0.07) 0%,
-    rgb(255 255 255 / 0.92) 26%,
-    rgb(255 255 255 / 0.92) 100%
-  );
+  background: linear-gradient(90deg,
+      rgb(14 90 54 / 0.07) 0%,
+      rgb(255 255 255 / 0.92) 26%,
+      rgb(255 255 255 / 0.92) 100%);
   border-radius: 3px;
   box-shadow: 0 18px 38px -28px rgb(14 90 54 / 0.35);
 }
@@ -872,11 +854,9 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    rgb(255 255 255 / 0.96) 0%,
-    rgb(250 248 245 / 0.9) 100%
-  );
+  background: linear-gradient(180deg,
+      rgb(255 255 255 / 0.96) 0%,
+      rgb(250 248 245 / 0.9) 100%);
   border: 1px solid rgb(197 155 39 / 0.42);
   border-radius: 3px;
   box-shadow: 0 22px 46px -26px rgb(31 29 26 / 0.36);
@@ -969,13 +949,11 @@
   padding: 18px 44px;
   border-top: 2px solid rgb(197 155 39 / 0.72);
   border-bottom: 2px solid rgb(197 155 39 / 0.72);
-  background: linear-gradient(
-    90deg,
-    rgb(255 255 255 / 0.45) 0%,
-    rgb(255 255 255 / 0.94) 16%,
-    rgb(255 255 255 / 0.94) 84%,
-    rgb(255 255 255 / 0.45) 100%
-  );
+  background: linear-gradient(90deg,
+      rgb(255 255 255 / 0.45) 0%,
+      rgb(255 255 255 / 0.94) 16%,
+      rgb(255 255 255 / 0.94) 84%,
+      rgb(255 255 255 / 0.45) 100%);
   box-shadow: 0 20px 44px -26px rgb(31 29 26 / 0.3);
 }
 
@@ -1006,6 +984,7 @@
     opacity: 0;
     transform: translateY(16px) scale(0.985);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -1014,6 +993,7 @@
 
 /* ── Accessibilité & mode impression (?print-pdf) ───────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+
   .stageRoot *,
   .stageRoot *::before,
   .stageRoot *::after {

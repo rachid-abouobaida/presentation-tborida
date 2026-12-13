@@ -808,7 +808,7 @@ export function EquipementCavalierSlide() {
             Belgha ou d&apos;une chaussure ordinaire.
           </p>
           <p>
-            <strong>Clic 3 — 03 المكحلة (La Mekḥla) :</strong> Mettre en valeur
+            <strong>Clic 3 — 03 المكحلة (Fusil) :</strong> Mettre en valeur
             le fusil traditionnel emblématique, indissociable de l&apos;identité
             visuelle de la prestation de Tbourida.
           </p>
@@ -1053,7 +1053,7 @@ export function EquipementCavalierSlide() {
           </div>
         </article>
 
-        {/* SÉQUENCE 4 (fragment 2) — 03 المكحلة | La Mekḥla */}
+        {/* SÉQUENCE 4 (fragment 2) — 03 المكحلة | Fusil */}
         <article
           className={`fragment custom ${cavalierStyles.itemPlate} ${cavalierStyles.posMekhla}`}
           data-fragment-index="2"
@@ -1064,7 +1064,7 @@ export function EquipementCavalierSlide() {
             >
               <Image
                 src={cavalierMekhlaImg}
-                alt="La Mekḥla (المكحلة), fusil traditionnel orné associé à la prestation de Tbourida"
+                alt="Fusil (المكحلة), fusil traditionnel orné associé à la prestation de Tbourida"
                 fill
                 sizes="180px"
                 quality={85}
@@ -1080,7 +1080,7 @@ export function EquipementCavalierSlide() {
                 </span>
               </div>
               <div className={cavalierStyles.itemRule} aria-hidden="true" />
-              <h2 className={cavalierStyles.itemTitleFr}>La Mekḥla</h2>
+              <h2 className={cavalierStyles.itemTitleFr}>Fusil</h2>
               <p className={cavalierStyles.itemDesc}>
                 Fusil traditionnel associé à la prestation de Tbourida, pièce
                 emblématique de son identité visuelle.

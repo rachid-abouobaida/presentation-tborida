@@ -241,7 +241,7 @@ export default function EquipementUnifiedSlide() {
           <p>
             <strong>Clics 12 à 16 — Équipement du cavalier :</strong> Dévoiler
             l&apos;habillement traditionnel (Nasiria, Khiyatiya, Charkaouia,
-            Rahalia…), TMAG, La Mekḥla, Sekine, puis la composition finale.
+            Rahalia…), TMAG, Fusil, Sekine, puis la composition finale.
           </p>
         </>
       }
@@ -788,7 +788,7 @@ export default function EquipementUnifiedSlide() {
           </div>
         </article>
 
-        {/* f=13 : Cavalier 03 — المكحلة | La Mekḥla */}
+        {/* f=13 : Cavalier 03 — المكحلة | Fusil */}
         <article
           className={`fragment custom ${styles.detailCard} ${styles.riderCard} ${styles.posMekhla}`}
           data-fragment-index="13"
@@ -799,7 +799,7 @@ export default function EquipementUnifiedSlide() {
             >
               <Image
                 src={cavalierMekhlaImg}
-                alt="La Mekḥla (المكحلة), fusil traditionnel orné associé à la prestation de Tbourida"
+                alt="Fusil (المكحلة), fusil traditionnel orné associé à la prestation de Tbourida"
                 fill
                 sizes="180px"
                 quality={85}
@@ -814,7 +814,7 @@ export default function EquipementUnifiedSlide() {
                 </span>
               </div>
               <div className={styles.itemRule} aria-hidden="true" />
-              <h3 className={styles.itemTitleFr}>La Mekḥla</h3>
+              <h3 className={styles.itemTitleFr}>Fusil</h3>
               <p className={styles.itemDesc}>
                 Fusil traditionnel associé à la prestation de Tbourida, pièce
                 emblématique de son identité visuelle.
