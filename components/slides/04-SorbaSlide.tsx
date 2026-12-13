@@ -1,8 +1,10 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import { ContentSlide } from "./shared";
+import Slide from "@/components/ui/Slide";
+import styles from "./SorbaSlide.module.css";
 
 const F = "/images/icons/face";
-const ICONS = {
+const SRC = {
   moqaddem: `${F}/cavalier-face-noir.png`,
   kthaf: `${F}/cavalier-face-gris-pommele.png`,
   maazate: `${F}/cavalier-face-bai-brule.png`,
@@ -10,56 +12,123 @@ const ICONS = {
   clair: `${F}/cavalier-face-bai-clair.png`,
 };
 
-type Rider = { src: string; label?: { fr: string; ar: string; strong?: boolean } };
+/* Géométrie (canevas 1920×1080) */
+const SIZE = 260; // côté de l'icône
+const SPACING = 120; // pas entre cavaliers sur la ligne d'arrivée
+const FINAL_TOP = 616; // pieds sur la ligne blanche (y ≈ 850)
+const VANISH = { y: 392, scale: 0.06 }; // point de fuite (porte au fond du Mehrek)
+
+type Role = "moqaddem" | "kthaf" | "maazate" | "autre";
+type Rider = {
+  role: Role;
+  src: string;
+  step: number; // index de fragment Reveal
+  delay: number; // décalage dans le groupe (s)
+  label?: { fr: string; ar: string };
+};
 
 // 15 cavaliers, symétrie parfaite autour du Moqaddem (position 8).
-// Les 10 autres alternent blanc éclatant / bai clair, symétriquement.
 const riders: Rider[] = Array.from({ length: 15 }, (_, i): Rider => {
-  if (i === 7) return { src: ICONS.moqaddem, label: { fr: "Moqaddem", ar: "المقدم", strong: true } };
-  if (i === 6 || i === 8) return { src: ICONS.kthaf, label: { fr: "Kthaf", ar: "كثاف المقدم" } };
-  if (i === 0 || i === 14) return { src: ICONS.maazate, label: { fr: "Maâzates", ar: "المعزات" } };
   const d = Math.abs(i - 7);
-  return { src: d % 2 === 0 ? ICONS.blanc : ICONS.clair };
+  if (d === 0) return { role: "moqaddem", src: SRC.moqaddem, step: 1, delay: 0, label: { fr: "Moqaddem", ar: "المقدم" } };
+  if (d === 1) return { role: "kthaf", src: SRC.kthaf, step: 2, delay: 0, label: { fr: "Kthaf", ar: "كثاف المقدم" } };
+  if (d === 7) return { role: "maazate", src: SRC.maazate, step: 3, delay: 0, label: { fr: "Maâzates", ar: "المعزات" } };
+  // 10 autres : alternance blanc éclatant / bai clair, de l'intérieur vers l'extérieur
+  return { role: "autre", src: d % 2 === 0 ? SRC.blanc : SRC.clair, step: 4, delay: (d - 2) * 0.16 };
 });
+
+const steps = [
+  {
+    index: 1,
+    title: "Le Moqaddem (المقدم)",
+    text: "Chef de la Sorba, il avance en premier au centre de la ligne : il donne le signal et règle le tempo de la troupe.",
+  },
+  {
+    index: 2,
+    title: "Les Kthaf Al Moqaddem (كثاف المقدم)",
+    text: "Placés immédiatement à ses côtés, ils l’encadrent et assurent la cohésion du centre de la ligne.",
+  },
+  {
+    index: 3,
+    title: "Les Maâzates (المعزات)",
+    text: "Aux deux extrémités, ils tiennent les ailes de la Sorba et garantissent l’alignement et la symétrie de l’ensemble.",
+  },
+  {
+    index: 4,
+    title: "Les dix autres cavaliers",
+    text: "Ils comblent la ligne entre les Kthaf et les Maâzates : quinze cavaliers, un seul tempo, une seule détonation.",
+  },
+];
 
 export default function SorbaSlide() {
   return (
-    <ContentSlide
+    <Slide
       id="cavaliers"
-      eyebrow="II · Les composantes"
-      title="L’organisation de la Sorba"
-      source="Sources : UNESCO, dossier 01483 ; FRMSE, présentation de la Tbourida."
-      notes="Exemple d’une sorba de 15 cavaliers, alignés dans le Mehrek (المحرك). Au centre, le Moqaddem (المقدم) mène la troupe. De part et d’autre, les deux Kthaf Al Moqaddem (كثاف المقدم). Aux extrémités, les deux Maâzates (المعزات). Les dix autres cavaliers occupent les positions intermédiaires. Durée : 1 min 30."
+      notes="Exemple d’une sorba de 15 cavaliers dans le Mehrek (المحرك). Les cavaliers apparaissent au point de fuite, puis avancent jusqu’à la ligne d’arrivée : d’abord le Moqaddem (المقدم) au centre, puis les deux Kthaf Al Moqaddem (كثاف المقدم), puis les deux Maâzates (المعزات) aux extrémités, enfin les dix autres cavaliers. Durée : 1 min 30."
     >
-      <div className="relative h-[740px] w-full overflow-hidden border-2 border-gold/70 shadow-md">
+      <div className={styles.stage}>
         <Image
           src="/images/icons/face/mahrek-tbourida.jpeg"
           alt="Le Mehrek vu de face, bordé de tentes et de drapeaux"
           fill
           priority
-          sizes="1696px"
+          sizes="1920px"
           className="object-cover"
-          style={{ objectPosition: "50% 72%" }}
         />
-        <p className="absolute left-0 top-0 z-20 bg-white/85 px-5 py-2 text-[24px] font-bold text-emerald">
-          Le Mehrek <span dir="rtl" lang="ar">(المحرك)</span> · Sorba de 15 cavaliers
-        </p>
-        {riders.map((r, i) => (
-          <div
-            key={i}
-            className="absolute"
-            style={{ left: `calc(50% + ${(i - 7) * 108}px)`, top: 405, width: 230, transform: "translateX(-50%)", zIndex: 10 }}
-          >
-            <Image src={r.src} alt={r.label ? r.label.fr : "Cavalier"} width={2048} height={2048} sizes="230px" className="h-auto w-full drop-shadow-md" />
-            {r.label ? (
-              <div className="absolute left-1/2 top-[88%] flex -translate-x-1/2 flex-col items-center rounded bg-white/90 px-3 py-0.5 text-center leading-tight shadow">
-                <span className={`whitespace-nowrap text-[20px] font-bold ${r.label.strong ? "text-carmine" : "text-emerald"}`}>{r.label.fr}</span>
-                <span className="whitespace-nowrap text-[17px] text-ink-soft" dir="rtl" lang="ar">{r.label.ar}</span>
+        <div className={styles.veil} />
+
+        <header className={styles.plaque}>
+          <p className={styles.eyebrow}>II · Les composantes</p>
+          <h1 className={styles.title}>L’organisation de la Sorba</h1>
+          <p className={styles.subtitle}>
+            Le Mehrek <span dir="rtl" lang="ar">(المحرك)</span> · 15 cavaliers
+          </p>
+        </header>
+
+        {riders.map((r, i) => {
+          const k = i - 7;
+          const dx = k * SPACING * (VANISH.scale - 1);
+          const dy = VANISH.y - (FINAL_TOP + SIZE / 2);
+          const style = {
+            left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
+            top: FINAL_TOP,
+            "--dx": `${dx}px`,
+            "--dy": `${dy}px`,
+            "--s": VANISH.scale,
+            "--delay": `${r.delay}s`,
+            // plus les cavaliers sont éloignés du centre, plus ils sont à l'arrière-plan pendant l'approche
+            zIndex: 10 + (r.role === "moqaddem" ? 3 : r.role === "kthaf" ? 2 : 1),
+          } as CSSProperties;
+          return (
+            <div key={i} className={`${styles.rider} fragment`} data-fragment-index={r.step} style={style}>
+              <div className={styles.bob}>
+                <span className={styles.shadow} />
+                <span className={styles.dust} />
+                <Image src={r.src} alt={r.label ? r.label.fr : "Cavalier"} width={2048} height={2048} sizes="260px" className={styles.sprite} />
+                {r.label ? (
+                  <div className={styles.label}>
+                    <span className={`${styles.labelFr} ${r.role === "moqaddem" ? styles.labelFrStrong : ""}`}>{r.label.fr}</span>
+                    <span className={styles.labelAr} dir="rtl" lang="ar">{r.label.ar}</span>
+                  </div>
+                ) : null}
               </div>
-            ) : null}
+            </div>
+          );
+        })}
+
+        {steps.map((s) => (
+          <div
+            key={s.index}
+            className={`${styles.banner} fragment ${s.index < 4 ? "fade-in-then-out" : "fade-in"}`}
+            data-fragment-index={s.index}
+          >
+            <p className={styles.bannerTitle}>{s.title}</p>
+            <p className={styles.bannerText}>{s.text}</p>
           </div>
         ))}
+
+        <p className={styles.source}>Sources : UNESCO, dossier 01483 ; FRMSE, présentation de la Tbourida.</p>
       </div>
-    </ContentSlide>
+    </Slide>
   );
 }
