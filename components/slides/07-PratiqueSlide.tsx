@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 
 import GoldDivider from "@/components/ui/GoldDivider";
@@ -9,16 +10,39 @@ import talqaImg from "@/public/images/talqa-taoufiq-naciri.png";
 
 import styles from "./PratiqueSlide.module.css";
 
+/* ── Simulation du premier temps (identique au slide 16 : Mehrek + 15 cavaliers) ── */
+const F = "/images/icons/face";
+const SRC = {
+  moqaddem: `${F}/cavalier-face-noir.png`,
+  kthaf: `${F}/cavalier-face-gris-pommele.png`,
+  maazate: `${F}/cavalier-face-bai-brule.png`,
+  blanc: `${F}/cavalier-face-blanc-eclat.png`,
+  clair: `${F}/cavalier-face-bai-clair.png`,
+};
+
+const SIZE = 300;
+const SPACING = 128;
+const FEET_Y = 850;
+const FINAL_TOP = FEET_Y - 0.9 * SIZE;
+const VANISH = { y: 388, scale: 0.17 };
+
+const simRiders = Array.from({ length: 15 }, (_, i) => {
+  const d = Math.abs(i - 7);
+  if (d === 0) return { src: SRC.moqaddem, alt: "Moqaddem" };
+  if (d === 1) return { src: SRC.kthaf, alt: "Kthaf Al Moqaddem" };
+  if (d === 7) return { src: SRC.maazate, alt: "Maâzate" };
+  return { src: d % 2 === 0 ? SRC.blanc : SRC.clair, alt: "Cavalier" };
+});
+
 export default function PratiqueSlide() {
   return (
     <Slide
       id="pratique"
-      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : le Salut (الهدَّة · التشويرة · التحية), entrée au trot dans une formation maîtrisée. Clic 2 : photographie de la Hadda. Clic 3 : progression de la timeline vers le second temps. Clic 4 : la Charge (الطَّلقة) et sa photographie — galop en ligne et tir à blanc parfaitement synchronisé. Les deux temps restent affichés ensemble. Durée : 1 min 15."
+      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : le Salut (الهدَّة · التشويرة · التحية). Clic 2 : photographie de la Hadda. Clic 3 : progression de la timeline vers le second temps. Clic 4 : la Charge (الطَّلقة) et sa photographie. Clic 5 : simulation du premier temps (Le Salut) — les 15 cavaliers avancent lentement en une seule ligne parfaitement unie jusqu'à la ligne d'arrivée. Durée : 1 min 30."
     >
       <div className={styles.slide}>
         <div className={styles.bgAtmosphere} aria-hidden="true" />
         <div className={styles.warmGlow} aria-hidden="true" />
-        <SlideFrame />
 
         <div className={styles.shell}>
           <header className={styles.header}>
@@ -176,6 +200,84 @@ export default function PratiqueSlide() {
               Deux temps · Une seule détonation
             </p>
           </footer>
+        </div>
+
+        {/* ── ÉTAPE SUIVANTE (Fragment 4) : Simulation du Premier Temps (Le Salut) ── */}
+        <div
+          className={`fragment custom ${styles.simStage}`}
+          data-fragment-index="4"
+        >
+          <div className={styles.simBackdrop}>
+            <Image
+              src="/images/icons/face/mahrek-tbourida.jpeg"
+              alt="Le Mehrek vu de face, bordé de tentes et de drapeaux"
+              fill
+              sizes="1920px"
+              className="object-cover"
+            />
+          </div>
+
+          <header className={styles.simPlaque}>
+            <p className={styles.simEyebrow}>Premier temps · Simulation</p>
+            <h2 className={styles.simTitle}>Le Salut</h2>
+            <p className={styles.simSubtitle}>
+              <span className={styles.simSubtitleAr} dir="rtl" lang="ar">
+                الهدَّة · التشويرة · التحية
+              </span>{" "}
+              · Avancée au trot en ligne unie
+            </p>
+          </header>
+
+          {simRiders.map((r, i) => {
+            const k = i - 7;
+            const dx = k * SPACING * (VANISH.scale - 1);
+            const dy = VANISH.y - (FINAL_TOP + 0.88 * SIZE);
+            const style = {
+              left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
+              top: FINAL_TOP,
+              "--dx": `${dx}px`,
+              "--dy": `${dy}px`,
+              "--s": VANISH.scale,
+              zIndex: 10 + (7 - Math.abs(k)),
+            } as CSSProperties;
+
+            return (
+              <div key={i} className={styles.simRider} style={style}>
+                <div className={styles.simBob}>
+                  <span className={styles.simShadow} />
+                  <span className={styles.simDust} />
+                  <Image
+                    src={r.src}
+                    alt={r.alt}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={styles.simSprite}
+                  />
+                </div>
+              </div>
+            );
+          })}
+
+          <div className={styles.simBanner}>
+            <p className={styles.simBannerTitle}>
+              Le Salut (<span dir="rtl" lang="ar">الهدَّة</span>)
+            </p>
+            <p className={styles.simBannerText}>
+              Les 15 cavaliers avancent lentement sur une seule ligne, au trot
+              maîtrisé, jusqu’à la ligne d’arrivée.
+            </p>
+          </div>
+
+          <p className={styles.simSource}>
+            Sources : UNESCO, dossier 01483 ; règlement officiel des concours de
+            Tbourida.
+          </p>
+        </div>
+
+        {/* Cadre doré permanent au premier plan */}
+        <div className="pointer-events-none absolute inset-0 z-20">
+          <SlideFrame />
         </div>
       </div>
     </Slide>
