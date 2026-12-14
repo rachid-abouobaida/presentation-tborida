@@ -1186,6 +1186,13 @@
   transition: opacity 0.2s ease 0s;
 }
 
+.chargeSpriteRight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease 0s;
+}
+
 .chargeStage:global(.visible) .chargeSpriteFace {
   opacity: 0;
   transition: opacity 0.16s ease-out 2.75s;
@@ -1194,6 +1201,44 @@
 .chargeStage:global(.visible) .chargeSpriteFire {
   opacity: 1;
   transition: opacity 0.16s ease-out 2.75s;
+}
+
+/* ── Fragment 7 : Déboîtement de droite à gauche après la Charge ── */
+.chargeExitTrigger {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeRider {
+  transform: translate(var(--exit-dx), 0) scale(1);
+  transition: transform var(--exit-dur) cubic-bezier(0.25, 0.06, 0.28, 1) calc(var(--exit-delay) + 0.14s);
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeSpriteFace {
+  opacity: 0;
+  transition: none;
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeSpriteFire {
+  opacity: 0;
+  transition: opacity 0.22s ease var(--exit-delay);
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeSpriteRight {
+  opacity: 1;
+  transition: opacity 0.22s ease var(--exit-delay);
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeBob {
+  animation: exitTrot var(--exit-dur) linear calc(var(--exit-delay) + 0.14s) both;
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeSmokeBand {
+  opacity: 0;
+  transition: opacity 1.4s ease;
 }
 
 /* Poussière plus dense soulevée par le galop */
@@ -1288,7 +1333,27 @@
   color: var(--carmine-bright);
 }
 
-.chargeStage:global(.visible) .chargeBanner {
+.chargeStage:global(.visible) .chargeBannerFire {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeBannerFire {
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition:
+    opacity 0.4s ease 0s,
+    transform 0.4s ease 0s;
+}
+
+.chargeBannerExit {
+  border-top-color: var(--gold);
+  transition:
+    opacity 0.65s var(--ease-solemn) 0.25s,
+    transform 0.65s var(--ease-solemn) 0.25s;
+}
+
+.chargeStage:has(.chargeExitTrigger:global(.visible)) .chargeBannerExit {
   opacity: 1;
   transform: translate(-50%, 0);
 }

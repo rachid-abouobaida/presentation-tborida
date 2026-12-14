@@ -350,6 +350,13 @@ export default function PratiqueSlide() {
           className={`fragment custom ${styles.chargeStage}`}
           data-fragment-index="6"
         >
+          {/* Déclencheur Reveal.js (Fragment 7) : déboîtement de droite à gauche après la charge */}
+          <span
+            className={`fragment custom ${styles.chargeExitTrigger}`}
+            data-fragment-index="7"
+            aria-hidden="true"
+          />
+
           <div className={styles.simBackdrop}>
             <Image
               src="/images/icons/face/mahrek-tbourida.jpeg"
@@ -381,12 +388,18 @@ export default function PratiqueSlide() {
             const k = i - 7;
             const dx = k * SPACING * (VANISH.scale - 1);
             const dy = VANISH.y - (FINAL_TOP + 0.88 * SIZE);
+            const exitOrder = 14 - i; // droite (14) → gauche (0)
+            const exitDx = 1180 - k * SPACING;
+            const exitDur = Math.max(0.85, exitDx / EXIT_SPEED_PX_PER_S);
             const style = {
               left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
               top: FINAL_TOP,
               "--dx": `${dx}px`,
               "--dy": `${dy}px`,
               "--s": VANISH.scale,
+              "--exit-dx": `${exitDx}px`,
+              "--exit-delay": `${(exitOrder * 0.24).toFixed(2)}s`,
+              "--exit-dur": `${exitDur.toFixed(2)}s`,
               zIndex: 10 + (7 - Math.abs(k)),
             } as CSSProperties;
 
@@ -411,18 +424,40 @@ export default function PratiqueSlide() {
                     sizes="300px"
                     className={`${styles.simSprite} ${styles.chargeSpriteFire}`}
                   />
+                  <Image
+                    src={r.rightSrc}
+                    alt={`${r.alt} se déboîtant vers la droite`}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={`${styles.simSprite} ${styles.chargeSpriteRight} ${
+                      r.isClair ? styles.simSpriteClairTint : ""
+                    }`}
+                  />
                 </div>
               </div>
             );
           })}
 
-          <div className={`${styles.simBanner} ${styles.chargeBanner}`}>
+          <div
+            className={`${styles.simBanner} ${styles.chargeBanner} ${styles.chargeBannerFire}`}
+          >
             <p className={`${styles.simBannerTitle} ${styles.chargeBannerTitle}`}>
               La Charge (<span dir="rtl" lang="ar">الطَّلقة</span>)
             </p>
             <p className={styles.simBannerText}>
               Les 15 cavaliers s’élancent au galop sur une même ligne et
               déclenchent un tir à blanc parfaitement synchronisé.
+            </p>
+          </div>
+
+          <div className={`${styles.simBanner} ${styles.chargeBannerExit}`}>
+            <p className={`${styles.simBannerTitle} ${styles.chargeBannerTitle}`}>
+              Fin de la Charge · Déboîtement de la Sorba
+            </p>
+            <p className={styles.simBannerText}>
+              Après la détonation, les cavaliers se déboîtent de droite à gauche
+              et quittent le Mehrek en bon ordre.
             </p>
           </div>
 
