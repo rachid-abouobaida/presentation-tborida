@@ -67,7 +67,95 @@ const simRiders = Array.from({ length: 15 }, (_, i) => {
 
 type ActiveStage = "timeline" | "salut" | "charge";
 type SalutPhase = "idle" | "vanish" | "advance" | "salut" | "salut-settled" | "exit" | "exited";
-type ChargePhase = "idle" | "vanish" | "advance" | "fire" | "fire-settled" | "exit" | "exited";
+type ChargePhase =
+  | "idle"
+  | "cmd1-launch"
+  | "cmd2-tchwira"
+  | "cmd2-tchwira-settled"
+  | "cmd3-galop"
+  | "cmd3-galop-settled"
+  | "cmd4-fusils"
+  | "cmd4-fusils-settled"
+  | "fire"
+  | "fire-settled"
+  | "exit"
+  | "exited";
+
+type ChargeCommand = {
+  index: number;
+  num: string;
+  arabic: string;
+  titleFr: string;
+  descFr: string;
+  tag?: string;
+};
+
+const CHARGE_COMMANDS: readonly ChargeCommand[] = [
+  {
+    index: 1,
+    num: "01",
+    arabic: "يا بسم الله",
+    titleFr: "Le lancement",
+    descFr: "Ouverture de la charge et mise en branle de la Sorba au départ.",
+    tag: "Départ",
+  },
+  {
+    index: 2,
+    num: "02",
+    arabic: "آلحافيض الله",
+    titleFr: "La levée des armes",
+    descFr: "Levée synchronisée des fusils et avancée lente sur le Mehrek.",
+    tag: "التَّشويرة",
+  },
+  {
+    index: 3,
+    num: "03",
+    arabic: "الخيل",
+    titleFr: "Le mouvement des chevaux",
+    descFr: "Accélération collective et passage au galop en ligne alignée.",
+    tag: "Galop",
+  },
+  {
+    index: 4,
+    num: "04",
+    arabic: "المكاحل الأولاد",
+    titleFr: "Les mouvements des fusils",
+    descFr: "Maniements traditionnels synchronisés des fusils pendant la course.",
+    tag: "Maniement",
+  },
+  {
+    index: 5,
+    num: "05",
+    arabic: "هوب",
+    titleFr: "Le signal final",
+    descFr: "Tir collectif synchronisé à l’arrivée sur la ligne du Mehrek.",
+    tag: "Baroud",
+  },
+] as const;
+
+function getActiveCommandIndex(phase: ChargePhase): number {
+  switch (phase) {
+    case "cmd1-launch":
+      return 1;
+    case "cmd2-tchwira":
+    case "cmd2-tchwira-settled":
+      return 2;
+    case "cmd3-galop":
+    case "cmd3-galop-settled":
+      return 3;
+    case "cmd4-fusils":
+    case "cmd4-fusils-settled":
+      return 4;
+    case "fire":
+    case "fire-settled":
+      return 5;
+    case "exit":
+    case "exited":
+      return 6;
+    default:
+      return 0;
+  }
+}
 
 export default function PratiqueSlide() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -123,14 +211,15 @@ export default function PratiqueSlide() {
     };
 
     const readStep = (): number => {
-      const f5 = root.querySelector('[data-fragment-index="5"]')?.classList.contains("visible");
-      if (f5) return 5;
-      const f4 = root.querySelector('[data-fragment-index="4"]')?.classList.contains("visible");
-      if (f4) return 4;
-      const f3 = root.querySelector('[data-fragment-index="3"]')?.classList.contains("visible");
-      if (f3) return 3;
-      const f2 = root.querySelector('[data-fragment-index="2"]')?.classList.contains("visible");
-      if (f2) return 2;
+      for (let idx = 9; idx >= 2; idx--) {
+        if (
+          root
+            .querySelector(`[data-fragment-index="${idx}"]`)
+            ?.classList.contains("visible")
+        ) {
+          return idx;
+        }
+      }
       return 0; // Timeline (fragments 0 & 1)
     };
 
@@ -198,29 +287,73 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 4 : Simulation de La Charge (galop en ligne → tir synchronisé) ──
+      // ── Étape 4 : Charge 01 — يا بسم الله (lancement au départ) ──
       if (step === 4) {
         setActiveStage("charge");
         setSalutPhase("idle");
-        if (prev > 4) {
-          // Retour arrière depuis l'étape 5 : ligne en posture de tir, sans recul parasite
-          setChargePhase("fire-settled");
-        } else {
-          // Entrée avant : réinitialisation complète et déroulement nominal
+        if (prev < 4) {
+          // Entrée avant dans la simulation de La Charge : réinitialisation propre
           setChargeRunKey((k) => k + 1);
-          setChargePhase("vanish");
-          scheduleTimer(() => setChargePhase("advance"), 550);
-          scheduleTimer(() => setChargePhase("fire"), 2750);
+        }
+        setChargePhase("cmd1-launch");
+        return;
+      }
+
+      // ── Étape 5 : Charge 02 — آلحافيض الله (levée des armes & التشويرة lente) ──
+      if (step === 5) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev > 5) {
+          setChargePhase("cmd2-tchwira-settled");
+        } else {
+          setChargePhase("cmd2-tchwira");
         }
         return;
       }
 
-      // ── Étape 5 : Déboîtement après La Charge ──
-      if (step === 5) {
+      // ── Étape 6 : Charge 03 — الخيل (accélération et passage au galop) ──
+      if (step === 6) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev > 6) {
+          setChargePhase("cmd3-galop-settled");
+        } else {
+          setChargePhase("cmd3-galop");
+        }
+        return;
+      }
+
+      // ── Étape 7 : Charge 04 — المكاحل الأولاد (mouvements synchronisés des fusils) ──
+      if (step === 7) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev > 7) {
+          setChargePhase("cmd4-fusils-settled");
+        } else {
+          setChargePhase("cmd4-fusils");
+        }
+        return;
+      }
+
+      // ── Étape 8 : Charge 05 — هوب (tir collectif synchronisé à l'arrivée) ──
+      if (step === 8) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev > 8) {
+          // Retour arrière depuis le déboîtement : ligne en posture de tir, sans recul parasite
+          setChargePhase("fire-settled");
+        } else {
+          setChargePhase("fire");
+        }
+        return;
+      }
+
+      // ── Étape 9 : Déboîtement et sortie progressive après La Charge ──
+      if (step === 9) {
         setActiveStage("charge");
         setSalutPhase("idle");
         if (prev === -1) {
-          // Entrée directe par l'arrière (depuis le slide 18) : état final stable
+          // Entrée directe par l'arrière (depuis le slide suivant) : état final stable
           setChargePhase("exited");
         } else if (
           chargePhaseRef.current === "fire" ||
@@ -228,7 +361,7 @@ export default function PratiqueSlide() {
         ) {
           setChargePhase("exit");
         } else {
-          // Clic rapide pendant le galop : calage instantané sur la ligne puis déboîtement
+          // Saut direct avant la fin du tir : calage instantané sur la ligne puis déboîtement
           setChargePhase("fire-settled");
           scheduleNextFrames(() => setChargePhase("exit"));
         }
@@ -254,17 +387,27 @@ export default function PratiqueSlide() {
     };
   }, []);
 
+  const activeCmdIndex = getActiveCommandIndex(chargePhase);
+  const activeCommand =
+    activeCmdIndex >= 1 && activeCmdIndex <= 5
+      ? CHARGE_COMMANDS[activeCmdIndex - 1]
+      : null;
+
   return (
     <Slide
       id="pratique"
-      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : Premier temps — Le Salut (الهدَّة · التشويرة · التحية) et sa photographie. Clic 2 : Deuxième temps — La Charge (الطَّلقة) et sa photographie. Clic 3 : simulation du Salut (avancée au trot puis salut). Clic 4 : déboîtement après le Salut. Clic 5 : simulation de la Charge (galop puis tir synchronisé). Clic 6 : déboîtement après la Charge."
+      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : Premier temps — Le Salut (الهدَّة · التشويرة · التحية). Clic 2 : Deuxième temps — La Charge (الطَّلقة). Clic 3 : simulation du Salut (avancée au trot puis salut). Clic 4 : déboîtement après le Salut. Clic 5 (01) : La Charge — « يا بسم الله » (lancement). Clic 6 (02) : « آلحافيض الله » (levée des armes et progression lente التشويرة). Clic 7 (03) : « الخيل » (accélération et galop). Clic 8 (04) : « المكاحل الأولاد » (mouvements des fusils). Clic 9 (05) : « هوب » (tir collectif synchronisé à l'arrivée). Clic 10 : déboîtement et sortie progressive de la Sorba."
     >
       <div ref={rootRef} className={styles.slide} data-active-stage={activeStage}>
-        {/* Marqueurs natifs Reveal.js pour les 4 étapes de simulation (fragments 2 à 5) */}
+        {/* Marqueurs natifs Reveal.js : Salut (2-3) et La Charge avec les 5 commandements + sortie (4-9) */}
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="2" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="3" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="4" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="5" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="6" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="7" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="8" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="9" aria-hidden="true" />
 
         <div className={styles.bgAtmosphere} aria-hidden="true" />
         <div className={styles.warmGlow} aria-hidden="true" />
@@ -560,12 +703,75 @@ export default function PratiqueSlide() {
               <span className={styles.simSubtitleAr} dir="rtl" lang="ar">
                 الطَّلقة
               </span>{" "}
-              · Galop en ligne et tir synchronisé
+              · Commandements du Moqaddem &amp; tir synchronisé
             </p>
           </header>
 
-          {/* Onde de fumée et d'éclair de poudre au moment du tir synchronisé */}
+          {/* Panneau discret des commandements du Moqaddem (zone ciel haut-droit) */}
+          <aside
+            className={styles.cmdHud}
+            data-visible={activeCmdIndex >= 1 ? "true" : "false"}
+            data-completed={activeCmdIndex === 6 ? "true" : "false"}
+            aria-live="polite"
+            aria-label="Commandements traditionnels du Moqaddem"
+          >
+            <div className={styles.cmdRail} aria-hidden="true">
+              {CHARGE_COMMANDS.map((cmd) => {
+                const state =
+                  activeCmdIndex === cmd.index
+                    ? "active"
+                    : activeCmdIndex > cmd.index
+                      ? "done"
+                      : "pending";
+                return (
+                  <span
+                    key={cmd.num}
+                    className={styles.cmdStepPip}
+                    data-state={state}
+                  >
+                    <span className={styles.cmdStepNum}>{cmd.num}</span>
+                  </span>
+                );
+              })}
+            </div>
+
+            {activeCommand ? (
+              <div
+                key={activeCommand.num}
+                className={`${styles.cmdCard} ${
+                  activeCommand.index === 5 ? styles.cmdCardFinal : ""
+                }`}
+              >
+                <div className={styles.cmdMetaRow}>
+                  <span className={styles.cmdLabel}>
+                    Commandement {activeCommand.num} / 05 · Moqaddem
+                  </span>
+                  {activeCommand.tag ? (
+                    <span
+                      className={styles.cmdPhaseTag}
+                      dir={activeCommand.index === 2 ? "rtl" : undefined}
+                      lang={activeCommand.index === 2 ? "ar" : undefined}
+                    >
+                      {activeCommand.tag}
+                    </span>
+                  ) : null}
+                </div>
+                <div className={styles.cmdMainRow}>
+                  <div className={styles.cmdFrenchCol}>
+                    <p className={styles.cmdTitleFr}>{activeCommand.titleFr}</p>
+                    <p className={styles.cmdDescFr}>{activeCommand.descFr}</p>
+                  </div>
+                  <p className={styles.cmdArabic} dir="rtl" lang="ar">
+                    {activeCommand.arabic}
+                  </p>
+                </div>
+              </div>
+            ) : null}
+          </aside>
+
+          {/* Onde de fumée, onde de choc et éclair de poudre au moment du tir synchronisé */}
           <div className={styles.chargeSmokeBand} aria-hidden="true" />
+          <div className={styles.chargeShockwave} aria-hidden="true" />
           <div className={styles.chargeShotFlash} aria-hidden="true" />
 
           {simRiders.map((r, i) => {
@@ -575,12 +781,30 @@ export default function PratiqueSlide() {
             const exitOrder = 14 - i; // droite (14) → gauche (0)
             const exitDx = 1180 - k * SPACING;
             const exitDur = Math.max(0.85, exitDx / EXIT_SPEED_PX_PER_S);
+            const posAt = (p: number) => ({
+              dx: `${(dx * (1 - p)).toFixed(1)}px`,
+              dy: `${(dy * (1 - p)).toFixed(1)}px`,
+              s: (VANISH.scale + p * (1 - VANISH.scale)).toFixed(4),
+            });
+            const pTchwira = posAt(0.28);
+            const pGalop = posAt(0.72);
+            const pFusils = posAt(0.94);
+
             const style = {
               left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
               top: FINAL_TOP,
               "--dx": `${dx}px`,
               "--dy": `${dy}px`,
               "--s": VANISH.scale,
+              "--dx-tchwira": pTchwira.dx,
+              "--dy-tchwira": pTchwira.dy,
+              "--s-tchwira": pTchwira.s,
+              "--dx-galop": pGalop.dx,
+              "--dy-galop": pGalop.dy,
+              "--s-galop": pGalop.s,
+              "--dx-fusils": pFusils.dx,
+              "--dy-fusils": pFusils.dy,
+              "--s-fusils": pFusils.s,
               "--exit-dx": `${exitDx}px`,
               "--exit-delay": `${(exitOrder * 0.24).toFixed(2)}s`,
               "--exit-dur": `${exitDur.toFixed(2)}s`,
@@ -592,6 +816,56 @@ export default function PratiqueSlide() {
                 <div className={styles.chargeBob}>
                   <span className={styles.simShadow} />
                   <span className={styles.chargeDust} />
+
+                  {/* Repère visuel discret : levée synchronisée des armes (02 — آلحافيض الله) */}
+                  <span className={styles.weaponRaiseCue} aria-hidden="true">
+                    <svg viewBox="0 0 80 80" fill="none" className={styles.weaponCueSvg}>
+                      <line
+                        x1="40"
+                        y1="66"
+                        x2="40"
+                        y2="14"
+                        stroke="currentColor"
+                        strokeWidth="4.5"
+                        strokeLinecap="round"
+                      />
+                      <circle cx="40" cy="12" r="4" fill="#fffdf4" />
+                      <path
+                        d="M26 28 L40 12 L54 28"
+                        stroke="#fffdf4"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+
+                  {/* Repère visuel discret : mouvements synchronisés des fusils (04 — المكاحل الأولاد) */}
+                  <span className={styles.rifleMotionCue} aria-hidden="true">
+                    <svg viewBox="0 0 120 84" fill="none" className={styles.rifleCueSvg}>
+                      <path
+                        d="M18 58 A 48 48 0 0 1 102 58"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                        strokeLinecap="round"
+                        strokeDasharray="10 7"
+                      />
+                      <line
+                        x1="28"
+                        y1="44"
+                        x2="92"
+                        y2="24"
+                        stroke="#fff7df"
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        className={styles.rifleCueBar}
+                      />
+                    </svg>
+                  </span>
+
+                  {/* Éclat synchronisé à la bouche du fusil au signal final (05 — هوب) */}
+                  <span className={styles.chargeMuzzleBurst} aria-hidden="true" />
+
                   <Image
                     src={r.faceSrc}
                     alt={r.alt}
