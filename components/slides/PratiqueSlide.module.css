@@ -2030,29 +2030,215 @@
 .chargeDust {
   position: absolute;
   left: 50%;
-  top: 82%;
-  width: 96%;
-  height: 18%;
-  transform: translateX(-50%) scale(0.4);
+  top: 72%;
+  width: 112%;
+  height: 26%;
+  z-index: -1;
+  transform: translateX(-50%) scale(0.5);
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(226, 190, 135, 0.95), rgba(226, 190, 135, 0) 70%);
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    rgba(220, 184, 134, 0.58) 0%,
+    rgba(204, 162, 110, 0.34) 48%,
+    rgba(204, 162, 110, 0) 76%
+  );
   opacity: 0;
-  filter: blur(4px);
+  filter: blur(8px);
   pointer-events: none;
 }
 
-.chargeStage[data-phase="cmd3-galop"] .chargeDust {
-  animation: chargeDustPuff 1.6s ease-out 0.35s both;
+.chargeStage[data-phase="cmd1-launch"] .chargeDust,
+.chargeStage[data-phase="cmd2-tchwira"] .chargeDust,
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeDust {
+  animation: chargeDustSoft 2.1s ease-out var(--stride-delay, 0s) infinite both;
 }
 
-.chargeStage[data-phase="cmd4-fusils"] .chargeDust {
-  animation: chargeDustPuff 1.35s ease-out 0.15s both;
+.chargeStage[data-phase="cmd3-galop"] .chargeDust,
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeDust,
+.chargeStage[data-phase="cmd4-fusils"] .chargeDust,
+.chargeStage[data-phase="cmd4-fusils-settled"] .chargeDust {
+  animation: chargeDustStream 1.55s ease-out var(--stride-delay, 0s) infinite both;
 }
 
-@keyframes chargeDustPuff {
-  0% { opacity: 0; transform: translateX(-50%) scale(0.4); }
-  25% { opacity: 0.95; }
-  100% { opacity: 0; transform: translateX(-50%) scale(2.4, 1.7); }
+.chargeStage[data-phase="fire"] .chargeDust,
+.chargeStage[data-phase="fire-settled"] .chargeDust {
+  animation: chargeDustSoft 2.4s ease-out var(--stride-delay, 0s) infinite both;
+}
+
+@keyframes chargeDustSoft {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.55, 0.48);
+  }
+  35% {
+    opacity: 0.42;
+    transform: translate(-50%, -4px) scale(1.05, 0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -22px) scale(1.55, 1.2);
+  }
+}
+
+@keyframes chargeDustStream {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.55, 0.45);
+  }
+  28% {
+    opacity: 0.62;
+    transform: translate(-50%, -4px) scale(1.2, 1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -30px) scale(1.9, 1.42);
+  }
+}
+
+/* ── Nuage de poussière discret et permanent derrière les cavaliers ── */
+.chargeGallopDustWake {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 430px;
+  height: 290px;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(16px) scale(0.82, 0.78);
+  pointer-events: none;
+  transition:
+    opacity 1.2s var(--ease-solemn),
+    transform 1.8s var(--ease-solemn);
+}
+
+.chargeStage[data-phase="cmd1-launch"] .chargeGallopDustWake {
+  opacity: 0.34;
+  transform: translateY(-28px) scale(0.74, 0.7);
+}
+
+.chargeStage[data-phase="cmd2-tchwira"] .chargeGallopDustWake,
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeGallopDustWake {
+  opacity: 0.4;
+  transform: translateY(-10px) scale(0.86, 0.82);
+}
+
+.chargeStage[data-phase="cmd3-galop"] .chargeGallopDustWake,
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeGallopDustWake {
+  opacity: 0.58;
+  transform: translateY(8px) scale(1, 0.98);
+}
+
+.chargeStage[data-phase="cmd4-fusils"] .chargeGallopDustWake,
+.chargeStage[data-phase="cmd4-fusils-settled"] .chargeGallopDustWake {
+  opacity: 0.56;
+  transform: translateY(34px) scale(1.06, 1.02);
+}
+
+.chargeStage[data-phase="fire"] .chargeGallopDustWake,
+.chargeStage[data-phase="fire-settled"] .chargeGallopDustWake {
+  opacity: 0.36;
+  transform: translateY(48px) scale(1.1, 1.04);
+}
+
+.chargeStage[data-phase="exit"] .chargeGallopDustWake,
+.chargeStage[data-phase="exited"] .chargeGallopDustWake {
+  opacity: 0.28;
+  transform: translateY(52px) scale(1.12, 1.02);
+}
+
+.dustPlumeBack,
+.dustPlumeMid,
+.dustPlumeLow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dustPlumeBack {
+  top: -12px;
+  left: 8%;
+  right: 8%;
+  background: radial-gradient(
+    ellipse 54% 48% at 50% 62%,
+    rgba(226, 194, 146, 0.54) 0%,
+    rgba(208, 168, 118, 0.3) 48%,
+    rgba(208, 168, 118, 0) 78%
+  );
+  filter: blur(28px);
+}
+
+.dustPlumeMid {
+  top: 28px;
+  left: 2%;
+  right: 2%;
+  background:
+    radial-gradient(
+      ellipse 34% 44% at 28% 66%,
+      rgba(220, 182, 132, 0.52) 0%,
+      rgba(202, 158, 106, 0.26) 52%,
+      rgba(202, 158, 106, 0) 78%
+    ),
+    radial-gradient(
+      ellipse 34% 44% at 72% 66%,
+      rgba(220, 182, 132, 0.52) 0%,
+      rgba(202, 158, 106, 0.26) 52%,
+      rgba(202, 158, 106, 0) 78%
+    ),
+    radial-gradient(
+      ellipse 42% 48% at 50% 58%,
+      rgba(232, 198, 150, 0.58) 0%,
+      rgba(208, 166, 114, 0.28) 55%,
+      rgba(208, 166, 114, 0) 80%
+    );
+  filter: blur(22px);
+}
+
+.dustPlumeLow {
+  top: 76px;
+  left: 6%;
+  right: 6%;
+  background: radial-gradient(
+    ellipse 52% 38% at 50% 72%,
+    rgba(198, 154, 102, 0.46) 0%,
+    rgba(186, 140, 88, 0.22) 56%,
+    rgba(186, 140, 88, 0) 80%
+  );
+  filter: blur(18px);
+}
+
+.chargeStage:not([data-phase="idle"]) .dustPlumeBack {
+  animation: dustWakeRollA 3.8s ease-in-out infinite alternate;
+}
+
+.chargeStage:not([data-phase="idle"]) .dustPlumeMid {
+  animation: dustWakeRollB 3.1s ease-in-out infinite alternate;
+}
+
+.chargeStage:not([data-phase="idle"]) .dustPlumeLow {
+  animation: dustWakeRollA 2.6s ease-in-out 0.35s infinite alternate;
+}
+
+@keyframes dustWakeRollA {
+  0% {
+    transform: translate(-10px, 6px) scale(0.96, 0.94);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(12px, -14px) scale(1.05, 1.1);
+    opacity: 0.96;
+  }
+}
+
+@keyframes dustWakeRollB {
+  0% {
+    transform: translate(12px, 4px) scale(1.02, 0.92);
+    opacity: 0.76;
+  }
+  100% {
+    transform: translate(-12px, -12px) scale(1.06, 1.08);
+    opacity: 0.94;
+  }
 }
 
 .chargeSmokeBand {

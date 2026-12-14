@@ -780,6 +780,13 @@ export default function PratiqueSlide() {
             ) : null}
           </aside>
 
+          {/* Nuage de poussière soulevé par la vitesse derrière les cavaliers au galop */}
+          <div className={styles.chargeGallopDustWake} aria-hidden="true">
+            <span className={styles.dustPlumeBack} />
+            <span className={styles.dustPlumeMid} />
+            <span className={styles.dustPlumeLow} />
+          </div>
+
           {/* Onde de fumée, onde de choc et éclair de poudre au moment du tir synchronisé */}
           <div className={styles.chargeSmokeBand} aria-hidden="true" />
           <div className={styles.chargeShockwave} aria-hidden="true" />
