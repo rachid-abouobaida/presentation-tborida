@@ -1330,6 +1330,197 @@
   unicode-bidi: isolate;
 }
 
+/* ── Bulle de parole du Moqaddem (suit la tête du cavalier central i = 7) ── */
+.moqaddemBubbleTrack {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 28;
+  display: flex;
+  justify-content: center;
+  transform: translate(-50%, calc(325px - 100%));
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease;
+}
+
+.moqaddemBubbleTrack[data-visible="true"] {
+  opacity: 1;
+}
+
+/* Position verticale synchronisée avec la tête du Moqaddem à chaque phase */
+.chargeStage[data-phase="cmd1-launch"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(325px - 100%));
+  transition:
+    transform 0.55s var(--ease-solemn),
+    opacity 0.35s ease;
+}
+
+.chargeStage[data-phase="cmd2-tchwira"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(384px - 100%));
+  transition:
+    transform 3.2s cubic-bezier(0.28, 0.08, 0.28, 1),
+    opacity 0.35s ease;
+}
+
+.chargeStage[data-phase="cmd2-tchwira-settled"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(384px - 100%));
+  transition: opacity 0.25s ease;
+}
+
+.chargeStage[data-phase="cmd3-galop"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(504px - 100%));
+  transition:
+    transform 1.85s cubic-bezier(0.36, 0.04, 0.24, 1),
+    opacity 0.35s ease;
+}
+
+.chargeStage[data-phase="cmd3-galop-settled"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(504px - 100%));
+  transition: opacity 0.25s ease;
+}
+
+.chargeStage[data-phase="cmd4-fusils"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(538px - 100%));
+  transition:
+    transform 1.45s cubic-bezier(0.24, 0.06, 0.24, 1),
+    opacity 0.35s ease;
+}
+
+.chargeStage[data-phase="cmd4-fusils-settled"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(538px - 100%));
+  transition: opacity 0.25s ease;
+}
+
+.chargeStage[data-phase="fire"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(566px - 100%));
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.25s ease;
+}
+
+.chargeStage[data-phase="fire-settled"] .moqaddemBubbleTrack {
+  transform: translate(-50%, calc(566px - 100%));
+  transition: opacity 0.25s ease;
+}
+
+.moqaddemBubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 9px 24px 11px;
+  border-radius: 18px;
+  background: rgba(255, 253, 246, 0.96);
+  border: 2px solid var(--gold);
+  box-shadow:
+    0 12px 30px rgba(31, 29, 26, 0.32),
+    0 0 0 3px rgba(255, 253, 246, 0.45);
+  transform-origin: center bottom;
+  animation: moqaddemBubblePop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Pointe dorée + intérieure ivoire pointant directement vers le Moqaddem */
+.moqaddemBubble::before,
+.moqaddemBubble::after {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-style: solid;
+  content: "";
+}
+
+.moqaddemBubble::before {
+  bottom: -14px;
+  border-width: 14px 12px 0 12px;
+  border-color: var(--gold) transparent transparent transparent;
+}
+
+.moqaddemBubble::after {
+  bottom: -11px;
+  border-width: 12px 10px 0 10px;
+  border-color: rgba(255, 253, 246, 0.96) transparent transparent transparent;
+}
+
+.moqaddemBubbleFinal {
+  border-color: var(--carmine-bright);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 253, 246, 0.98) 0%,
+    rgba(253, 241, 214, 0.97) 100%
+  );
+  box-shadow:
+    0 14px 36px rgba(158, 23, 30, 0.38),
+    0 0 22px rgba(228, 199, 110, 0.65);
+}
+
+.moqaddemBubbleFinal::before {
+  border-color: var(--carmine-bright) transparent transparent transparent;
+}
+
+.moqaddemBubbleFinal::after {
+  border-color: rgba(253, 241, 214, 0.97) transparent transparent transparent;
+}
+
+@keyframes moqaddemBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.moqaddemBubbleSpeaker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.moqaddemSpeakerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--carmine-bright);
+  box-shadow: 0 0 0 3px rgba(184, 29, 36, 0.18);
+}
+
+.moqaddemSpeakerAr {
+  font-family: var(--font-ar);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold-deep);
+  unicode-bidi: isolate;
+}
+
+.moqaddemBubbleText {
+  margin: 2px 0 0;
+  font-family: var(--font-ar);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: 0;
+  color: var(--carmine-bright);
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}
+
 /* ── Progression synchronisée des 15 cavaliers sur le Mehrek ── */
 .chargeRider {
   position: absolute;

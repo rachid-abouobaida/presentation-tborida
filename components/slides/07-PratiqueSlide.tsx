@@ -774,6 +774,34 @@ export default function PratiqueSlide() {
           <div className={styles.chargeShockwave} aria-hidden="true" />
           <div className={styles.chargeShotFlash} aria-hidden="true" />
 
+          {/* Bulle de parole suivant le Moqaddem (cavalier central i = 7) pour chaque commandement */}
+          <div
+            className={styles.moqaddemBubbleTrack}
+            data-visible={activeCommand ? "true" : "false"}
+            aria-hidden="true"
+          >
+            {activeCommand ? (
+              <div
+                key={activeCommand.num}
+                className={`${styles.moqaddemBubble} ${
+                  activeCommand.index === 5 ? styles.moqaddemBubbleFinal : ""
+                }`}
+              >
+                <span className={styles.moqaddemBubbleSpeaker}>
+                  <span className={styles.moqaddemSpeakerDot} />
+                  <span>Moqaddem</span>
+                  <span className={styles.moqaddemSpeakerAr} dir="rtl" lang="ar">
+                    المْقدم
+                  </span>
+                </span>
+                <p className={styles.moqaddemBubbleText} dir="rtl" lang="ar">
+                  «&nbsp;{activeCommand.arabic}
+                  {activeCommand.index === 5 ? " !" : ""}&nbsp;»
+                </p>
+              </div>
+            ) : null}
+          </div>
+
           {simRiders.map((r, i) => {
             const k = i - 7;
             const dx = k * SPACING * (VANISH.scale - 1);
