@@ -1747,9 +1747,10 @@
   animation: strideShadowPulse 0.62s ease-in-out var(--stride-delay, 0s) infinite both;
 }
 
-/* 03 — الخيل : galop harmonieux continu avec balancier fluide et naturel de la tête */
+/* 03 — الخيل : galop harmonieux continu en position initiale (armes baissées) */
+.chargeStage[data-phase="cmd3-galop"] .chargeSpriteFace,
 .chargeStage[data-phase="cmd3-galop"] .chargeSpritePresenter,
-.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpritePresenter {
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpriteFace {
   transform-origin: 50% 86%;
   animation: tbouridaGallopHeadNod 0.52s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
@@ -1759,7 +1760,8 @@
   animation: strideShadowPulse 0.52s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
-/* 04 — المكاحل الأولاد : maintien du galop fluide continu (nom d'animation distinct pour garantir le redémarrage après cmd3-galop) */
+/* 04 — المكاحل الأولاد : galop fluide continu en position présenter arme */
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpriteFace,
 .chargeStage[data-phase="cmd4-fusils"] .chargeSpritePresenter,
 .chargeStage[data-phase="cmd4-fusils-settled"] .chargeSpritePresenter {
   transform-origin: 50% 86%;
@@ -1961,19 +1963,49 @@
   transition: opacity 0.45s var(--ease-solemn);
 }
 
-/* Maintien de la posture présenter arme pendant التشويرة stabilisée, الخيل et المكاحل الأولاد */
-.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpriteFace,
-.chargeStage[data-phase="cmd3-galop"] .chargeSpriteFace,
-.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpriteFace,
-.chargeStage[data-phase="cmd4-fusils"] .chargeSpriteFace,
+/* 02 — آلحافيض الله (stabilisé) : posture présenter arme */
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpriteFace {
+  opacity: 0;
+}
+
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpritePresenter {
+  opacity: 1;
+}
+
+/* 03 — الخيل : retour aux images initiales (armes baissées pour le galop) */
+.chargeStage[data-phase="cmd3-galop"] .chargeSpriteFace {
+  opacity: 1;
+  transition: opacity 0.38s var(--ease-solemn);
+}
+
+.chargeStage[data-phase="cmd3-galop"] .chargeSpritePresenter {
+  opacity: 0;
+  transition: opacity 0.38s var(--ease-solemn);
+}
+
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpriteFace {
+  opacity: 1;
+}
+
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpritePresenter {
+  opacity: 0;
+}
+
+/* 04 — المكاحل الأولاد : retour en position présenter arme pour les mouvements des fusils */
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpriteFace {
+  opacity: 0;
+  transition: opacity 0.36s var(--ease-solemn);
+}
+
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpritePresenter {
+  opacity: 1;
+  transition: opacity 0.36s var(--ease-solemn);
+}
+
 .chargeStage[data-phase="cmd4-fusils-settled"] .chargeSpriteFace {
   opacity: 0;
 }
 
-.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpritePresenter,
-.chargeStage[data-phase="cmd3-galop"] .chargeSpritePresenter,
-.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpritePresenter,
-.chargeStage[data-phase="cmd4-fusils"] .chargeSpritePresenter,
 .chargeStage[data-phase="cmd4-fusils-settled"] .chargeSpritePresenter {
   opacity: 1;
 }
