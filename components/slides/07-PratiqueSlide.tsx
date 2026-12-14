@@ -264,7 +264,7 @@ export default function PratiqueSlide() {
           setSalutRunKey((k) => k + 1);
           setSalutPhase("vanish");
           scheduleTimer(() => setSalutPhase("advance"), 700);
-          scheduleTimer(() => setSalutPhase("salut"), 6150);
+          scheduleTimer(() => setSalutPhase("salut"), 5750);
         }
         return;
       }
