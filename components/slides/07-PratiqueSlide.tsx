@@ -1,4 +1,6 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 
 import GoldDivider from "@/components/ui/GoldDivider";
@@ -10,7 +12,7 @@ import talqaImg from "@/public/images/talqa-taoufiq-naciri.png";
 
 import styles from "./PratiqueSlide.module.css";
 
-/* ── Simulation du premier temps (identique au slide 16 : Mehrek + 15 cavaliers) ── */
+/* ── Simulation des deux temps (identique au slide 16 : Mehrek + 15 cavaliers) ── */
 const FACE_DIR = "/images/icons/face";
 const SALUT_DIR = "/images/icons/salut";
 const RIGHT_DIR = "/images/icons/right";
@@ -63,13 +65,207 @@ const simRiders = Array.from({ length: 15 }, (_, i) => {
   };
 });
 
+type ActiveStage = "timeline" | "salut" | "charge";
+type SalutPhase = "idle" | "vanish" | "advance" | "salut" | "salut-settled" | "exit" | "exited";
+type ChargePhase = "idle" | "vanish" | "advance" | "fire" | "fire-settled" | "exit" | "exited";
+
 export default function PratiqueSlide() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const [activeStage, setActiveStage] = useState<ActiveStage>("timeline");
+  const [salutPhase, setSalutPhase] = useState<SalutPhase>("idle");
+  const [chargePhase, setChargePhase] = useState<ChargePhase>("idle");
+  // Clés de remontage pour garantir une réinitialisation complète des animations CSS
+  const [salutRunKey, setSalutRunKey] = useState(0);
+  const [chargeRunKey, setChargeRunKey] = useState(0);
+
+  const prevStepRef = useRef<number>(-1);
+  const salutPhaseRef = useRef<SalutPhase>("idle");
+  const chargePhaseRef = useRef<ChargePhase>("idle");
+
+  useEffect(() => {
+    salutPhaseRef.current = salutPhase;
+  }, [salutPhase]);
+
+  useEffect(() => {
+    chargePhaseRef.current = chargePhase;
+  }, [chargePhase]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const section = root.closest("section");
+    if (!section) return;
+
+    const timers: number[] = [];
+    const rafs: number[] = [];
+
+    const clearScheduled = () => {
+      while (timers.length > 0) {
+        window.clearTimeout(timers.pop());
+      }
+      while (rafs.length > 0) {
+        window.cancelAnimationFrame(rafs.pop()!);
+      }
+    };
+
+    const scheduleTimer = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(fn, ms);
+      timers.push(id);
+    };
+
+    const scheduleNextFrames = (fn: () => void) => {
+      const id1 = window.requestAnimationFrame(() => {
+        const id2 = window.requestAnimationFrame(fn);
+        rafs.push(id2);
+      });
+      rafs.push(id1);
+    };
+
+    const readStep = (): number => {
+      const f7 = root.querySelector('[data-fragment-index="7"]')?.classList.contains("visible");
+      if (f7) return 7;
+      const f6 = root.querySelector('[data-fragment-index="6"]')?.classList.contains("visible");
+      if (f6) return 6;
+      const f5 = root.querySelector('[data-fragment-index="5"]')?.classList.contains("visible");
+      if (f5) return 5;
+      const f4 = root.querySelector('[data-fragment-index="4"]')?.classList.contains("visible");
+      if (f4) return 4;
+      return 0; // Timeline (fragments 0..3)
+    };
+
+    const syncFromReveal = () => {
+      const isPresent = section.classList.contains("present");
+      if (!isPresent) {
+        if (prevStepRef.current !== -1) {
+          clearScheduled();
+          prevStepRef.current = -1;
+          setActiveStage("timeline");
+          setSalutPhase("idle");
+          setChargePhase("idle");
+        }
+        return;
+      }
+
+      const step = readStep();
+      const prev = prevStepRef.current;
+      if (step === prev) return;
+      prevStepRef.current = step;
+      clearScheduled();
+
+      // ── Étape Timeline (fragments 0..3) ──
+      if (step < 4) {
+        setActiveStage("timeline");
+        setSalutPhase("idle");
+        setChargePhase("idle");
+        return;
+      }
+
+      // ── Étape 4 : Simulation du Salut (avancée au trot → posture de salut) ──
+      if (step === 4) {
+        setActiveStage("salut");
+        setChargePhase("idle");
+        if (prev > 4) {
+          // Retour arrière depuis 5/6/7 : affichage immédiat et propre en posture de salut
+          setSalutPhase("salut-settled");
+        } else {
+          // Entrée avant : réinitialisation complète et déroulement nominal
+          setSalutRunKey((k) => k + 1);
+          setSalutPhase("vanish");
+          scheduleTimer(() => setSalutPhase("advance"), 700);
+          scheduleTimer(() => setSalutPhase("salut"), 6150);
+        }
+        return;
+      }
+
+      // ── Étape 5 : Déboîtement après le Salut ──
+      if (step === 5) {
+        setActiveStage("salut");
+        setChargePhase("idle");
+        if (prev > 5 || prev === -1) {
+          // Retour arrière depuis La Charge ou entrée directe à l'étape 5
+          setSalutPhase("exited");
+        } else if (
+          salutPhaseRef.current === "salut" ||
+          salutPhaseRef.current === "salut-settled"
+        ) {
+          setSalutPhase("exit");
+        } else {
+          // Clic rapide avant la fin de l'avancée : calage instantané sur la ligne puis déboîtement
+          setSalutPhase("salut-settled");
+          scheduleNextFrames(() => setSalutPhase("exit"));
+        }
+        return;
+      }
+
+      // ── Étape 6 : Simulation de La Charge (galop en ligne → tir synchronisé) ──
+      if (step === 6) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev > 6) {
+          // Retour arrière depuis l'étape 7 : ligne en posture de tir, sans recul parasite
+          setChargePhase("fire-settled");
+        } else {
+          // Entrée avant : réinitialisation complète et déroulement nominal
+          setChargeRunKey((k) => k + 1);
+          setChargePhase("vanish");
+          scheduleTimer(() => setChargePhase("advance"), 550);
+          scheduleTimer(() => setChargePhase("fire"), 2750);
+        }
+        return;
+      }
+
+      // ── Étape 7 : Déboîtement après La Charge ──
+      if (step === 7) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev === -1) {
+          // Entrée directe par l'arrière (depuis le slide 18) : état final stable
+          setChargePhase("exited");
+        } else if (
+          chargePhaseRef.current === "fire" ||
+          chargePhaseRef.current === "fire-settled"
+        ) {
+          setChargePhase("exit");
+        } else {
+          // Clic rapide pendant le galop : calage instantané sur la ligne puis déboîtement
+          setChargePhase("fire-settled");
+          scheduleNextFrames(() => setChargePhase("exit"));
+        }
+      }
+    };
+
+    const observer = new MutationObserver(syncFromReveal);
+    observer.observe(section, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    observer.observe(root, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    syncFromReveal();
+
+    return () => {
+      clearScheduled();
+      observer.disconnect();
+    };
+  }, []);
+
   return (
     <Slide
       id="pratique"
-      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : le Salut (الهدَّة · التشويرة · التحية). Clic 2 : photographie de la Hadda. Clic 3 : progression de la timeline vers le second temps. Clic 4 : la Charge (الطَّلقة) et sa photographie. Clic 5 : simulation du premier temps (Le Salut) — les 15 cavaliers avancent lentement en une seule ligne parfaitement unie jusqu'à la ligne d'arrivée. Durée : 1 min 30."
+      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : le Salut (الهدَّة · التشويرة · التحية). Clic 2 : photographie de la Hadda. Clic 3 : progression de la timeline vers le second temps. Clic 4 : la Charge (الطَّلقة) et sa photographie. Clic 5 : simulation du Salut (avancée au trot puis salut). Clic 6 : déboîtement après le Salut. Clic 7 : simulation de la Charge (galop puis tir synchronisé). Clic 8 : déboîtement après la Charge."
     >
-      <div className={styles.slide}>
+      <div ref={rootRef} className={styles.slide} data-active-stage={activeStage}>
+        {/* Marqueurs natifs Reveal.js pour les 4 étapes de simulation (fragments 4 à 7) */}
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="4" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="5" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="6" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="7" aria-hidden="true" />
+
         <div className={styles.bgAtmosphere} aria-hidden="true" />
         <div className={styles.warmGlow} aria-hidden="true" />
 
@@ -231,18 +427,12 @@ export default function PratiqueSlide() {
           </footer>
         </div>
 
-        {/* ── ÉTAPE SUIVANTE (Fragment 4) : Simulation du Premier Temps (Le Salut) ── */}
+        {/* ── SIMULATION DU PREMIER TEMPS (Fragments 4 & 5) : Le Salut ── */}
         <div
-          className={`fragment custom ${styles.simStage}`}
-          data-fragment-index="4"
+          key={`salut-${salutRunKey}`}
+          className={styles.simStage}
+          data-phase={salutPhase}
         >
-          {/* Déclencheur Reveal.js (Fragment 5) : déboîtement de droite à gauche et sortie */}
-          <span
-            className={`fragment custom ${styles.simExitTrigger}`}
-            data-fragment-index="5"
-            aria-hidden="true"
-          />
-
           <div className={styles.simBackdrop}>
             <Image
               src="/images/icons/face/mahrek-tbourida.jpeg"
@@ -269,7 +459,7 @@ export default function PratiqueSlide() {
             const dx = k * SPACING * (VANISH.scale - 1);
             const dy = VANISH.y - (FINAL_TOP + 0.88 * SIZE);
             const exitOrder = 14 - i; // droite (14) → gauche (0)
-            const exitDx = 1180 - k * SPACING; // distance pour sortir hors cadre à droite
+            const exitDx = 1180 - k * SPACING;
             const exitDur = Math.max(0.85, exitDx / EXIT_SPEED_PX_PER_S);
             const style = {
               left: `calc(50% + ${k * SPACING - SIZE / 2}px)`,
@@ -345,18 +535,12 @@ export default function PratiqueSlide() {
           </p>
         </div>
 
-        {/* ── ÉTAPE SUIVANTE (Fragment 6) : Simulation du Deuxième Temps (La Charge) ── */}
+        {/* ── SIMULATION DU DEUXIÈME TEMPS (Fragments 6 & 7) : La Charge ── */}
         <div
-          className={`fragment custom ${styles.chargeStage}`}
-          data-fragment-index="6"
+          key={`charge-${chargeRunKey}`}
+          className={styles.chargeStage}
+          data-phase={chargePhase}
         >
-          {/* Déclencheur Reveal.js (Fragment 7) : déboîtement de droite à gauche après la charge */}
-          <span
-            className={`fragment custom ${styles.chargeExitTrigger}`}
-            data-fragment-index="7"
-            aria-hidden="true"
-          />
-
           <div className={styles.simBackdrop}>
             <Image
               src="/images/icons/face/mahrek-tbourida.jpeg"
