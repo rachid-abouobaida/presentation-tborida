@@ -908,8 +908,8 @@
   transform: translate(0, 0) scale(1);
   filter: none;
   transition:
-    transform 5s cubic-bezier(0.42, 0.06, 0.58, 0.96),
-    filter 5s ease-out;
+    transform 12s cubic-bezier(0.42, 0.06, 0.58, 0.96),
+    filter 12s ease-out;
 }
 
 .simStage[data-phase="salut"] .simRider,
@@ -944,22 +944,18 @@
 
 .simStage[data-phase="advance"] .simSpriteFace {
   transform-origin: 50% 86%;
-  animation: tbouridaWalkHeadNod 0.76s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+  animation: tbouridaWalkHeadNod 1s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
 .simStage[data-phase="advance"] .simShadow {
-  animation: strideShadowPulse 0.76s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+  animation: strideShadowPulse 1s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
 .simStage[data-phase="salut"] .simSpriteSalut,
-.simStage[data-phase="salut-settled"] .simSpriteSalut {
-  transform-origin: 50% 86%;
-  animation: tbouridaPoseIdle 1.25s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
-}
-
+.simStage[data-phase="salut-settled"] .simSpriteSalut,
 .simStage[data-phase="salut"] .simShadow,
 .simStage[data-phase="salut-settled"] .simShadow {
-  animation: poseShadowPulse 1.25s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+  animation: none;
 }
 
 .simStage[data-phase="exit"] .simBob {
@@ -1157,7 +1153,7 @@
 }
 
 .simStage[data-phase="advance"] .simDust {
-  animation: simDustPuff 1.8s ease-out 4.3s both;
+  animation: simDustPuff 1.8s ease-out 11.2s both;
 }
 
 @keyframes simDustPuff {
