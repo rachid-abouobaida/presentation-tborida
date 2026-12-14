@@ -123,15 +123,15 @@ export default function PratiqueSlide() {
     };
 
     const readStep = (): number => {
-      const f7 = root.querySelector('[data-fragment-index="7"]')?.classList.contains("visible");
-      if (f7) return 7;
-      const f6 = root.querySelector('[data-fragment-index="6"]')?.classList.contains("visible");
-      if (f6) return 6;
       const f5 = root.querySelector('[data-fragment-index="5"]')?.classList.contains("visible");
       if (f5) return 5;
       const f4 = root.querySelector('[data-fragment-index="4"]')?.classList.contains("visible");
       if (f4) return 4;
-      return 0; // Timeline (fragments 0..3)
+      const f3 = root.querySelector('[data-fragment-index="3"]')?.classList.contains("visible");
+      if (f3) return 3;
+      const f2 = root.querySelector('[data-fragment-index="2"]')?.classList.contains("visible");
+      if (f2) return 2;
+      return 0; // Timeline (fragments 0 & 1)
     };
 
     const syncFromReveal = () => {
@@ -153,20 +153,20 @@ export default function PratiqueSlide() {
       prevStepRef.current = step;
       clearScheduled();
 
-      // ── Étape Timeline (fragments 0..3) ──
-      if (step < 4) {
+      // ── Étape Timeline (fragments 0 & 1) ──
+      if (step < 2) {
         setActiveStage("timeline");
         setSalutPhase("idle");
         setChargePhase("idle");
         return;
       }
 
-      // ── Étape 4 : Simulation du Salut (avancée au trot → posture de salut) ──
-      if (step === 4) {
+      // ── Étape 2 : Simulation du Salut (avancée au trot → posture de salut) ──
+      if (step === 2) {
         setActiveStage("salut");
         setChargePhase("idle");
-        if (prev > 4) {
-          // Retour arrière depuis 5/6/7 : affichage immédiat et propre en posture de salut
+        if (prev > 2) {
+          // Retour arrière depuis 3/4/5 : affichage immédiat et propre en posture de salut
           setSalutPhase("salut-settled");
         } else {
           // Entrée avant : réinitialisation complète et déroulement nominal
@@ -178,12 +178,12 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 5 : Déboîtement après le Salut ──
-      if (step === 5) {
+      // ── Étape 3 : Déboîtement après le Salut ──
+      if (step === 3) {
         setActiveStage("salut");
         setChargePhase("idle");
-        if (prev > 5 || prev === -1) {
-          // Retour arrière depuis La Charge ou entrée directe à l'étape 5
+        if (prev > 3 || prev === -1) {
+          // Retour arrière depuis La Charge ou entrée directe à l'étape 3
           setSalutPhase("exited");
         } else if (
           salutPhaseRef.current === "salut" ||
@@ -198,12 +198,12 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 6 : Simulation de La Charge (galop en ligne → tir synchronisé) ──
-      if (step === 6) {
+      // ── Étape 4 : Simulation de La Charge (galop en ligne → tir synchronisé) ──
+      if (step === 4) {
         setActiveStage("charge");
         setSalutPhase("idle");
-        if (prev > 6) {
-          // Retour arrière depuis l'étape 7 : ligne en posture de tir, sans recul parasite
+        if (prev > 4) {
+          // Retour arrière depuis l'étape 5 : ligne en posture de tir, sans recul parasite
           setChargePhase("fire-settled");
         } else {
           // Entrée avant : réinitialisation complète et déroulement nominal
@@ -215,8 +215,8 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 7 : Déboîtement après La Charge ──
-      if (step === 7) {
+      // ── Étape 5 : Déboîtement après La Charge ──
+      if (step === 5) {
         setActiveStage("charge");
         setSalutPhase("idle");
         if (prev === -1) {
@@ -257,14 +257,14 @@ export default function PratiqueSlide() {
   return (
     <Slide
       id="pratique"
-      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : le Salut (الهدَّة · التشويرة · التحية). Clic 2 : photographie de la Hadda. Clic 3 : progression de la timeline vers le second temps. Clic 4 : la Charge (الطَّلقة) et sa photographie. Clic 5 : simulation du Salut (avancée au trot puis salut). Clic 6 : déboîtement après le Salut. Clic 7 : simulation de la Charge (galop puis tir synchronisé). Clic 8 : déboîtement après la Charge."
+      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : Premier temps — Le Salut (الهدَّة · التشويرة · التحية) et sa photographie. Clic 2 : Deuxième temps — La Charge (الطَّلقة) et sa photographie. Clic 3 : simulation du Salut (avancée au trot puis salut). Clic 4 : déboîtement après le Salut. Clic 5 : simulation de la Charge (galop puis tir synchronisé). Clic 6 : déboîtement après la Charge."
     >
       <div ref={rootRef} className={styles.slide} data-active-stage={activeStage}>
-        {/* Marqueurs natifs Reveal.js pour les 4 étapes de simulation (fragments 4 à 7) */}
+        {/* Marqueurs natifs Reveal.js pour les 4 étapes de simulation (fragments 2 à 5) */}
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="2" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="3" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="4" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="5" aria-hidden="true" />
-        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="6" aria-hidden="true" />
-        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="7" aria-hidden="true" />
 
         <div className={styles.bgAtmosphere} aria-hidden="true" />
         <div className={styles.warmGlow} aria-hidden="true" />
@@ -333,7 +333,7 @@ export default function PratiqueSlide() {
 
               <figure
                 className={`fragment custom ${styles.photoWrap} ${styles.animPhotoSalut}`}
-                data-fragment-index="1"
+                data-fragment-index="0"
               >
                 <div className={`${styles.photoViewport} ${styles.viewportSalut}`}>
                   <Image
@@ -354,7 +354,7 @@ export default function PratiqueSlide() {
             <div className={styles.row}>
               <article
                 className={`fragment custom ${styles.card} ${styles.cardCharge} ${styles.animCardCharge}`}
-                data-fragment-index="3"
+                data-fragment-index="1"
               >
                 <div className={styles.stepMeta}>
                   <span
@@ -382,7 +382,7 @@ export default function PratiqueSlide() {
                 <span className={styles.connectorRight} aria-hidden="true" />
                 <div
                   className={`fragment custom ${styles.node} ${styles.nodeCharge} ${styles.animNodeCharge}`}
-                  data-fragment-index="2"
+                  data-fragment-index="1"
                   aria-label="Étape 2 : La Charge"
                 >
                   <MoroccanStar className={styles.nodeStar} filled />
@@ -393,7 +393,7 @@ export default function PratiqueSlide() {
 
               <figure
                 className={`fragment custom ${styles.photoWrap} ${styles.photoWrapCharge} ${styles.animPhotoCharge}`}
-                data-fragment-index="3"
+                data-fragment-index="1"
               >
                 <div
                   className={`${styles.photoViewport} ${styles.viewportCharge}`}
