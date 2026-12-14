@@ -15,6 +15,7 @@ import styles from "./PratiqueSlide.module.css";
 /* ── Simulation des deux temps (identique au slide 16 : Mehrek + 15 cavaliers) ── */
 const FACE_DIR = "/images/icons/face";
 const SALUT_DIR = "/images/icons/salut";
+const PRESENTER_ARME_DIR = "/images/icons/presenter-arme";
 const RIGHT_DIR = "/images/icons/right";
 const CHARGE_DIR = "/images/icons/charge";
 const RIDER_FILES = {
@@ -58,6 +59,7 @@ const simRiders = Array.from({ length: 15 }, (_, i) => {
   return {
     faceSrc: `${FACE_DIR}/${file}`,
     salutSrc: `${SALUT_DIR}/${file}`,
+    presenterArmeSrc: `${PRESENTER_ARME_DIR}/${file}`,
     rightSrc: `${RIGHT_DIR}/${rightFile}`,
     chargeSrc: `${CHARGE_DIR}/${file}`,
     isClair,
@@ -96,8 +98,8 @@ const CHARGE_COMMANDS: readonly ChargeCommand[] = [
     num: "01",
     arabic: "يا بسم الله",
     titleFr: "Le lancement",
-    descFr: "Ouverture de la charge et mise en branle de la Sorba au départ.",
-    tag: "Départ",
+    descFr: "Ouverture de la charge : démarche et rythme sur place avant le départ.",
+    tag: "النخوة",
   },
   {
     index: 2,
@@ -750,8 +752,16 @@ export default function PratiqueSlide() {
                   {activeCommand.tag ? (
                     <span
                       className={styles.cmdPhaseTag}
-                      dir={activeCommand.index === 2 ? "rtl" : undefined}
-                      lang={activeCommand.index === 2 ? "ar" : undefined}
+                      dir={
+                        activeCommand.index === 1 || activeCommand.index === 2
+                          ? "rtl"
+                          : undefined
+                      }
+                      lang={
+                        activeCommand.index === 1 || activeCommand.index === 2
+                          ? "ar"
+                          : undefined
+                      }
                     >
                       {activeCommand.tag}
                     </span>
@@ -847,29 +857,6 @@ export default function PratiqueSlide() {
                   <span className={styles.simShadow} />
                   <span className={styles.chargeDust} />
 
-                  {/* Repère visuel discret : levée synchronisée des armes (02 — آلحافيض الله) */}
-                  <span className={styles.weaponRaiseCue} aria-hidden="true">
-                    <svg viewBox="0 0 80 80" fill="none" className={styles.weaponCueSvg}>
-                      <line
-                        x1="40"
-                        y1="66"
-                        x2="40"
-                        y2="14"
-                        stroke="currentColor"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                      />
-                      <circle cx="40" cy="12" r="4" fill="#fffdf4" />
-                      <path
-                        d="M26 28 L40 12 L54 28"
-                        stroke="#fffdf4"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-
                   {/* Repère visuel discret : mouvements synchronisés des fusils (04 — المكاحل الأولاد) */}
                   <span className={styles.rifleMotionCue} aria-hidden="true">
                     <svg viewBox="0 0 120 84" fill="none" className={styles.rifleCueSvg}>
@@ -903,6 +890,14 @@ export default function PratiqueSlide() {
                     height={2048}
                     sizes="300px"
                     className={`${styles.simSprite} ${styles.chargeSpriteFace}`}
+                  />
+                  <Image
+                    src={r.presenterArmeSrc}
+                    alt={`${r.alt} en position présenter arme`}
+                    width={2048}
+                    height={2048}
+                    sizes="300px"
+                    className={`${styles.simSprite} ${styles.chargeSpritePresenter}`}
                   />
                   <Image
                     src={r.chargeSrc}

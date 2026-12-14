@@ -944,11 +944,22 @@
 
 .simStage[data-phase="advance"] .simSpriteFace {
   transform-origin: 50% 86%;
-  animation: tbouridaWalkHeadNod 0.59s ease-in-out var(--stride-delay, 0s) 9 both;
+  animation: tbouridaWalkHeadNod 0.59s ease-in-out var(--stride-delay, 0s) infinite both;
 }
 
 .simStage[data-phase="advance"] .simShadow {
-  animation: strideShadowPulse 0.59s ease-in-out var(--stride-delay, 0s) 9 both;
+  animation: strideShadowPulse 0.59s ease-in-out var(--stride-delay, 0s) infinite both;
+}
+
+.simStage[data-phase="salut"] .simSpriteSalut,
+.simStage[data-phase="salut-settled"] .simSpriteSalut {
+  transform-origin: 50% 86%;
+  animation: tbouridaPoseIdle 1.25s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+}
+
+.simStage[data-phase="salut"] .simShadow,
+.simStage[data-phase="salut-settled"] .simShadow {
+  animation: poseShadowPulse 1.25s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
 .simStage[data-phase="exit"] .simBob {
@@ -1020,6 +1031,33 @@
   70% {
     transform: translateX(-50%) scaleX(1.03);
     opacity: 0.98;
+  }
+}
+
+/* Maintien vivant en position de pose : léger mouvement de tête et respiration du cheval */
+@keyframes tbouridaPoseIdle {
+  0% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+  40% {
+    transform: translateY(-3px) scaleY(1.012) rotateX(-2.2deg) rotateZ(-0.3deg);
+  }
+  75% {
+    transform: translateY(1px) scaleY(0.992) rotateX(2.6deg) rotateZ(0.25deg);
+  }
+  100% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+@keyframes poseShadowPulse {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.9;
+  }
+  45% {
+    transform: translateX(-50%) scaleX(0.96);
+    opacity: 0.82;
   }
 }
 
@@ -1668,38 +1706,69 @@
   perspective: 680px;
 }
 
-.chargeStage[data-phase="cmd1-launch"] .chargeBob {
-  animation: launchPoise 1.1s var(--ease-solemn) both;
-}
-
-/* 02 — آلحافيض الله (التشويرة) : marche cadencée avec léger balancier vertical de la tête */
-.chargeStage[data-phase="cmd2-tchwira"] .chargeSpriteFace {
+/* 01 — يا بسم الله : piétinement rythmé sur place simulant la démarche et le rythme (النخوة) */
+.chargeStage[data-phase="cmd1-launch"] .chargeSpriteFace {
   transform-origin: 50% 86%;
-  animation: tbouridaWalkHeadNod 0.62s ease-in-out var(--stride-delay, 0s) 5 both;
+  animation: tbouridaNakhwaInPlace 0.82s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
-.chargeStage[data-phase="cmd2-tchwira"] .simShadow {
-  animation: strideShadowPulse 0.62s ease-in-out var(--stride-delay, 0s) 5 both;
+.chargeStage[data-phase="cmd1-launch"] .simShadow {
+  animation: strideShadowPulse 0.82s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
-/* 03 — الخيل : galop harmonieux avec balancier fluide et naturel de la tête */
-.chargeStage[data-phase="cmd3-galop"] .chargeSpriteFace {
+@keyframes tbouridaNakhwaInPlace {
+  0% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+  25% {
+    transform: translateY(-6px) scaleY(1.024) rotateX(-4.5deg) rotateZ(-1deg);
+  }
+  50% {
+    transform: translateY(1px) scaleY(0.986) rotateX(4deg) rotateZ(0deg);
+  }
+  75% {
+    transform: translateY(-5.5px) scaleY(1.022) rotateX(-4deg) rotateZ(1deg);
+  }
+  100% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+/* 02 — آلحافيض الله (التشويرة) : marche cadencée continue avec léger balancier vertical de la tête */
+.chargeStage[data-phase="cmd2-tchwira"] .chargeSpriteFace,
+.chargeStage[data-phase="cmd2-tchwira"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpritePresenter {
   transform-origin: 50% 86%;
-  animation: tbouridaGallopHeadNod 0.52s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) 4 both;
+  animation: tbouridaWalkHeadNod 0.62s ease-in-out var(--stride-delay, 0s) infinite both;
 }
 
-.chargeStage[data-phase="cmd3-galop"] .simShadow {
-  animation: strideShadowPulse 0.52s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) 4 both;
+.chargeStage[data-phase="cmd2-tchwira"] .simShadow,
+.chargeStage[data-phase="cmd2-tchwira-settled"] .simShadow {
+  animation: strideShadowPulse 0.62s ease-in-out var(--stride-delay, 0s) infinite both;
 }
 
-/* 04 — المكاحل الأولاد : maintien du galop fluide jusqu'à la ligne (nom d'animation distinct pour garantir le redémarrage après cmd3-galop) */
-.chargeStage[data-phase="cmd4-fusils"] .chargeSpriteFace {
+/* 03 — الخيل : galop harmonieux continu avec balancier fluide et naturel de la tête */
+.chargeStage[data-phase="cmd3-galop"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpritePresenter {
   transform-origin: 50% 86%;
-  animation: tbouridaFusilsHeadNod 0.5s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) 3 both;
+  animation: tbouridaGallopHeadNod 0.52s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
-.chargeStage[data-phase="cmd4-fusils"] .simShadow {
-  animation: strideShadowPulseFusils 0.5s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) 3 both;
+.chargeStage[data-phase="cmd3-galop"] .simShadow,
+.chargeStage[data-phase="cmd3-galop-settled"] .simShadow {
+  animation: strideShadowPulse 0.52s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+}
+
+/* 04 — المكاحل الأولاد : maintien du galop fluide continu (nom d'animation distinct pour garantir le redémarrage après cmd3-galop) */
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd4-fusils-settled"] .chargeSpritePresenter {
+  transform-origin: 50% 86%;
+  animation: tbouridaFusilsHeadNod 0.5s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+}
+
+.chargeStage[data-phase="cmd4-fusils"] .simShadow,
+.chargeStage[data-phase="cmd4-fusils-settled"] .simShadow {
+  animation: strideShadowPulseFusils 0.5s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
 }
 
 @keyframes tbouridaFusilsHeadNod {
@@ -1736,69 +1805,31 @@
   animation: shotRecoil 0.34s ease-out 0.22s both;
 }
 
+/* Maintien vivant des chevaux en position de pose après le tir synchronisé */
+.chargeStage[data-phase="fire"] .chargeSpriteFire {
+  transform-origin: 50% 86%;
+  animation: tbouridaPoseIdle 1.15s cubic-bezier(0.37, 0, 0.63, 1) calc(0.6s + var(--stride-delay, 0s)) infinite both;
+}
+
+.chargeStage[data-phase="fire-settled"] .chargeSpriteFire {
+  transform-origin: 50% 86%;
+  animation: tbouridaPoseIdle 1.15s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+}
+
+.chargeStage[data-phase="fire"] .simShadow,
+.chargeStage[data-phase="fire-settled"] .simShadow {
+  animation: poseShadowPulse 1.15s cubic-bezier(0.37, 0, 0.63, 1) var(--stride-delay, 0s) infinite both;
+}
+
 .chargeStage[data-phase="exit"] .chargeSpriteRight {
   transform-origin: 48% 86%;
   animation: tbouridaExitHeadNod 0.52s ease-in-out calc(var(--exit-delay) + 0.14s) infinite both;
-}
-
-@keyframes launchPoise {
-  0% { transform: translateY(0) scale(0.98); }
-  45% { transform: translateY(-6px) scale(1.015); }
-  100% { transform: translateY(0) scale(1); }
 }
 
 @keyframes shotRecoil {
   0% { transform: translateY(0) scale(1); }
   30% { transform: translateY(-9px) scale(1.03); }
   100% { transform: translateY(0) scale(1); }
-}
-
-/* ── Repère visuel 02 : levée synchronisée des armes (آلحافيض الله) ── */
-.weaponRaiseCue {
-  position: absolute;
-  left: 50%;
-  top: -12%;
-  width: 68px;
-  height: 68px;
-  z-index: 6;
-  color: var(--gold-light);
-  transform: translate(-50%, 26px) scale(0.72);
-  opacity: 0;
-  pointer-events: none;
-  filter: drop-shadow(0 0 10px rgb(228 199 110 / 0.85));
-}
-
-.weaponCueSvg {
-  width: 100%;
-  height: 100%;
-}
-
-.chargeStage[data-phase="cmd2-tchwira"] .weaponRaiseCue {
-  animation: weaponRaiseAnim 2.2s var(--ease-solemn) 0.12s both;
-}
-
-.chargeStage[data-phase="cmd2-tchwira-settled"] .weaponRaiseCue {
-  opacity: 0.72;
-  transform: translate(-50%, -6px) scale(1);
-}
-
-@keyframes weaponRaiseAnim {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, 34px) scale(0.68);
-  }
-  28% {
-    opacity: 0.96;
-    transform: translate(-50%, -10px) scale(1.06);
-  }
-  68% {
-    opacity: 0.85;
-    transform: translate(-50%, -6px) scale(1);
-  }
-  100% {
-    opacity: 0.58;
-    transform: translate(-50%, -6px) scale(0.96);
-  }
 }
 
 /* ── Repère visuel 04 : mouvements synchronisés des fusils (المكاحل الأولاد) ── */
@@ -1829,8 +1860,9 @@
   animation: rifleCueFade 1.45s var(--ease-solemn) 0.06s both;
 }
 
-.chargeStage[data-phase="cmd4-fusils"] .rifleCueBar {
-  animation: rifleTwirl 0.7s ease-in-out 0.12s 2 both;
+.chargeStage[data-phase="cmd4-fusils"] .rifleCueBar,
+.chargeStage[data-phase="cmd4-fusils-settled"] .rifleCueBar {
+  animation: rifleTwirl 0.78s ease-in-out 0.12s infinite both;
 }
 
 .chargeStage[data-phase="cmd4-fusils-settled"] .rifleMotionCue {
@@ -1903,12 +1935,13 @@
   }
 }
 
-/* ── Changement d'icônes des cavaliers (mécanisme existant préservé) ── */
+/* ── Changement d'icônes des cavaliers : face → présenter arme → tir → droite ── */
 .chargeSpriteFace {
   opacity: 1;
   transition: none;
 }
 
+.chargeSpritePresenter,
 .chargeSpriteFire,
 .chargeSpriteRight {
   position: absolute;
@@ -1917,7 +1950,40 @@
   transition: none;
 }
 
+/* 02 — آلحافيض الله : fondu doux face → présenter arme (identique aux autres transitions) */
+.chargeStage[data-phase="cmd2-tchwira"] .chargeSpriteFace {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-solemn);
+}
+
+.chargeStage[data-phase="cmd2-tchwira"] .chargeSpritePresenter {
+  opacity: 1;
+  transition: opacity 0.45s var(--ease-solemn);
+}
+
+/* Maintien de la posture présenter arme pendant التشويرة stabilisée, الخيل et المكاحل الأولاد */
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpriteFace,
+.chargeStage[data-phase="cmd3-galop"] .chargeSpriteFace,
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpriteFace,
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpriteFace,
+.chargeStage[data-phase="cmd4-fusils-settled"] .chargeSpriteFace {
+  opacity: 0;
+}
+
+.chargeStage[data-phase="cmd2-tchwira-settled"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd3-galop"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd3-galop-settled"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpritePresenter,
+.chargeStage[data-phase="cmd4-fusils-settled"] .chargeSpritePresenter {
+  opacity: 1;
+}
+
+/* 05 — هوب : transition présenter arme → posture de tir synchronisé */
 .chargeStage[data-phase="fire"] .chargeSpriteFace {
+  opacity: 0;
+}
+
+.chargeStage[data-phase="fire"] .chargeSpritePresenter {
   opacity: 0;
   transition: opacity 0.14s ease-out 0.22s;
 }
@@ -1927,7 +1993,8 @@
   transition: opacity 0.14s ease-out 0.22s;
 }
 
-.chargeStage[data-phase="fire-settled"] .chargeSpriteFace {
+.chargeStage[data-phase="fire-settled"] .chargeSpriteFace,
+.chargeStage[data-phase="fire-settled"] .chargeSpritePresenter {
   opacity: 0;
 }
 
@@ -1935,7 +2002,8 @@
   opacity: 1;
 }
 
-.chargeStage[data-phase="exit"] .chargeSpriteFace {
+.chargeStage[data-phase="exit"] .chargeSpriteFace,
+.chargeStage[data-phase="exit"] .chargeSpritePresenter {
   opacity: 0;
 }
 
@@ -1950,6 +2018,7 @@
 }
 
 .chargeStage[data-phase="exited"] .chargeSpriteFace,
+.chargeStage[data-phase="exited"] .chargeSpritePresenter,
 .chargeStage[data-phase="exited"] .chargeSpriteFire {
   opacity: 0;
 }
