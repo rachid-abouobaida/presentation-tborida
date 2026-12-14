@@ -935,44 +935,92 @@
   position: relative;
   width: 100%;
   height: 100%;
+  perspective: 680px;
 }
 
 .simStage[data-phase="advance"] .simBob {
-  animation: solemnTrot 5.4s ease-out both;
+  animation: none;
+}
+
+.simStage[data-phase="advance"] .simSpriteFace {
+  transform-origin: 50% 86%;
+  animation: tbouridaWalkHeadNod 0.59s ease-in-out var(--stride-delay, 0s) 9 both;
+}
+
+.simStage[data-phase="advance"] .simShadow {
+  animation: strideShadowPulse 0.59s ease-in-out var(--stride-delay, 0s) 9 both;
 }
 
 .simStage[data-phase="exit"] .simBob {
-  animation: exitTrot var(--exit-dur) linear calc(var(--exit-delay) + 0.14s) both;
+  animation: none;
 }
 
-@keyframes solemnTrot {
-  0% { transform: translateY(0); }
-  5% { transform: translateY(-7px); }
-  10% { transform: translateY(0); }
-  15% { transform: translateY(-7px); }
-  20% { transform: translateY(0); }
-  25% { transform: translateY(-7px); }
-  30% { transform: translateY(0); }
-  35% { transform: translateY(-6px); }
-  40% { transform: translateY(0); }
-  45% { transform: translateY(-6px); }
-  50% { transform: translateY(0); }
-  55% { transform: translateY(-6px); }
-  60% { transform: translateY(0); }
-  65% { transform: translateY(-5px); }
-  70% { transform: translateY(0); }
-  75% { transform: translateY(-5px); }
-  80% { transform: translateY(0); }
-  85% { transform: translateY(-4px); }
-  90% { transform: translateY(0); }
-  95% { transform: translateY(-2px); }
-  100% { transform: translateY(0); }
+.simStage[data-phase="exit"] .simSpriteRight {
+  transform-origin: 48% 86%;
+  animation: tbouridaExitHeadNod 0.52s ease-in-out calc(var(--exit-delay) + 0.14s) infinite both;
 }
 
-@keyframes exitTrot {
-  0%, 100% { transform: translateY(0); }
-  12%, 37%, 62%, 87% { transform: translateY(-7px); }
-  25%, 50%, 75% { transform: translateY(0); }
+/* Marche / trot de Tbourida vue de face : la tête du cheval monte et descend légèrement à chaque foulée */
+@keyframes tbouridaWalkHeadNod {
+  0% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+  28% {
+    transform: translateY(-7px) scaleY(1.036) rotateX(-7deg) rotateZ(-0.9deg);
+  }
+  62% {
+    transform: translateY(3px) scaleY(0.96) rotateX(10deg) rotateZ(0.8deg);
+  }
+  100% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+/* Galop de Tbourida vue de face : foulée énergique avec balancier prononcé de la tête */
+@keyframes tbouridaGallopHeadNod {
+  0% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+  30% {
+    transform: translateY(-13px) scaleY(1.048) rotateX(-9deg) rotateZ(-1.3deg);
+  }
+  66% {
+    transform: translateY(4px) scaleY(0.946) rotateX(13deg) rotateZ(1.1deg);
+  }
+  100% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+/* Trot de profil (déboîtement vers la droite) : la tête bascule légèrement vers le haut puis vers le bas */
+@keyframes tbouridaExitHeadNod {
+  0% {
+    transform: translateY(0) scaleY(1) rotateZ(0deg);
+  }
+  30% {
+    transform: translateY(-7px) scaleY(1.028) rotateZ(-2.2deg);
+  }
+  65% {
+    transform: translateY(2px) scaleY(0.972) rotateZ(2.6deg);
+  }
+  100% {
+    transform: translateY(0) scaleY(1) rotateZ(0deg);
+  }
+}
+
+@keyframes strideShadowPulse {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.9;
+  }
+  30% {
+    transform: translateX(-50%) scaleX(0.86);
+    opacity: 0.65;
+  }
+  64% {
+    transform: translateX(-50%) scaleX(1.06);
+    opacity: 1;
+  }
 }
 
 .simSprite {
@@ -1617,76 +1665,86 @@
   position: relative;
   width: 100%;
   height: 100%;
+  perspective: 680px;
 }
 
 .chargeStage[data-phase="cmd1-launch"] .chargeBob {
   animation: launchPoise 1.1s var(--ease-solemn) both;
 }
 
-.chargeStage[data-phase="cmd2-tchwira"] .chargeBob {
-  animation: tchwiraWalk 3.2s ease-out both;
+/* 02 — آلحافيض الله (التشويرة) : marche cadencée avec léger balancier vertical de la tête */
+.chargeStage[data-phase="cmd2-tchwira"] .chargeSpriteFace {
+  transform-origin: 50% 86%;
+  animation: tbouridaWalkHeadNod 0.62s ease-in-out var(--stride-delay, 0s) 5 both;
 }
 
-.chargeStage[data-phase="cmd3-galop"] .chargeBob {
-  animation: chargeGallop 1.85s ease-out both;
+.chargeStage[data-phase="cmd2-tchwira"] .simShadow {
+  animation: strideShadowPulse 0.62s ease-in-out var(--stride-delay, 0s) 5 both;
 }
 
-.chargeStage[data-phase="cmd4-fusils"] .chargeBob {
-  animation: fusilsGallop 1.45s ease-out both;
+/* 03 — الخيل : accélération au galop avec mouvement marqué de la tête */
+.chargeStage[data-phase="cmd3-galop"] .chargeSpriteFace {
+  transform-origin: 50% 86%;
+  animation: tbouridaGallopHeadNod 0.36s ease-in-out var(--stride-delay, 0s) 5 both;
+}
+
+.chargeStage[data-phase="cmd3-galop"] .simShadow {
+  animation: strideShadowPulse 0.36s ease-in-out var(--stride-delay, 0s) 5 both;
+}
+
+/* 04 — المكاحل الأولاد : maintien du galop et balancier de tête jusqu'à la ligne (nom d'animation distinct pour garantir le redémarrage après cmd3-galop) */
+.chargeStage[data-phase="cmd4-fusils"] .chargeSpriteFace {
+  transform-origin: 50% 86%;
+  animation: tbouridaFusilsHeadNod 0.35s ease-in-out var(--stride-delay, 0s) 4 both;
+}
+
+.chargeStage[data-phase="cmd4-fusils"] .simShadow {
+  animation: strideShadowPulseFusils 0.35s ease-in-out var(--stride-delay, 0s) 4 both;
+}
+
+@keyframes tbouridaFusilsHeadNod {
+  0% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+  30% {
+    transform: translateY(-13px) scaleY(1.046) rotateX(-9deg) rotateZ(-1.2deg);
+  }
+  66% {
+    transform: translateY(4px) scaleY(0.948) rotateX(13deg) rotateZ(1deg);
+  }
+  100% {
+    transform: translateY(0) scaleY(1) rotateX(0deg) rotateZ(0deg);
+  }
+}
+
+@keyframes strideShadowPulseFusils {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.9;
+  }
+  30% {
+    transform: translateX(-50%) scaleX(0.86);
+    opacity: 0.65;
+  }
+  64% {
+    transform: translateX(-50%) scaleX(1.06);
+    opacity: 1;
+  }
 }
 
 .chargeStage[data-phase="fire"] .chargeBob {
   animation: shotRecoil 0.34s ease-out 0.22s both;
 }
 
-.chargeStage[data-phase="exit"] .chargeBob {
-  animation: exitTrot var(--exit-dur) linear calc(var(--exit-delay) + 0.14s) both;
+.chargeStage[data-phase="exit"] .chargeSpriteRight {
+  transform-origin: 48% 86%;
+  animation: tbouridaExitHeadNod 0.52s ease-in-out calc(var(--exit-delay) + 0.14s) infinite both;
 }
 
 @keyframes launchPoise {
   0% { transform: translateY(0) scale(0.98); }
   45% { transform: translateY(-6px) scale(1.015); }
   100% { transform: translateY(0) scale(1); }
-}
-
-@keyframes tchwiraWalk {
-  0% { transform: translateY(0); }
-  8% { transform: translateY(-6px); }
-  16% { transform: translateY(0); }
-  25% { transform: translateY(-5px); }
-  34% { transform: translateY(0); }
-  43% { transform: translateY(-5px); }
-  52% { transform: translateY(0); }
-  62% { transform: translateY(-4px); }
-  72% { transform: translateY(0); }
-  82% { transform: translateY(-4px); }
-  92% { transform: translateY(-2px); }
-  100% { transform: translateY(0); }
-}
-
-@keyframes chargeGallop {
-  0% { transform: translateY(0) rotate(0deg); }
-  10% { transform: translateY(-16px) rotate(-1.3deg); }
-  20% { transform: translateY(0) rotate(0.9deg); }
-  30% { transform: translateY(-16px) rotate(-1.1deg); }
-  40% { transform: translateY(0) rotate(0.8deg); }
-  50% { transform: translateY(-14px) rotate(-0.9deg); }
-  60% { transform: translateY(0) rotate(0.7deg); }
-  70% { transform: translateY(-12px) rotate(-0.7deg); }
-  80% { transform: translateY(0) rotate(0.4deg); }
-  90% { transform: translateY(-6px) rotate(-0.2deg); }
-  100% { transform: translateY(0) rotate(0deg); }
-}
-
-@keyframes fusilsGallop {
-  0% { transform: translateY(0) rotate(0deg); }
-  14% { transform: translateY(-15px) rotate(-1.1deg); }
-  28% { transform: translateY(0) rotate(0.9deg); }
-  42% { transform: translateY(-14px) rotate(-1deg); }
-  56% { transform: translateY(0) rotate(0.8deg); }
-  70% { transform: translateY(-11px) rotate(-0.6deg); }
-  84% { transform: translateY(0) rotate(0.3deg); }
-  100% { transform: translateY(0) rotate(0deg); }
 }
 
 @keyframes shotRecoil {
