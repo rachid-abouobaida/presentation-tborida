@@ -233,14 +233,14 @@
   opacity: 0;
 }
 
-/* Activation du faisceau au clic 3 (fragment 2) */
-.slide:has([data-fragment-index="2"]:global(.visible)) .axisProgress {
+/* Activation du faisceau au clic 2 (fragment 1 — Deuxième temps) */
+.slide:has([data-fragment-index="1"]:global(.visible)) .axisProgress {
   transform: scaleY(1);
   opacity: 1;
 }
 
-.slide:has([data-fragment-index="2"]:global(.visible)) .axisSpark {
-  animation: sparkTravel 1.05s var(--ease-solemn) forwards;
+.slide:has([data-fragment-index="1"]:global(.visible)) .axisSpark {
+  animation: sparkTravel 0.9s var(--ease-solemn) forwards;
 }
 
 @keyframes sparkTravel {
@@ -360,9 +360,9 @@
 }
 
 .row:has([data-fragment-index="0"]:global(.visible)) .connectorLeft,
-.row:has([data-fragment-index="1"]:global(.visible)) .connectorRight,
-.row:has([data-fragment-index="3"]:global(.visible)) .connectorLeft,
-.row:has([data-fragment-index="3"]:global(.visible)) .connectorRight {
+.row:has([data-fragment-index="0"]:global(.visible)) .connectorRight,
+.row:has([data-fragment-index="1"]:global(.visible)) .connectorLeft,
+.row:has([data-fragment-index="1"]:global(.visible)) .connectorRight {
   opacity: 1;
   transform: scaleX(1);
 }
@@ -590,7 +590,7 @@
     transform 0.7s var(--ease-solemn) 0.45s;
 }
 
-.slide:has([data-fragment-index="3"]:global(.visible)) .synthesis {
+.slide:has([data-fragment-index="1"]:global(.visible)) .synthesis {
   opacity: 1;
   transform: translateY(0);
 }
@@ -682,14 +682,14 @@
   transition-delay: 0.54s;
 }
 
-/* ── Fragment 1 : Photo du Salut (révélation solennelle et fluide) ── */
+/* ── Fragment 0 (suite) : Photo du Salut dans la même action (légère cascade 0,22 s) ── */
 .animPhotoSalut {
   transform: translateX(36px);
   clip-path: inset(0 18% 0 0);
   transition:
-    opacity 0.85s var(--ease-solemn),
-    transform 0.95s var(--ease-solemn),
-    clip-path 1s var(--ease-solemn);
+    opacity 0.85s var(--ease-solemn) 0.22s,
+    transform 0.95s var(--ease-solemn) 0.22s,
+    clip-path 1s var(--ease-solemn) 0.22s;
 }
 
 .animPhotoSalut .photoImg {
@@ -705,12 +705,12 @@
   transform: scale(1);
 }
 
-/* ── Fragment 2 : Repère 02 (s'allume au terme de la descente de l'axe) ── */
+/* ── Fragment 1 : Progression axe → Repère 02 → Carte & Photo de La Charge (un seul clic) ── */
 .animNodeCharge {
   transform: scale(0.55);
   transition:
-    opacity 0.55s var(--ease-charge) 0.55s,
-    transform 0.65s var(--ease-charge) 0.55s;
+    opacity 0.5s var(--ease-charge) 0.35s,
+    transform 0.6s var(--ease-charge) 0.35s;
 }
 
 .animNodeCharge:global(.visible) {
@@ -718,7 +718,7 @@
 }
 
 .animNodeCharge:global(.visible) .nodeHalo {
-  animation: chargePulse 1.1s var(--ease-charge) 0.65s forwards;
+  animation: chargePulse 1.05s var(--ease-charge) 0.45s forwards;
 }
 
 @keyframes chargePulse {
@@ -732,12 +732,11 @@
   }
 }
 
-/* ── Fragment 3 : La Charge (impulsion et accélération) ── */
 .animCardCharge {
   transform: translateX(-44px) skewX(-1.5deg);
   transition:
-    opacity 0.55s var(--ease-charge),
-    transform 0.7s var(--ease-charge);
+    opacity 0.55s var(--ease-charge) 0.48s,
+    transform 0.7s var(--ease-charge) 0.48s;
 }
 
 .animCardCharge:global(.visible) {
@@ -757,19 +756,19 @@
 .animCardCharge:global(.visible) .stepTitle {
   opacity: 1;
   transform: translateX(0);
-  transition-delay: 0.08s;
+  transition-delay: 0.54s;
 }
 
 .animCardCharge:global(.visible) .arabicTerms {
   opacity: 1;
   transform: translateX(0);
-  transition-delay: 0.2s;
+  transition-delay: 0.66s;
 }
 
 .animCardCharge:global(.visible) .stepDesc {
   opacity: 1;
   transform: translateX(0);
-  transition-delay: 0.32s;
+  transition-delay: 0.78s;
 }
 
 /* Photo de La Charge : entrée rapide évoquant le galop + éclair du tir synchronisé */
@@ -777,9 +776,9 @@
   transform: translateX(72px) scale(0.985);
   clip-path: inset(0 0 0 26%);
   transition:
-    opacity 0.5s var(--ease-charge) 0.14s,
-    transform 0.72s var(--ease-charge) 0.14s,
-    clip-path 0.72s var(--ease-charge) 0.14s;
+    opacity 0.5s var(--ease-charge) 0.6s,
+    transform 0.72s var(--ease-charge) 0.6s,
+    clip-path 0.72s var(--ease-charge) 0.6s;
 }
 
 .animPhotoCharge .photoImgCharge {
@@ -796,7 +795,7 @@
 }
 
 .animPhotoCharge:global(.visible) .chargeFlash {
-  animation: gunpowderSweep 0.85s var(--ease-charge) 0.38s forwards;
+  animation: gunpowderSweep 0.85s var(--ease-charge) 0.84s forwards;
 }
 
 @keyframes gunpowderSweep {
