@@ -277,5 +277,8 @@
   - **Au clic Suivant :** la miniature s’agrandit progressivement en plein écran (transition ralentie `1,3 s`) et lance automatiquement l’extrait réel de Tbourida de `01:45` à `02:05`.
   - **À la fin (`02:05`) :** sortie automatique du plein écran et retour sur le slide 18 (avec option *Revoir l’extrait* et affichage de remplacement basé sur `tbnourida.jpg` si YouTube est bloqué) ; le clic suivant poursuit vers le slide 19.
 
+  
+ تصميم كوريغرافيا لتمازج و تناسق و انسجام كبير ما بين الإنسان و الحيوان كفاش أن الحيوان فهم الطقس ديال هاد الإنسان دخل فيه 
+البندقية فالأرض بمعنى الصحراء الرملة، البندقية فالسما جبال، خفاش الزي و التطريزة و اللون 
+التبوريدة كتعبر على كل منطقة و التضاريس ديال المغرب 
 
-  تصميم كوريغرافيا لتمازج و تناسق و انسجام كبير ما بين الإنسان و الحيوان 

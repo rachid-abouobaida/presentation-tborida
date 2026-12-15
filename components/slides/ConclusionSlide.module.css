@@ -1,0 +1,158 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Slide 20 — CONCLUSION
+ *  Arrière-plan vidéo UNESCO flouté plein cadre (16:9), voile ivoire/sable
+ *  harmonisé avec la charte et titre unique « CONCLUSION » centré en fondu.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+.slide {
+  --ivory: #fbf8f1;
+  --sand: #f2e8d5;
+  --carmine: #9e171e;
+  --ease-fade: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-fr: "Times New Roman", Times, serif;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ece2cf;
+  font-family: var(--font-fr);
+}
+
+/* ── Couche de repli animée (affichée si YouTube ou l'autoplay est bloqué) ── */
+.fallbackBackdrop {
+  position: absolute;
+  z-index: 0;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  pointer-events: none;
+}
+
+.fallbackImg {
+  object-fit: cover;
+  object-position: 50% 48%;
+  filter: blur(18px) saturate(0.88) contrast(0.94);
+  transform: scale(1.06);
+  animation: ambientDrift 28s ease-in-out infinite alternate;
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(1.2%, 0.8%, 0);
+  }
+}
+
+/* ── Couche vidéo YouTube UNESCO 100 % plein cadre, surdimensionnée pour masquer toute UI YouTube ── */
+.videoLayer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.3s var(--ease-fade);
+}
+
+.slide[data-video-playing="true"] .videoLayer {
+  opacity: 1;
+}
+
+.videoIframe {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  border: 0;
+  pointer-events: none;
+  filter: blur(16px) saturate(0.9) contrast(0.94);
+  transform: translateZ(0);
+}
+
+/* ── Voile semi-transparent + flou doux harmonisé avec la charte patrimoniale ── */
+.veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 50%,
+    rgb(251 248 241 / 0.72) 0%,
+    rgb(242 232 213 / 0.76) 58%,
+    rgb(228 214 188 / 0.82) 100%
+  );
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+/* ── Point focal unique : CONCLUSION, parfaitement centré ────────────────── */
+.centerStage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  padding-left: 0.22em;
+  font-family: var(--font-fr);
+  font-size: 116px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--carmine);
+  text-shadow: 0 2px 24px rgb(251 248 241 / 0.72);
+  opacity: 0;
+}
+
+:global(.reveal section.present) .title {
+  animation: titleFadeIn 1.4s var(--ease-fade) 0.2s both;
+}
+
+@keyframes titleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Accessibilité & mode impression (?print-pdf) ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .fallbackImg {
+    animation: none;
+  }
+
+  .slide *,
+  .slide *::before,
+  .slide *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:global(html.reveal-print) .videoLayer {
+  display: none !important;
+}
+
+:global(html.reveal-print) .title {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
