@@ -4,7 +4,7 @@ import GoldDivider from "@/components/ui/GoldDivider";
 import MoroccanStar from "@/components/ui/MoroccanStar";
 import Slide from "@/components/ui/Slide";
 import SlideFrame from "@/components/ui/SlideFrame";
-import tbouridaArtImg from "@/public/images/tbourida-art.png";
+import caidsFantasiaImg from "@/public/images/Groupe_de_caïds_prêts_pour_la_fantasia_-_Casablanca_-_Médiathèque_de_l'architecture_et_du_patrimoine_-_AP62T051123.jpg";
 import delacroixImg from "@/public/images/musee_farbe.jpg";
 import delacroixPortraitImg from "@/public/images/eugene-delacroix.jpeg";
 import tbouridaUnescoImg from "@/public/images/qarssa.jpg";
@@ -57,13 +57,13 @@ export default function OriginesSlide() {
                 <div className={styles.railFill} />
               </div>
 
-              {/* ÉTAPE 1 — XVIe – début XVIIe siècle */}
+              {/* ÉTAPE 01 — XVIe – début XVIIe siècle */}
               <article
                 className={`fragment custom ${styles.eraCol} ${styles.eraCol1}`}
                 data-fragment-index="0"
               >
                 <div className={styles.eraDateHeader}>
-                  <p className={styles.eraDate}>XVIe – début XVIIe</p>
+                  <p className={styles.eraDate}>XVIe – début XVIIe siècle</p>
                   <div className={styles.milestoneWrap}>
                     <span className={styles.milestoneDot}>01</span>
                   </div>
@@ -72,35 +72,31 @@ export default function OriginesSlide() {
                 <div className={styles.eraCard}>
                   <div className={styles.eraPhotoWrap}>
                     <Image
-                      src={tbouridaArtImg}
-                      alt="Illustration traditionnelle de cavaliers marocains en charge de Tbourida"
+                      src={caidsFantasiaImg}
+                      alt="Groupe de caïds prêts pour la fantasia - Casablanca - Médiathèque de l'architecture et du patrimoine"
                       fill
                       sizes="560px"
                       quality={80}
-                      className={styles.eraImg}
+                      className={`${styles.eraImg} ${styles.imgCaids}`}
                     />
-                    <div className={styles.photoScrim} aria-hidden="true" />
-                    <div className={styles.photoCaption}>
-                      <span>Tradition équestre et cavalerie marocaine</span>
-                    </div>
                   </div>
+                  <p className={styles.paintingCaption}>
+                    Groupe de caïds prêts pour la fantasia - Casablanca -
+                    Médiathèque de l&apos;architecture et du patrimoine
+                  </p>
 
                   <div className={styles.eraBody}>
-                    <p className={styles.eraKicker}>Étape 1</p>
                     <h2 className={styles.eraTitle}>Les origines</h2>
                     <div className={styles.eraRule} aria-hidden="true" />
                     <p className={styles.eraDesc}>
-                      Apparition de la Tbourida, issue des traditions et
-                      exercices de cavalerie.
-                    </p>
-                    <p className={styles.eraFootnote}>
-                      Repère rapporté par les sources patrimoniales
+                      Apparition de la Tbourida sous la forme de parades
+                      équestres inspirées des exercices militaires.
                     </p>
                   </div>
                 </div>
               </article>
 
-              {/* ÉTAPE 2 — 1832 : Le témoignage de Delacroix */}
+              {/* ÉTAPE 02 — 1832 : Le témoignage de Delacroix */}
               <article
                 className={`fragment custom ${styles.eraCol} ${styles.eraCol2}`}
                 data-fragment-index="1"
@@ -122,27 +118,23 @@ export default function OriginesSlide() {
                       quality={80}
                       className={`${styles.eraImg} ${styles.imgDelacroix}`}
                     />
-                    <div className={styles.photoScrim} aria-hidden="true" />
-                    <div className={styles.photoCaption}>
-                      <span>Eugène Delacroix · 1832</span>
-                      <span>Musée Fabre</span>
-                    </div>
                   </div>
+                  <p className={styles.paintingCaption}>
+                    Eugène Delacroix, Exercices militaires des Marocains, 1832 –
+                    Musée Fabre.
+                  </p>
 
                   <div className={styles.eraBody}>
                     <div className={styles.artistHeadRow}>
-                      <div className={styles.artistHeadText}>
-                        <p className={styles.eraKicker}>Étape 2</p>
-                        <h2 className={styles.eraTitle}>
-                          Le témoignage de Delacroix
-                        </h2>
-                      </div>
+                      <h2 className={styles.eraTitle}>
+                        Le témoignage de Delacroix
+                      </h2>
                       <div className={styles.artistMedallion}>
                         <Image
                           src={delacroixPortraitImg}
                           alt="Portrait photographique d’Eugène Delacroix"
                           fill
-                          sizes="100px"
+                          sizes="80px"
                           quality={80}
                           className={styles.artistMedallionImg}
                         />
@@ -150,17 +142,14 @@ export default function OriginesSlide() {
                     </div>
                     <div className={styles.eraRule} aria-hidden="true" />
                     <p className={styles.eraDesc}>
-                      Eugène Delacroix découvre et représente les jeux de poudre
-                      lors de son voyage au Maroc.
-                    </p>
-                    <p className={styles.eraFootnote}>
-                      Eugène Delacroix, 1832 · Musée Fabre
+                      Lors de son voyage au Maroc, Delacroix assiste aux courses
+                      de poudre et les immortalise dans ses œuvres.
                     </p>
                   </div>
                 </div>
               </article>
 
-              {/* ÉTAPE 3 — 2017 → 2021 : La reconnaissance patrimoniale */}
+              {/* ÉTAPE 03 — 2017 → 2021 : La reconnaissance patrimoniale */}
               <article
                 className={`fragment custom ${styles.eraCol} ${styles.eraCol3}`}
                 data-fragment-index="2"
@@ -184,7 +173,7 @@ export default function OriginesSlide() {
                     />
                     <span className={styles.unescoBadge}>
                       <UnescoTempleIcon />
-                      UNESCO · 2021
+                      UNESCO
                     </span>
                     <div className={styles.photoScrim} aria-hidden="true" />
                     <div className={styles.photoCaption}>
@@ -193,7 +182,6 @@ export default function OriginesSlide() {
                   </div>
 
                   <div className={styles.eraBody}>
-                    <p className={styles.eraKicker}>Étape 3</p>
                     <h2 className={styles.eraTitle}>
                       La reconnaissance patrimoniale
                     </h2>
@@ -202,14 +190,15 @@ export default function OriginesSlide() {
                       <li className={styles.unescoListItem}>
                         <span className={styles.unescoYear}>2017 ·</span>
                         <span>
-                          Inscription dans l&apos;inventaire national marocain.
+                          Inclusion dans l&apos;inventaire national du
+                          patrimoine culturel marocain.
                         </span>
                       </li>
                       <li className={styles.unescoListItem}>
                         <span className={styles.unescoYear}>2021 ·</span>
                         <span>
                           Inscription sur la Liste représentative du patrimoine
-                          culturel immatériel de l&apos;humanité de l&apos;UNESCO.
+                          culturel immatériel de l&apos;humanité.
                         </span>
                       </li>
                     </ul>
@@ -227,15 +216,15 @@ export default function OriginesSlide() {
             </div>
           </div>
 
-          {/* Phrase de synthèse en bas du slide (fragment 3) */}
+          {/* Phrase de synthèse discrète en bas du slide (fragment 3) */}
           <footer
             className={`fragment custom ${styles.synthesisRibbon}`}
             data-fragment-index="3"
           >
             <MoroccanStar className={styles.synthesisStar} strokeWidth={4} />
             <p className={styles.synthesisText}>
-              «&nbsp;Une tradition équestre devenue un rituel collectif et
-              festif, transmis de génération en génération.&nbsp;»
+              «&nbsp;Une tradition équestre devenue un patrimoine vivant,
+              transmis de génération en génération.&nbsp;»
             </p>
             <MoroccanStar className={styles.synthesisStar} strokeWidth={4} />
           </footer>

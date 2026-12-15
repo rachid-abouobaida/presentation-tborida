@@ -111,7 +111,7 @@
 /* Rail horizontal continu traversant exactement le centre des 3 jalons */
 .railTrack {
   position: absolute;
-  top: 79px;
+  top: 74px;
   right: 16.6%;
   left: 16.6%;
   z-index: 0;
@@ -196,11 +196,12 @@
 .eraDate {
   margin: 0;
   font-family: var(--font-fr);
-  font-size: 42px;
+  font-size: 37px;
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;
   color: var(--carmine);
+  white-space: nowrap;
 }
 
 .eraCol1 .eraDate {
@@ -316,6 +317,10 @@
   transform: scale(1);
 }
 
+.imgCaids {
+  object-position: 54% 72%;
+}
+
 .imgDelacroix {
   object-position: 50% 44%;
 }
@@ -378,57 +383,55 @@
   flex-shrink: 0;
 }
 
+/* Légende discrète sous le tableau de Delacroix */
+.paintingCaption {
+  margin: 0;
+  padding: 8px 20px;
+  border-bottom: 1px solid rgb(197 155 39 / 0.28);
+  background: rgb(250 245 235 / 0.72);
+  font-size: 15.5px;
+  font-style: italic;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
 /* Bloc texte concis sous l'image */
 .eraBody {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 22px 26px 22px;
-}
-
-.eraKicker {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
+  padding: 20px 26px 22px;
 }
 
 .eraTitle {
-  margin: 6px 0 0;
+  margin: 0;
   font-family: var(--font-fr);
-  font-size: 29px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
   color: var(--ink);
 }
 
-/* Médaillon portrait d'Eugène Delacroix dans l'étape 2 */
+/* Médaillon portrait secondaire d'Eugène Delacroix dans l'étape 2 */
 .artistHeadRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-}
-
-.artistHeadText {
-  min-width: 0;
-  flex: 1;
+  gap: 14px;
 }
 
 .artistMedallion {
   position: relative;
-  width: 82px;
-  height: 82px;
+  width: 68px;
+  height: 68px;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 50%;
-  border: 2px solid var(--gold);
+  border: 1.5px solid var(--gold);
   background: #231e1a;
   box-shadow:
-    0 10px 22px -10px rgb(31 29 26 / 0.42),
-    0 0 0 4px rgb(255 253 248 / 0.9);
+    0 8px 18px -10px rgb(31 29 26 / 0.38),
+    0 0 0 3px rgb(255 253 248 / 0.9);
 }
 
 .artistMedallionImg {
@@ -499,28 +502,27 @@
   color: var(--carmine);
 }
 
-/* ── Bandeau de synthèse en bas du slide (fragment 3) ────────────────────── */
+/* ── Bandeau de synthèse discret en bas du slide (fragment 3) ───────────── */
 .synthesisRibbon {
-  margin-top: 20px;
+  margin-top: 18px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  padding: 16px 40px;
-  border-top: 2px solid rgb(197 155 39 / 0.7);
-  border-bottom: 2px solid rgb(197 155 39 / 0.7);
+  gap: 16px;
+  padding: 13px 36px;
+  border-top: 1px solid rgb(197 155 39 / 0.55);
+  border-bottom: 1px solid rgb(197 155 39 / 0.55);
   background: linear-gradient(
     90deg,
-    rgb(255 253 248 / 0.45) 0%,
-    rgb(255 253 248 / 0.94) 16%,
-    rgb(255 253 248 / 0.94) 84%,
-    rgb(255 253 248 / 0.45) 100%
+    rgb(255 253 248 / 0.25) 0%,
+    rgb(255 253 248 / 0.84) 18%,
+    rgb(255 253 248 / 0.84) 82%,
+    rgb(255 253 248 / 0.25) 100%
   );
-  box-shadow: 0 18px 42px -24px rgb(31 29 26 / 0.28);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition:
     opacity 0.8s var(--ease-cinematic),
     transform 0.85s var(--ease-cinematic),
@@ -538,20 +540,20 @@
 }
 
 .synthesisStar {
-  width: 19px;
-  height: 19px;
+  width: 15px;
+  height: 15px;
   flex-shrink: 0;
-  color: var(--gold);
+  color: rgb(197 155 39 / 0.82);
 }
 
 .synthesisText {
   margin: 0;
   font-family: var(--font-fr);
-  font-size: 26px;
+  font-size: 23px;
   font-style: italic;
-  font-weight: 700;
-  line-height: 1.26;
-  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.28;
+  color: var(--ink-soft);
   text-align: center;
 }
 
