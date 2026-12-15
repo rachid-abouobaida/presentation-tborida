@@ -72,12 +72,12 @@ export const slides: SlideDefinition[] = [
   { id: "deux-visages-sorba", title: "Les trois visages de la Sorba", Component: DeuxVisagesSorbaSlide },
   { id: "composant-equipement", title: "Troisième composante · L’équipement traditionnel (العتاد)", Component: ActeursSorbaDividerSlide },
   { id: "equipement-intro", title: "العتاد التقليدي · Cheval & cavalier", Component: EquipementUnifiedSlide },
+  { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   {
     id: stepPratique.id,
     title: `${stepPratique.roman} · ${stepPratique.title}`,
     Component: PratiqueDividerSlide,
   },
-  { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "pratique", title: "La Tbourida en pratique", Component: PratiqueSlide },
   { id: "video", title: "Séquence vidéo", Component: VideoSlide },
   { id: "conclusion", title: "Conclusion", Component: ConclusionSlide },

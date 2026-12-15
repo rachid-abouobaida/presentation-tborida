@@ -73,7 +73,7 @@ export default function OriginesSlide() {
                   <div className={styles.eraPhotoWrap}>
                     <Image
                       src={caidsFantasiaImg}
-                      alt="Groupe de caïds prêts pour la fantasia - Casablanca - Médiathèque de l'architecture et du patrimoine"
+                      alt="Groupe de caïds prêts pour la fantasia - Médiathèque de l'architecture et du patrimoine"
                       fill
                       sizes="560px"
                       quality={80}
