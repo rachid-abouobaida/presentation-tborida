@@ -1,0 +1,579 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  Slide 4 — « D’un exercice de cavalerie à un patrimoine vivant »
+ *  Frise chronologique horizontale narrative en trois étapes (XVIe–XVIIe,
+ *  1832, 2017 → 2021) pilotée par les fragments natifs Reveal.js.
+ *  Styles 100 % isolés par CSS Module (1920 × 1080, 16:9).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+.slide {
+  --ivory: #fbf8f1;
+  --sand: #f2e8d5;
+  --sand-deep: #e6d7bd;
+  --carmine: #b81d24;
+  --carmine-deep: #9e171e;
+  --emerald: #0e5a36;
+  --gold: #c59b27;
+  --gold-deep: #967218;
+  --ink: #1f1d1a;
+  --ink-soft: #4a463f;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-fr: "Times New Roman", Times, serif;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: transparent;
+  font-family: var(--font-fr);
+  color: var(--ink);
+}
+
+/* ── Voile d'ambiance ivoire/sable fondu sur les 4 côtés ────────────────── */
+.bgAtmosphere {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 118% 96% at 50% 48%,
+    var(--ivory) 0%,
+    var(--sand) 60%,
+    var(--sand-deep) 100%
+  );
+  opacity: 0.92;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.grain {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.stageRoot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 50px 88px 46px;
+}
+
+/* ── En-tête fidèle à l'identité globale ────────────────────────────────── */
+.header {
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--emerald);
+}
+
+.title {
+  margin: 6px 0 0;
+  font-family: var(--font-fr);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1.06;
+  color: var(--carmine);
+}
+
+/* ── Frise chronologique horizontale (3 colonnes + rail continu) ─────────── */
+.timelineWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Rail horizontal continu traversant exactement le centre des 3 jalons */
+.railTrack {
+  position: absolute;
+  top: 79px;
+  right: 16.6%;
+  left: 16.6%;
+  z-index: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(197 155 39 / 0.28);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.railFill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--emerald) 0%,
+    var(--gold) 50%,
+    var(--carmine) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.9s var(--ease-cinematic);
+}
+
+.slide:has([data-fragment-index="0"]:global(.visible)) .railFill {
+  transform: scaleX(0.08);
+}
+
+.slide:has([data-fragment-index="1"]:global(.visible)) .railFill {
+  transform: scaleX(0.5);
+}
+
+.slide:has([data-fragment-index="2"]:global(.visible)) .railFill {
+  transform: scaleX(1);
+}
+
+.columns {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  align-items: stretch;
+}
+
+/* ── Colonne d'une étape (fragment custom progressif) ────────────────────── */
+.eraCol {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.9s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
+}
+
+.eraCol:global(.visible) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.95s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+/* En-tête chronologique : date dominante + jalon sur la frise */
+.eraDateHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.eraDate {
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--carmine);
+}
+
+.eraCol1 .eraDate {
+  color: var(--emerald);
+}
+
+.eraCol2 .eraDate {
+  color: var(--gold-deep);
+}
+
+.eraCol3 .eraDate {
+  color: var(--carmine);
+}
+
+.milestoneWrap {
+  position: relative;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.milestoneDot {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2.5px solid var(--gold);
+  background: var(--ivory);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 6px rgb(251 248 241 / 0.9),
+    0 8px 20px -8px rgb(31 29 26 / 0.28);
+  transition: transform 0.55s var(--ease-cinematic);
+}
+
+.eraCol1 .milestoneDot {
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.eraCol2 .milestoneDot {
+  border-color: var(--gold);
+  color: var(--gold-deep);
+}
+
+.eraCol3 .milestoneDot {
+  border-color: var(--carmine);
+  color: var(--carmine);
+}
+
+.eraCol:global(.current-fragment) .milestoneDot {
+  transform: scale(1.1);
+}
+
+/* Carte visuelle + contenu historique */
+.eraCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid rgb(197 155 39 / 0.48);
+  background: linear-gradient(
+    180deg,
+    rgb(255 253 249 / 0.96) 0%,
+    rgb(250 245 235 / 0.92) 100%
+  );
+  box-shadow: 0 22px 48px -26px rgb(31 29 26 / 0.34);
+  transition:
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.eraCol1 .eraCard {
+  border-top: 4px solid var(--emerald);
+}
+
+.eraCol2 .eraCard {
+  border-top: 4px solid var(--gold);
+}
+
+.eraCol3 .eraCard {
+  border-top: 4px solid var(--carmine);
+}
+
+.eraCol:global(.current-fragment) .eraCard {
+  box-shadow: 0 26px 56px -22px rgb(31 29 26 / 0.4);
+}
+
+/* Zone image dominante */
+.eraPhotoWrap {
+  position: relative;
+  width: 100%;
+  height: 314px;
+  overflow: hidden;
+  background: #1f1b17;
+  border-bottom: 1.5px solid rgb(197 155 39 / 0.48);
+}
+
+.eraImg {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 1.4s var(--ease-cinematic);
+}
+
+.eraCol:global(.visible) .eraImg {
+  transform: scale(1);
+}
+
+.imgDelacroix {
+  object-position: 50% 44%;
+}
+
+.imgUnesco {
+  object-position: 50% 42%;
+}
+
+.photoScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 62%,
+    rgb(20 17 14 / 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+.photoCaption {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 16px;
+  font-style: italic;
+  color: rgb(251 248 241 / 0.94);
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.65);
+}
+
+/* Emblème officiel UNESCO discret sur l'étape 3 */
+.unescoBadge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border: 1px solid rgb(255 253 248 / 0.55);
+  border-radius: 3px;
+  background: rgb(0 114 188 / 0.92);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.unescoIcon {
+  width: 22px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Bloc texte concis sous l'image */
+.eraBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 26px 22px;
+}
+
+.eraKicker {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.eraTitle {
+  margin: 6px 0 0;
+  font-family: var(--font-fr);
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+/* Médaillon portrait d'Eugène Delacroix dans l'étape 2 */
+.artistHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.artistHeadText {
+  min-width: 0;
+  flex: 1;
+}
+
+.artistMedallion {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: #231e1a;
+  box-shadow:
+    0 10px 22px -10px rgb(31 29 26 / 0.42),
+    0 0 0 4px rgb(255 253 248 / 0.9);
+}
+
+.artistMedallionImg {
+  object-fit: cover;
+  object-position: 50% 24%;
+}
+
+.eraRule {
+  margin: 12px 0;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.eraDesc {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.38;
+  color: var(--ink-soft);
+}
+
+.eraFootnote {
+  margin: auto 0 0;
+  padding-top: 12px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--gold-deep);
+}
+
+/* Liste synthétique 2017 / 2021 de l'étape 3 */
+.unescoList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.unescoListItem {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 20px;
+  line-height: 1.34;
+  color: var(--ink-soft);
+}
+
+.unescoYear {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--carmine);
+}
+
+.unescoLink {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-block;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--emerald);
+  text-decoration: underline;
+  text-decoration-color: rgb(197 155 39 / 0.72);
+  text-underline-offset: 4px;
+}
+
+.unescoLink:hover {
+  color: var(--carmine);
+}
+
+/* ── Bandeau de synthèse en bas du slide (fragment 3) ────────────────────── */
+.synthesisRibbon {
+  margin-top: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 40px;
+  border-top: 2px solid rgb(197 155 39 / 0.7);
+  border-bottom: 2px solid rgb(197 155 39 / 0.7);
+  background: linear-gradient(
+    90deg,
+    rgb(255 253 248 / 0.45) 0%,
+    rgb(255 253 248 / 0.94) 16%,
+    rgb(255 253 248 / 0.94) 84%,
+    rgb(255 253 248 / 0.45) 100%
+  );
+  box-shadow: 0 18px 42px -24px rgb(31 29 26 / 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.85s var(--ease-cinematic),
+    visibility 0s linear 0.8s;
+}
+
+.synthesisRibbon:global(.visible) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.85s var(--ease-cinematic),
+    transform 0.9s var(--ease-cinematic),
+    visibility 0s linear 0s;
+}
+
+.synthesisStar {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.synthesisText {
+  margin: 0;
+  font-family: var(--font-fr);
+  font-size: 26px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.26;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* ── Accessibilité & mode impression (?print-pdf) ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .slide *,
+  .slide *::before,
+  .slide *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+:global(html.reveal-print) .eraCol,
+:global(html.reveal-print) .synthesisRibbon {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+:global(html.reveal-print) .railFill {
+  transform: scaleX(1) !important;
+}
