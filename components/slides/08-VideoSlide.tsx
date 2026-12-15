@@ -18,11 +18,11 @@ const WATCH_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${START_SECONDS
 const THUMB_MAXRES = `https://i.ytimg.com/vi/${VIDEO_ID}/maxresdefault.jpg`;
 const THUMB_HQ = `https://i.ytimg.com/vi/${VIDEO_ID}/hqdefault.jpg`;
 
-function buildEmbedUrl(origin: string): string {
+function buildEmbedUrl(autoplay: boolean, origin: string): string {
   const params = new URLSearchParams({
     start: String(START_SECONDS),
     end: String(END_SECONDS),
-    autoplay: "1",
+    autoplay: autoplay ? "1" : "0",
     rel: "0",
     modestbranding: "1",
     playsinline: "1",
@@ -35,31 +35,160 @@ function buildEmbedUrl(origin: string): string {
   return `https://www.youtube.com/embed/${VIDEO_ID}?${params.toString()}`;
 }
 
+function postYT(
+  iframe: HTMLIFrameElement | null,
+  payload: Record<string, unknown>
+) {
+  if (!iframe?.contentWindow) return;
+  try {
+    iframe.contentWindow.postMessage(JSON.stringify(payload), "*");
+  } catch {
+    /* Ignorer si l'iframe n'est pas encore chargée. */
+  }
+}
+
 export default function VideoSlide() {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerMarkerRef = useRef<HTMLSpanElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  const [embedOrigin, setEmbedOrigin] = useState("");
   const [thumbSrc, setThumbSrc] = useState<string>(THUMB_MAXRES);
   const [isImmersive, setIsImmersive] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
+  const [isMutedByPolicy, setIsMutedByPolicy] = useState(false);
   const [hasEnded, setHasEnded] = useState(false);
   const [embedBlocked, setEmbedBlocked] = useState(false);
-  const [playNonce, setPlayNonce] = useState(0);
 
   const wasPresentRef = useRef(false);
   const prevFragmentVisibleRef = useRef(false);
   const enteredNativeFsRef = useRef(false);
 
+  // État synchrone du lecteur YouTube préchargé (pour éviter les délais/pertes de geste utilisateur)
+  const ytReadyRef = useRef(false);
+  const isImmersiveRef = useRef(false);
+  const hasStartedPlayingRef = useRef(false);
+  const pendingPlayRef = useRef(false);
+  const handshakeTimerRef = useRef<number | null>(null);
+  const autoplayFallbackTimerRef = useRef<number | null>(null);
+
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      setEmbedOrigin(window.location.origin);
-      if (!window.navigator.onLine) {
-        setThumbSrc(tbouridaFallbackImg.src);
-      }
+    if (typeof window !== "undefined" && !window.navigator.onLine) {
+      setThumbSrc(tbouridaFallbackImg.src);
     }
   }, []);
+
+  const clearTimers = useCallback(() => {
+    if (handshakeTimerRef.current !== null) {
+      window.clearInterval(handshakeTimerRef.current);
+      handshakeTimerRef.current = null;
+    }
+    if (autoplayFallbackTimerRef.current !== null) {
+      window.clearTimeout(autoplayFallbackTimerRef.current);
+      autoplayFallbackTimerRef.current = null;
+    }
+  }, []);
+
+  const sendHandshake = useCallback(() => {
+    const iframe = iframeRef.current;
+    postYT(iframe, {
+      event: "listening",
+      id: "tbourida-passe-fullscreen",
+      channel: "widget",
+    });
+    postYT(iframe, {
+      event: "command",
+      func: "addEventListener",
+      args: ["onReady"],
+    });
+    postYT(iframe, {
+      event: "command",
+      func: "addEventListener",
+      args: ["onStateChange"],
+    });
+    postYT(iframe, {
+      event: "command",
+      func: "addEventListener",
+      args: ["onError"],
+    });
+  }, []);
+
+  const startHandshakeLoop = useCallback(() => {
+    if (handshakeTimerRef.current !== null) {
+      window.clearInterval(handshakeTimerRef.current);
+    }
+    let attempts = 0;
+    sendHandshake();
+    handshakeTimerRef.current = window.setInterval(() => {
+      attempts += 1;
+      if (ytReadyRef.current || attempts > 30) {
+        if (handshakeTimerRef.current !== null) {
+          window.clearInterval(handshakeTimerRef.current);
+          handshakeTimerRef.current = null;
+        }
+        return;
+      }
+      sendHandshake();
+    }, 250);
+  }, [sendHandshake]);
+
+  const loadIframe = useCallback(
+    (autoplay: boolean) => {
+      const iframe = iframeRef.current;
+      if (!iframe) return;
+      ytReadyRef.current = false;
+      const origin =
+        typeof window !== "undefined" ? window.location.origin : "";
+      iframe.src = buildEmbedUrl(autoplay, origin);
+      startHandshakeLoop();
+    },
+    [startHandshakeLoop]
+  );
+
+  const unloadIframe = useCallback(() => {
+    clearTimers();
+    const iframe = iframeRef.current;
+    if (iframe) {
+      postYT(iframe, { event: "command", func: "pauseVideo", args: [] });
+      iframe.setAttribute("src", "about:blank");
+      iframe.removeAttribute("src");
+    }
+    ytReadyRef.current = false;
+    pendingPlayRef.current = false;
+    hasStartedPlayingRef.current = false;
+  }, [clearTimers]);
+
+  const scheduleMutedAutoplaySafetyNet = useCallback(() => {
+    if (autoplayFallbackTimerRef.current !== null) {
+      window.clearTimeout(autoplayFallbackTimerRef.current);
+    }
+    // Si la politique navigateur bloque l'autoplay sonore au 1er passage, basculer automatiquement en muet pour garantir le démarrage
+    autoplayFallbackTimerRef.current = window.setTimeout(() => {
+      if (!isImmersiveRef.current || hasStartedPlayingRef.current) return;
+      const iframe = iframeRef.current;
+      if (!iframe) return;
+      postYT(iframe, { event: "command", func: "mute", args: [] });
+      postYT(iframe, {
+        event: "command",
+        func: "seekTo",
+        args: [START_SECONDS, true],
+      });
+      postYT(iframe, { event: "command", func: "playVideo", args: [] });
+      setIsMutedByPolicy(true);
+    }, 1150);
+  }, []);
+
+  const commandPlayFromStart = useCallback(() => {
+    const iframe = iframeRef.current;
+    if (!iframe) return;
+    postYT(iframe, { event: "command", func: "unMute", args: [] });
+    postYT(iframe, {
+      event: "command",
+      func: "seekTo",
+      args: [START_SECONDS, true],
+    });
+    postYT(iframe, { event: "command", func: "playVideo", args: [] });
+    scheduleMutedAutoplaySafetyNet();
+  }, [scheduleMutedAutoplaySafetyNet]);
 
   const requestNativeFullscreen = useCallback(() => {
     const docEl = document.documentElement as HTMLElement & {
@@ -93,26 +222,32 @@ export default function VideoSlide() {
 
   const returnToSlide = useCallback(
     (markAsEnded: boolean) => {
+      if (autoplayFallbackTimerRef.current !== null) {
+        window.clearTimeout(autoplayFallbackTimerRef.current);
+        autoplayFallbackTimerRef.current = null;
+      }
+      isImmersiveRef.current = false;
+      pendingPlayRef.current = false;
+      hasStartedPlayingRef.current = false;
+
       const iframe = iframeRef.current;
       if (iframe) {
-        try {
-          iframe.contentWindow?.postMessage(
-            JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-            "*"
-          );
-        } catch {
-          /* Ignorer */
-        }
+        postYT(iframe, { event: "command", func: "pauseVideo", args: [] });
+        postYT(iframe, {
+          event: "command",
+          func: "seekTo",
+          args: [START_SECONDS, true],
+        });
         if (document.activeElement === iframe) {
           iframe.blur();
         }
       }
       setIsVideoReady(false);
+      setIsMutedByPolicy(false);
       setIsImmersive(false);
       if (markAsEnded) {
         setHasEnded(true);
       }
-      // Sortie douce du plein écran natif après le repli de la miniature
       window.setTimeout(() => {
         exitNativeFullscreen();
       }, 320);
@@ -124,18 +259,42 @@ export default function VideoSlide() {
     if (typeof window !== "undefined" && !window.navigator.onLine) {
       setEmbedBlocked(true);
       setIsVideoReady(false);
+      isImmersiveRef.current = true;
       setIsImmersive(true);
       return;
     }
+
     setEmbedBlocked(false);
     setHasEnded(false);
+    setIsMutedByPolicy(false);
     setIsVideoReady(false);
-    setPlayNonce((n) => n + 1);
+    hasStartedPlayingRef.current = false;
+    pendingPlayRef.current = true;
+    isImmersiveRef.current = true;
     setIsImmersive(true);
-    requestNativeFullscreen();
-  }, [requestNativeFullscreen]);
 
-  // Demande le plein écran de façon synchrone sur le geste clavier Suivant (avant la mutation Reveal.js)
+    // 1. Si l'iframe préchargée est déjà prête, lancer immédiatement la lecture (zéro délai)
+    if (ytReadyRef.current) {
+      commandPlayFromStart();
+    } else {
+      // 2. Sinon (clic très rapide dès l'arrivée), charger avec autoplay=1 :
+      //    dès que le lecteur répond, handleMessage appellera commandPlayFromStart() + filet de sécurité
+      loadIframe(true);
+    }
+
+    // 3. Demander le plein écran natif après la commande de lecture
+    requestNativeFullscreen();
+  }, [commandPlayFromStart, loadIframe, requestNativeFullscreen]);
+
+  const handleUnmuteClick = useCallback(() => {
+    const iframe = iframeRef.current;
+    postYT(iframe, { event: "command", func: "unMute", args: [] });
+    postYT(iframe, { event: "command", func: "setVolume", args: [100] });
+    postYT(iframe, { event: "command", func: "playVideo", args: [] });
+    setIsMutedByPolicy(false);
+  }, []);
+
+  // Sur le geste clavier Suivant : lancer playVideo() puis plein écran dans le geste synchrone
   useEffect(() => {
     const root = rootRef.current;
     const marker = triggerMarkerRef.current;
@@ -152,6 +311,10 @@ export default function VideoSlide() {
         event.key === "PageDown" ||
         event.key === "Enter"
       ) {
+        if (ytReadyRef.current) {
+          postYT(iframeRef.current, { event: "command", func: "unMute", args: [] });
+          postYT(iframeRef.current, { event: "command", func: "playVideo", args: [] });
+        }
         requestNativeFullscreen();
       }
     };
@@ -161,113 +324,14 @@ export default function VideoSlide() {
       window.removeEventListener("keydown", handleKeyDown, { capture: true });
   }, [requestNativeFullscreen]);
 
-  // Synchronise les 5 étapes avec Reveal.js (fragment 0 = expansion plein écran + lecture auto, clic suivant = slide 19)
+  // Écoute permanente de l'API YouTube (préchargement, démarrage, fin à 02:05, blocage)
   useEffect(() => {
-    const root = rootRef.current;
-    const marker = triggerMarkerRef.current;
-    if (!root || !marker) return;
-    const section = root.closest("section");
-    if (!section) return;
-
-    const syncFromReveal = () => {
-      const isPresent = section.classList.contains("present");
-      const fragVisible = marker.classList.contains("visible");
-      const wasPresent = wasPresentRef.current;
-      const prevFrag = prevFragmentVisibleRef.current;
-
-      wasPresentRef.current = isPresent;
-      prevFragmentVisibleRef.current = fragVisible;
-
-      if (!isPresent) {
-        if (wasPresent) {
-          exitNativeFullscreen();
-          setIsImmersive(false);
-          setIsVideoReady(false);
-          setHasEnded(false);
-          setEmbedBlocked(false);
-        }
-        return;
-      }
-
-      // Arrivée directe par retour arrière depuis le slide 19 : rester calmement sur la miniature
-      if (!wasPresent && fragVisible) {
-        setIsImmersive(false);
-        setIsVideoReady(false);
-        setHasEnded(true);
-        return;
-      }
-
-      // Arrivée normale sur le slide 18 : titre, introduction et miniature vidéo
-      if (!fragVisible) {
-        exitNativeFullscreen();
-        setIsImmersive(false);
-        setIsVideoReady(false);
-        setHasEnded(false);
-        setEmbedBlocked(false);
-        return;
-      }
-
-      // Clic sur Suivant : passage progressif de la miniature en plein écran + lecture auto à 01:45
-      if (fragVisible && !prevFrag) {
-        startImmersivePlayback();
-      }
-    };
-
-    const observer = new MutationObserver(syncFromReveal);
-    observer.observe(section, { attributes: true, attributeFilter: ["class"] });
-    observer.observe(marker, { attributes: true, attributeFilter: ["class"] });
-
-    syncFromReveal();
-
-    return () => observer.disconnect();
-  }, [exitNativeFullscreen, startImmersivePlayback]);
-
-  // Détecte le démarrage, la fin à 02:05 (125 s) ou un blocage YouTube pour revenir au slide 18
-  useEffect(() => {
-    if (!isImmersive || embedBlocked) return;
     const iframe = iframeRef.current;
     if (!iframe) return;
 
-    let hasStartedPlaying = false;
-    let ytConnected = false;
-    let handshakeInterval: number | null = null;
-
-    const clearHandshake = () => {
-      if (handshakeInterval !== null) {
-        window.clearInterval(handshakeInterval);
-        handshakeInterval = null;
-      }
-    };
-
-    const sendHandshake = () => {
-      if (!iframe.contentWindow) return;
-      try {
-        iframe.contentWindow.postMessage(
-          JSON.stringify({
-            event: "listening",
-            id: "tbourida-passe-fullscreen",
-            channel: "widget",
-          }),
-          "*"
-        );
-        iframe.contentWindow.postMessage(
-          JSON.stringify({
-            event: "command",
-            func: "addEventListener",
-            args: ["onStateChange"],
-          }),
-          "*"
-        );
-        iframe.contentWindow.postMessage(
-          JSON.stringify({
-            event: "command",
-            func: "addEventListener",
-            args: ["onError"],
-          }),
-          "*"
-        );
-      } catch {
-        /* Ignorer si l'iframe n'est pas encore prête. */
+    const handleIframeLoad = () => {
+      if (wasPresentRef.current) {
+        startHandshakeLoop();
       }
     };
 
@@ -292,22 +356,45 @@ export default function VideoSlide() {
       }
       if (!payload || typeof payload !== "object") return;
 
-      ytConnected = true;
-      clearHandshake();
-
       const data = payload as {
         event?: string;
         info?: number | { playerState?: number; currentTime?: number };
       };
+
+      // Connexion établie avec le lecteur YouTube
+      if (!ytReadyRef.current) {
+        ytReadyRef.current = true;
+        if (handshakeTimerRef.current !== null) {
+          window.clearInterval(handshakeTimerRef.current);
+          handshakeTimerRef.current = null;
+        }
+        if (pendingPlayRef.current && isImmersiveRef.current) {
+          commandPlayFromStart();
+        }
+      }
 
       if (data.event === "onError") {
         setEmbedBlocked(true);
         return;
       }
 
+      if (data.event === "onReady") {
+        if (pendingPlayRef.current && isImmersiveRef.current) {
+          commandPlayFromStart();
+        }
+        return;
+      }
+
+      if (!isImmersiveRef.current) return;
+
       if (data.event === "onStateChange") {
         if (data.info === 1) {
-          hasStartedPlaying = true;
+          hasStartedPlayingRef.current = true;
+          pendingPlayRef.current = false;
+          if (autoplayFallbackTimerRef.current !== null) {
+            window.clearTimeout(autoplayFallbackTimerRef.current);
+            autoplayFallbackTimerRef.current = null;
+          }
           setIsVideoReady(true);
         } else if (data.info === 0) {
           returnToSlide(true);
@@ -322,12 +409,17 @@ export default function VideoSlide() {
       ) {
         const { playerState, currentTime } = data.info;
         if (playerState === 1) {
-          hasStartedPlaying = true;
+          hasStartedPlayingRef.current = true;
+          pendingPlayRef.current = false;
+          if (autoplayFallbackTimerRef.current !== null) {
+            window.clearTimeout(autoplayFallbackTimerRef.current);
+            autoplayFallbackTimerRef.current = null;
+          }
           setIsVideoReady(true);
         }
         if (
           playerState === 0 ||
-          (hasStartedPlaying &&
+          (hasStartedPlayingRef.current &&
             typeof currentTime === "number" &&
             currentTime >= END_SECONDS - 0.15)
         ) {
@@ -336,35 +428,101 @@ export default function VideoSlide() {
       }
     };
 
-    const onIframeLoad = () => {
-      sendHandshake();
-      clearHandshake();
-      handshakeInterval = window.setInterval(() => {
-        if (ytConnected) {
-          clearHandshake();
-          return;
-        }
-        sendHandshake();
-      }, 350);
-    };
-
     window.addEventListener("message", handleMessage);
-    iframe.addEventListener("load", onIframeLoad);
-    onIframeLoad();
+    iframe.addEventListener("load", handleIframeLoad);
 
     return () => {
-      clearHandshake();
       window.removeEventListener("message", handleMessage);
-      iframe.removeEventListener("load", onIframeLoad);
+      iframe.removeEventListener("load", handleIframeLoad);
     };
-  }, [isImmersive, embedBlocked, playNonce, returnToSlide]);
+  }, [commandPlayFromStart, returnToSlide, startHandshakeLoop]);
+
+  // Synchronise les 5 étapes avec Reveal.js + précharge le lecteur dès l'arrivée sur le slide 18
+  useEffect(() => {
+    const root = rootRef.current;
+    const marker = triggerMarkerRef.current;
+    if (!root || !marker) return;
+    const section = root.closest("section");
+    if (!section) return;
+
+    const syncFromReveal = () => {
+      const isPresent = section.classList.contains("present");
+      const fragVisible = marker.classList.contains("visible");
+      const wasPresent = wasPresentRef.current;
+      const prevFrag = prevFragmentVisibleRef.current;
+
+      wasPresentRef.current = isPresent;
+      prevFragmentVisibleRef.current = fragVisible;
+
+      if (!isPresent) {
+        if (wasPresent) {
+          exitNativeFullscreen();
+          unloadIframe();
+          isImmersiveRef.current = false;
+          setIsImmersive(false);
+          setIsVideoReady(false);
+          setIsMutedByPolicy(false);
+          setHasEnded(false);
+          setEmbedBlocked(false);
+        }
+        return;
+      }
+
+      // Dès l'entrée sur le slide 18, précharger le lecteur silencieusement derrière la miniature
+      if (!wasPresent && typeof window !== "undefined" && window.navigator.onLine) {
+        loadIframe(false);
+      }
+
+      // Arrivée directe par retour arrière depuis le slide 19 : rester calmement sur la miniature
+      if (!wasPresent && fragVisible) {
+        isImmersiveRef.current = false;
+        setIsImmersive(false);
+        setIsVideoReady(false);
+        setHasEnded(true);
+        return;
+      }
+
+      // Arrivée normale sur le slide 18 : titre, introduction et miniature vidéo
+      if (!fragVisible) {
+        if (isImmersiveRef.current) {
+          returnToSlide(false);
+        } else {
+          setHasEnded(false);
+          setEmbedBlocked(false);
+        }
+        return;
+      }
+
+      // Clic sur Suivant : passage progressif de la miniature en plein écran + lecture auto à 01:45
+      if (fragVisible && !prevFrag) {
+        startImmersivePlayback();
+      }
+    };
+
+    const observer = new MutationObserver(syncFromReveal);
+    observer.observe(section, { attributes: true, attributeFilter: ["class"] });
+    observer.observe(marker, { attributes: true, attributeFilter: ["class"] });
+
+    syncFromReveal();
+
+    return () => {
+      observer.disconnect();
+      unloadIframe();
+    };
+  }, [
+    exitNativeFullscreen,
+    loadIframe,
+    returnToSlide,
+    startImmersivePlayback,
+    unloadIframe,
+  ]);
 
   // Si l'utilisateur quitte manuellement le plein écran natif (Échap), revenir proprement au slide 18
   useEffect(() => {
     const onFullscreenChange = () => {
       if (!document.fullscreenElement && enteredNativeFsRef.current) {
         enteredNativeFsRef.current = false;
-        if (isImmersive && !embedBlocked) {
+        if (isImmersiveRef.current && !embedBlocked) {
           returnToSlide(true);
         }
       }
@@ -372,7 +530,7 @@ export default function VideoSlide() {
     document.addEventListener("fullscreenchange", onFullscreenChange);
     return () =>
       document.removeEventListener("fullscreenchange", onFullscreenChange);
-  }, [isImmersive, embedBlocked, returnToSlide]);
+  }, [embedBlocked, returnToSlide]);
 
   const handleThumbnailError = useCallback(() => {
     setThumbSrc((current) => {
@@ -383,7 +541,6 @@ export default function VideoSlide() {
 
   const handleThumbnailLoad = useCallback(
     (e: React.SyntheticEvent<HTMLImageElement>) => {
-      // YouTube renvoie une miniature grise 120×90 si maxresdefault n'existe pas
       if (
         thumbSrc === THUMB_MAXRES &&
         e.currentTarget.naturalWidth > 0 &&
@@ -395,8 +552,6 @@ export default function VideoSlide() {
     [thumbSrc]
   );
 
-  const embedUrl = buildEmbedUrl(embedOrigin);
-
   return (
     <Slide
       id="video"
@@ -404,7 +559,8 @@ export default function VideoSlide() {
         <>
           <p>
             <strong>1. Arrivée :</strong> Titre « Une passe de Tbourida »,
-            courte introduction et miniature 16:9 de la vidéo.
+            courte introduction et miniature 16:9 de la vidéo (lecteur préchargé
+            en arrière-plan).
           </p>
           <p>
             <strong>2–3. Clic Suivant :</strong> La miniature passe en plein
@@ -427,6 +583,7 @@ export default function VideoSlide() {
         className={styles.slide}
         data-immersive={isImmersive ? "true" : "false"}
         data-video-ready={isVideoReady ? "true" : "false"}
+        data-muted-fallback={isMutedByPolicy ? "true" : "false"}
       >
         {/* Fragment unique : déclenche l'expansion plein écran + lecture auto (le clic suivant passe au slide 19) */}
         <span
@@ -462,6 +619,17 @@ export default function VideoSlide() {
 
         {/* Conteneur unique : miniature 16:9 centrée → expansion ralentie plein écran + lecteur YouTube */}
         <div className={styles.cinemaMorph}>
+          {/* Lecteur YouTube persistant préchargé dès l'arrivée sur le slide */}
+          <iframe
+            ref={iframeRef}
+            className={styles.videoIframe}
+            title="Une passe de Tbourida — extrait vidéo (01:45 à 02:05)"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            onError={() => setEmbedBlocked(true)}
+          />
+
           {/* Miniature visible à l'arrivée (cliquable aussi pour lancer/revoir) */}
           <div
             className={styles.thumbnailLayer}
@@ -504,45 +672,43 @@ export default function VideoSlide() {
             </div>
           </div>
 
-          {/* Lecteur YouTube monté automatiquement au passage en plein écran */}
+          {/* Commandes discrètes pendant la lecture plein écran */}
           {isImmersive && !embedBlocked ? (
-            <>
-              <iframe
-                key={`yt-immersive-${playNonce}`}
-                ref={iframeRef}
-                className={styles.videoIframe}
-                src={embedUrl}
-                title="Une passe de Tbourida — extrait vidéo (01:45 à 02:05)"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-                onError={() => setEmbedBlocked(true)}
-              />
-
-              <div className={styles.immersiveToolbar}>
-                <span className={styles.toolbarChip}>01:45 → 02:05</span>
+            <div className={styles.immersiveToolbar}>
+              <span className={styles.toolbarChip}>01:45 → 02:05</span>
+              {isMutedByPolicy ? (
                 <button
                   type="button"
-                  className={styles.toolbarBtn}
+                  className={styles.toolbarUnmuteBtn}
                   onClick={(e) => {
                     e.currentTarget.blur();
-                    setEmbedBlocked(true);
+                    handleUnmuteClick();
                   }}
                 >
-                  Lecteur bloqué ?
+                  Activer le son
                 </button>
-                <button
-                  type="button"
-                  className={styles.toolbarBtn}
-                  onClick={(e) => {
-                    e.currentTarget.blur();
-                    returnToSlide(true);
-                  }}
-                >
-                  Retour au slide
-                </button>
-              </div>
-            </>
+              ) : null}
+              <button
+                type="button"
+                className={styles.toolbarBtn}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  setEmbedBlocked(true);
+                }}
+              >
+                Lecteur bloqué ?
+              </button>
+              <button
+                type="button"
+                className={styles.toolbarBtn}
+                onClick={(e) => {
+                  e.currentTarget.blur();
+                  returnToSlide(true);
+                }}
+              >
+                Retour au slide
+              </button>
+            </div>
           ) : null}
 
           {/* Affichage de remplacement propre si YouTube bloque la lecture intégrée */}
@@ -583,6 +749,7 @@ export default function VideoSlide() {
                     className={styles.secondaryBtn}
                     onClick={(e) => {
                       e.currentTarget.blur();
+                      loadIframe(true);
                       startImmersivePlayback();
                     }}
                   >
@@ -604,7 +771,7 @@ export default function VideoSlide() {
           ) : null}
         </div>
 
-        {/* Barre inférieure discrète après le visionnage (sans texte d'instruction avant lecture) */}
+        {/* Barre inférieure discrète après le visionnage */}
         {hasEnded ? (
           <div className={styles.bottomStrip}>
             <span className={styles.completedBadge}>

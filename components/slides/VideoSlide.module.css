@@ -361,25 +361,24 @@
   text-shadow: 0 4px 16px rgb(0 0 0 / 0.72);
 }
 
-/* ── Lecteur YouTube intégré (fondu doux pendant la fin de l'expansion) ─── */
+/* ── Lecteur YouTube intégré (préchargé derrière la miniature, fondu doux pendant l'expansion) ── */
 .videoIframe {
   position: absolute;
-  z-index: 3;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
   opacity: 0;
-  animation: iframeReveal 0.65s var(--ease-smooth) 0.75s both;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease-smooth) 0s;
 }
 
-@keyframes iframeReveal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.slide[data-immersive="true"] .videoIframe {
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.6s var(--ease-smooth) 0.65s;
 }
 
 /* Commandes ultra-discrètes en coin supérieur droit pendant la lecture */
@@ -437,6 +436,23 @@
 .toolbarBtn:hover {
   border-color: var(--gold);
   background: rgb(184 29 36 / 0.86);
+}
+
+.toolbarUnmuteBtn {
+  padding: 6px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: rgb(184 29 36 / 0.92);
+  font-family: var(--font-fr);
+  font-size: 16px;
+  font-weight: 700;
+  color: #fbf8f1;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.slide[data-immersive="true"][data-muted-fallback="true"] .immersiveToolbar {
+  opacity: 0.96;
 }
 
 /* ── Barre discrète en bas du slide (visible en mode miniature / retour) ── */
