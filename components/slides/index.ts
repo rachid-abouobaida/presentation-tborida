@@ -17,7 +17,6 @@ import EquipementUnifiedSlide from "./EquipementUnifiedSlide";
 import SorbaSlide from "./04-SorbaSlide";
 import PratiqueSlide from "./07-PratiqueSlide";
 import VideoSlide from "./08-VideoSlide";
-import PreservationSlide from "./09-PreservationSlide";
 import ConclusionSlide from "./10-ConclusionSlide";
 import BibliographieSlide from "./11-BibliographieSlide";
 import {
@@ -30,12 +29,11 @@ import {
   createSectionDividerSlide,
 } from "./SectionDividerSlide";
 
-const [stepOrigines, stepActeurs, stepPratique, stepPreservation] = planSteps;
+const [stepOrigines, stepActeurs, stepPratique] = planSteps;
 
 const OriginesDividerSlide = createSectionDividerSlide(stepOrigines);
 const ActeursDividerSlide = createSectionDividerSlide(stepActeurs);
 const PratiqueDividerSlide = createSectionDividerSlide(stepPratique);
-const PreservationDividerSlide = createSectionDividerSlide(stepPreservation);
 
 /**
  * Registre ordonné des diapositives.
@@ -82,12 +80,6 @@ export const slides: SlideDefinition[] = [
   { id: "cavaliers", title: "La sorba et les cavaliers", Component: SorbaSlide },
   { id: "pratique", title: "La Tbourida en pratique", Component: PratiqueSlide },
   { id: "video", title: "Séquence vidéo", Component: VideoSlide },
-  {
-    id: stepPreservation.id,
-    title: `${stepPreservation.roman} · ${stepPreservation.title}`,
-    Component: PreservationDividerSlide,
-  },
-  { id: "preservation", title: "Préservation et valorisation", Component: PreservationSlide },
   { id: "conclusion", title: "Conclusion", Component: ConclusionSlide },
   { id: "bibliographie", title: "Bibliographie", Component: BibliographieSlide },
   { id: "webographie-unesco", title: "Webographie · Patrimoine", Component: WebographieUNESCO },
