@@ -23,6 +23,7 @@ function buildEmbedUrl(autoplay: boolean, origin: string): string {
     start: String(START_SECONDS),
     end: String(END_SECONDS),
     autoplay: autoplay ? "1" : "0",
+    mute: "0",
     rel: "0",
     modestbranding: "1",
     playsinline: "1",
@@ -45,6 +46,11 @@ function postYT(
   } catch {
     /* Ignorer si l'iframe n'est pas encore chargée. */
   }
+}
+
+function enforceMaxVolume(iframe: HTMLIFrameElement | null) {
+  postYT(iframe, { event: "command", func: "unMute", args: [] });
+  postYT(iframe, { event: "command", func: "setVolume", args: [100] });
 }
 
 export default function VideoSlide() {
@@ -157,38 +163,37 @@ export default function VideoSlide() {
     hasStartedPlayingRef.current = false;
   }, [clearTimers]);
 
-  const scheduleMutedAutoplaySafetyNet = useCallback(() => {
+  const scheduleAudioPlayRetry = useCallback(() => {
     if (autoplayFallbackTimerRef.current !== null) {
       window.clearTimeout(autoplayFallbackTimerRef.current);
     }
-    // Si la politique navigateur bloque l'autoplay sonore au 1er passage, basculer automatiquement en muet pour garantir le démarrage
+    // Relance propre avec le son au maximum si le lecteur était encore en mise en tampon
     autoplayFallbackTimerRef.current = window.setTimeout(() => {
       if (!isImmersiveRef.current || hasStartedPlayingRef.current) return;
       const iframe = iframeRef.current;
       if (!iframe) return;
-      postYT(iframe, { event: "command", func: "mute", args: [] });
+      enforceMaxVolume(iframe);
       postYT(iframe, {
         event: "command",
         func: "seekTo",
         args: [START_SECONDS, true],
       });
       postYT(iframe, { event: "command", func: "playVideo", args: [] });
-      setIsMutedByPolicy(true);
-    }, 1150);
+    }, 1200);
   }, []);
 
   const commandPlayFromStart = useCallback(() => {
     const iframe = iframeRef.current;
     if (!iframe) return;
-    postYT(iframe, { event: "command", func: "unMute", args: [] });
+    enforceMaxVolume(iframe);
     postYT(iframe, {
       event: "command",
       func: "seekTo",
       args: [START_SECONDS, true],
     });
     postYT(iframe, { event: "command", func: "playVideo", args: [] });
-    scheduleMutedAutoplaySafetyNet();
-  }, [scheduleMutedAutoplaySafetyNet]);
+    scheduleAudioPlayRetry();
+  }, [scheduleAudioPlayRetry]);
 
   const requestNativeFullscreen = useCallback(() => {
     const docEl = document.documentElement as HTMLElement & {
@@ -312,7 +317,7 @@ export default function VideoSlide() {
         event.key === "Enter"
       ) {
         if (ytReadyRef.current) {
-          postYT(iframeRef.current, { event: "command", func: "unMute", args: [] });
+          enforceMaxVolume(iframeRef.current);
           postYT(iframeRef.current, { event: "command", func: "playVideo", args: [] });
         }
         requestNativeFullscreen();
@@ -389,12 +394,16 @@ export default function VideoSlide() {
 
       if (data.event === "onStateChange") {
         if (data.info === 1) {
+          if (!hasStartedPlayingRef.current) {
+            enforceMaxVolume(iframe);
+          }
           hasStartedPlayingRef.current = true;
           pendingPlayRef.current = false;
           if (autoplayFallbackTimerRef.current !== null) {
             window.clearTimeout(autoplayFallbackTimerRef.current);
             autoplayFallbackTimerRef.current = null;
           }
+          setIsMutedByPolicy(false);
           setIsVideoReady(true);
         } else if (data.info === 0) {
           returnToSlide(true);
@@ -409,12 +418,16 @@ export default function VideoSlide() {
       ) {
         const { playerState, currentTime } = data.info;
         if (playerState === 1) {
+          if (!hasStartedPlayingRef.current) {
+            enforceMaxVolume(iframe);
+          }
           hasStartedPlayingRef.current = true;
           pendingPlayRef.current = false;
           if (autoplayFallbackTimerRef.current !== null) {
             window.clearTimeout(autoplayFallbackTimerRef.current);
             autoplayFallbackTimerRef.current = null;
           }
+          setIsMutedByPolicy(false);
           setIsVideoReady(true);
         }
         if (
