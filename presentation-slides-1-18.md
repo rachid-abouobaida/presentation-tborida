@@ -277,8 +277,14 @@
   - **Au clic Suivant :** la miniature s’agrandit progressivement en plein écran (transition ralentie `1,3 s`) et lance automatiquement l’extrait réel de Tbourida de `01:45` à `02:05`.
   - **À la fin (`02:05`) :** sortie automatique du plein écran et retour sur le slide 18 (avec option *Revoir l’extrait* et affichage de remplacement basé sur `tbnourida.jpg` si YouTube est bloqué) ; le clic suivant poursuit vers le slide 19.
 
-  
- تصميم كوريغرافيا لتمازج و تناسق و انسجام كبير ما بين الإنسان و الحيوان كفاش أن الحيوان فهم الطقس ديال هاد الإنسان دخل فيه 
-البندقية فالأرض بمعنى الصحراء الرملة، البندقية فالسما جبال، خفاش الزي و التطريزة و اللون 
-التبوريدة كتعبر على كل منطقة و التضاريس ديال المغرب 
 
+## Slide 20 — Conclusion
+La Tbourida est une véritable chorégraphie où l'on ressent une grande harmonie et une parfaite synchronisation entre l'homme et l'animal.
+
+C'est comme si le cheval comprenait le rituel de son cavalier et s'y intégrait pleinement.
+
+On retrouve aussi cette diversité dans les paysages : le fusil dirigé vers le sol évoque les plaines et les étendues de sable, tandis que lorsqu'il est dirigé vers le ciel, il rappelle les montagnes.
+
+Les vêtements, les broderies et les couleurs des cavaliers reflètent également les traditions de chaque région.
+
+**Ainsi, la Tbourida exprime à la fois l'identité régionale et la richesse des paysages marocains.**

@@ -447,19 +447,32 @@ export default function PratiqueSlide() {
                   <span className={`${styles.stepPill} ${styles.stepPillSalut}`}>
                     Premier temps
                   </span>
-                  <span className={styles.stepPace}>Solennité · Maîtrise</span>
                 </div>
-                <h2 className={`${styles.stepTitle} ${styles.stepTitleSalut}`}>
-                  Le Salut
-                </h2>
-                <p className={styles.arabicTerms} dir="rtl" lang="ar">
-                  الهدَّة · التشويرة · التحية
-                </p>
+                <div className={styles.titleRow}>
+                  <h2 className={`${styles.stepTitle} ${styles.stepTitleSalut}`}>
+                    Le Salut
+                  </h2>
+                  <p className={styles.arabicTerms} dir="rtl" lang="ar">
+                    الهدَّة · التشويرة · التحية
+                  </p>
+                </div>
                 <div className={styles.cardRule} aria-hidden="true" />
-                <p className={styles.stepDesc}>
-                  La Sorba entre au trot sur le Mehrek et présente son salut
-                  dans une formation maîtrisée.
-                </p>
+                <div className={`${styles.stepDesc} ${styles.stepDescSalut}`}>
+                  <p className={styles.stepDescLine}>
+                    La Sorba entre sur le Mehrek dans une démarche équilibrée,
+                    régulière et harmonieuse, où chaque cheval exprime sa Nakhwa
+                    (
+                    <span className={styles.inlineArabic} dir="rtl" lang="ar">
+                      النخوة
+                    </span>
+                    ).
+                  </p>
+                  <p className={styles.stepDescLine}>
+                    C&apos;est l&apos;occasion de mettre en valeur les montures,
+                    les tenues et les parures des cavaliers devant les
+                    spectateurs et le jury.
+                  </p>
+                </div>
               </article>
 
               <div className={styles.nodeCell}>
@@ -507,19 +520,53 @@ export default function PratiqueSlide() {
                   >
                     Second temps
                   </span>
-                  <span className={styles.stepPace}>Galop · Synchronisation</span>
                 </div>
-                <h2 className={`${styles.stepTitle} ${styles.stepTitleCharge}`}>
-                  La Charge
-                </h2>
-                <p className={styles.arabicTerms} dir="rtl" lang="ar">
-                  الطَّلقة
-                </p>
+                <div className={styles.titleRow}>
+                  <h2 className={`${styles.stepTitle} ${styles.stepTitleCharge}`}>
+                    La Charge
+                  </h2>
+                  <p className={styles.arabicTerms} dir="rtl" lang="ar">
+                    الطَّلقة
+                  </p>
+                </div>
                 <div className={styles.cardRule} aria-hidden="true" />
-                <p className={styles.stepDesc}>
-                  Les cavaliers s’élancent au galop et réalisent un tir à blanc
-                  parfaitement synchronisé.
-                </p>
+                <ul className={`${styles.stepDesc} ${styles.stepDescChargeList}`}>
+                  <li className={styles.chargeBulletItem}>
+                    <span className={styles.chargeBulletDot} aria-hidden="true" />
+                    <span>
+                      <strong>Diversité culturelle&nbsp;:</strong> chaque région
+                      possède sa propre manière d&apos;exécuter la charge.
+                    </span>
+                  </li>
+                  <li className={styles.chargeBulletItem}>
+                    <span className={styles.chargeBulletDot} aria-hidden="true" />
+                    <span>
+                      <strong>Styles vestimentaires&nbsp;:</strong> Nasiria ·
+                      Khiyatiya · Charkaouia · Rahalia
+                    </span>
+                  </li>
+                  <li className={styles.chargeBulletItem}>
+                    <span className={styles.chargeBulletDot} aria-hidden="true" />
+                    <span>
+                      <strong>Gestuelle&nbsp;:</strong> orientation des fusils
+                      vers le ciel ou vers le sol.
+                    </span>
+                  </li>
+                  <li className={styles.chargeBulletItem}>
+                    <span className={styles.chargeBulletDot} aria-hidden="true" />
+                    <span>
+                      <strong>Appels traditionnels&nbsp;:</strong>{" "}
+                      <span className={styles.inlineArabic} dir="rtl" lang="ar">
+                        الندهة
+                      </span>{" "}
+                      — des commandes qui varient selon les régions.
+                    </span>
+                  </li>
+                  <li className={styles.chargeBulletItem}>
+                    <span className={styles.chargeBulletDot} aria-hidden="true" />
+                    <span>Expressions propres à chaque Sorba.</span>
+                  </li>
+                </ul>
               </article>
 
               <div className={styles.nodeCell}>

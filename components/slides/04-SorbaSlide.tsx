@@ -43,22 +43,22 @@ const steps = [
   {
     index: 1,
     title: "Le Moqaddem (المقدم)",
-    text: "Chef de la Sorba, il avance en premier au centre de la ligne : il donne le signal et règle le tempo de la troupe.",
+    text: "Chef de la Sorba, il occupe la position centrale dans la ligne : il donne le signal et règle le tempo de la troupe.",
   },
   {
     index: 2,
     title: "Les Kthaf Al Moqaddem (كثاف المقدم)",
-    text: "Placés immédiatement à ses côtés, ils l’encadrent et assurent la cohésion du centre de la ligne.",
+    text: "Placés immédiatement à ses côtés, ils veillent à protéger son couloir central et à maintenir les autres cavaliers dans leur alignement.",
   },
   {
     index: 3,
     title: "Les Maâzates (المعزات)",
-    text: "Aux deux extrémités, ils tiennent les ailes de la Sorba et garantissent l’alignement et la symétrie de l’ensemble.",
+    text: "Aux deux extrémités, ils veillent à maintenir la cohésion de la Sorba et à empêcher les cavaliers de déborder sur les côtés.",
   },
   {
     index: 4,
     title: "Les dix autres cavaliers",
-    text: "Ils comblent la ligne entre les Kthaf et les Maâzates : quinze cavaliers, un seul tempo, une seule détonation.",
+    text: "Ils participent à la prestation en exécutant les consignes du Moqaddem et en maîtrisant leurs chevaux.",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function SorbaSlide() {
   return (
     <Slide
       id="cavaliers"
-      notes="Exemple d’une sorba de 15 cavaliers dans le Mehrek (المحرك). Les cavaliers apparaissent au point de fuite, puis avancent jusqu’à la ligne d’arrivée : d’abord le Moqaddem (المقدم) au centre, puis les deux Kthaf Al Moqaddem (كثاف المقدم), puis les deux Maâzates (المعزات) aux extrémités, enfin les dix autres cavaliers. Durée : 1 min 30."
+      notes="Exemple d’une sorba de 15 cavaliers dans le Mehrek (المحرك). Rappeler une règle essentielle : la Sorba est toujours constituée d’un nombre impair de cavaliers afin de placer le Moqaddem (المقدم) au centre exact et d’assurer la symétrie de la ligne. Les cavaliers avancent ensuite jusqu’à la ligne d’arrivée : d’abord le Moqaddem au centre, puis les deux Kthaf Al Moqaddem (كثاف المقدم), puis les deux Maâzates (المعزات) aux extrémités, enfin les dix autres cavaliers. Durée : 1 min 30."
     >
       <div className={styles.stage}>
         <div className={styles.backdrop}>
@@ -87,8 +87,18 @@ export default function SorbaSlide() {
           <h1 className={styles.title}>L’organisation de la Sorba</h1>
           <p className={styles.subtitle}>
             Le Mehrek <span dir="rtl" lang="ar">(المحرك)</span> · 15 cavaliers
+            (nombre impair)
           </p>
         </header>
+
+        <aside className={styles.oddRulePlaque} aria-label="Règle du nombre impair de la Sorba">
+          <p className={styles.oddRuleEyebrow}>Règle de formation</p>
+          <p className={styles.oddRuleTitle}>Toujours un nombre impair</p>
+          <p className={styles.oddRuleText}>
+            La Sorba compte toujours un nombre impair de cavaliers pour placer
+            le Moqaddem au centre exact.
+          </p>
+        </aside>
 
         {riders.map((r, i) => {
           const k = i - 7;
