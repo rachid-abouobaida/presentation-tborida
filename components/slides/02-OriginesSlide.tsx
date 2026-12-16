@@ -34,7 +34,7 @@ export default function OriginesSlide() {
   return (
     <Slide
       id="origines"
-      notes="Frise chronologique en trois temps. Clic 1 (XVIe–début XVIIe) : apparition de la Tbourida issue des traditions et exercices de cavalerie. Clic 2 (1832) : Eugène Delacroix observe et représente les jeux de poudre lors de son voyage au Maroc (toile du Musée Fabre, 1832). Clic 3 (2017 → 2021) : inscription à l'inventaire national marocain puis sur la Liste représentative du patrimoine culturel immatériel de l'humanité de l'UNESCO (décision 16.COM 8.B.26). Clic 4 : phrase de synthèse."
+      notes="Frise chronologique en trois temps. Clic 1 (16e–début 17e) : apparition de la Tbourida issue des traditions et exercices de cavalerie. Clic 2 (1832) : Eugène Delacroix observe et représente les jeux de poudre lors de son voyage au Maroc (toile du Musée Fabre, 1832). Clic 3 (2017 → 2021) : inscription à l'inventaire national marocain puis sur la Liste représentative du patrimoine culturel immatériel de l'humanité de l'UNESCO (décision 16.COM 8.B.26). Clic 4 : phrase de synthèse."
     >
       <div className={styles.slide}>
         <div className={styles.bgAtmosphere} aria-hidden="true" />
@@ -43,7 +43,7 @@ export default function OriginesSlide() {
 
         <div className={styles.stageRoot}>
           <header className={styles.header}>
-            <p className={styles.eyebrow}>I · Origines historiques</p>
+            <p className={styles.eyebrow}>1 · Origines historiques</p>
             <h1 className={styles.title}>
               D’un exercice de cavalerie à un patrimoine vivant
             </h1>
@@ -57,13 +57,13 @@ export default function OriginesSlide() {
                 <div className={styles.railFill} />
               </div>
 
-              {/* ÉTAPE 01 — XVIe – début XVIIe siècle */}
+              {/* ÉTAPE 01 — 16e – début 17e siècle */}
               <article
                 className={`fragment custom ${styles.eraCol} ${styles.eraCol1}`}
                 data-fragment-index="0"
               >
                 <div className={styles.eraDateHeader}>
-                  <p className={styles.eraDate}>XVIe – début XVIIe siècle</p>
+                  <p className={styles.eraDate}>16e – début 17e siècle</p>
                   <div className={styles.milestoneWrap}>
                     <span className={styles.milestoneDot}>01</span>
                   </div>
@@ -143,7 +143,7 @@ export default function OriginesSlide() {
                     <div className={styles.eraRule} aria-hidden="true" />
                     <p className={styles.eraDesc}>
                       Lors de son voyage au Maroc, Delacroix assiste aux courses
-                      de poudre et les immortalise dans ses œuvres.
+                      de poudre et les représente dans ses œuvres.
                     </p>
                   </div>
                 </div>

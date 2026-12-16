@@ -5,6 +5,7 @@ import GoldDivider from "@/components/ui/GoldDivider";
 import arabBarb from "@/public/images/cheval-arabe-barbe-noir.png";
 import barb from "@/public/images/cheval-morrocan-barbe.png";
 import arabian from "@/public/images/cheval-arabe.png";
+import sorecLogo from "@/public/images/sorec.png";
 import tbourida from "@/public/images/tbourida-mqadem.jpg";
 import styles from "./ArabeBarbe.module.css";
 
@@ -332,7 +333,24 @@ export function HorseCrossSlide() {
           </p>
         </div>
       </div>
-      <SourceNote />
+      <footer className={styles.sorecRefBar} aria-label="Références officielles">
+        <div className={styles.sorecLogoWrap}>
+          <Image
+            src={sorecLogo}
+            alt="Logo de la SOREC — Société Royale d'Encouragement du Cheval"
+            height={36}
+            className={styles.sorecLogoImg}
+          />
+        </div>
+        <span className={styles.sorecDivider} aria-hidden="true" />
+        <div className={styles.sorecRefCopy}>
+          <span className={styles.sorecRefLabel}>Références officielles</span>
+          <p className={styles.sorecRefText}>
+            <strong>SOREC</strong>, «&nbsp;Races de chevaux au Maroc&nbsp;» ·
+            Règlement officiel de Tbourida, 2025
+          </p>
+        </div>
+      </footer>
     </section>
   );
 }

@@ -388,10 +388,6 @@ export default function EquipementUnifiedSlide() {
         <div className={`${styles.diptychCopy} ${styles.diptychCopyLeft}`}>
           <div className={styles.stepBadge}>
             <span className={styles.stepNum}>01</span>
-            <span className={styles.stepDash} aria-hidden="true" />
-            <span className={styles.stepArabic} dir="rtl" lang="ar">
-              عتاد الفرس
-            </span>
           </div>
           <div
             className={`${styles.editorialRule} ${styles.editorialRuleHorse}`}
@@ -406,14 +402,6 @@ export default function EquipementUnifiedSlide() {
         <div className={`${styles.diptychCopy} ${styles.diptychCopyRight}`}>
           <div className={styles.stepBadge}>
             <span className={styles.stepNum}>02</span>
-            <span className={styles.stepDash} aria-hidden="true" />
-            <span
-              className={`${styles.stepArabic} ${styles.stepArabicRider}`}
-              dir="rtl"
-              lang="ar"
-            >
-              عتاد الفارس
-            </span>
           </div>
           <div
             className={`${styles.editorialRule} ${styles.editorialRuleRider}`}
@@ -452,9 +440,6 @@ export default function EquipementUnifiedSlide() {
             <div className={styles.heroPhotoScrim} />
             <div className={styles.heroPhotoCorner}>
               <span className={styles.cornerIndex}>01</span>
-              <span className={styles.cornerAr} dir="rtl" lang="ar">
-                عتاد الفرس
-              </span>
             </div>
             <span className={`${styles.zoneSpot} ${styles.spotLjam}`} />
             <span className={`${styles.zoneSpot} ${styles.spotEddir}`} />
@@ -477,9 +462,6 @@ export default function EquipementUnifiedSlide() {
             <div className={styles.heroPhotoScrim} />
             <div className={styles.heroPhotoCorner}>
               <span className={styles.cornerIndex}>02</span>
-              <span className={styles.cornerAr} dir="rtl" lang="ar">
-                عتاد الفارس
-              </span>
             </div>
             <span className={`${styles.zoneSpot} ${styles.spotHabillement}`} />
             <span className={`${styles.zoneSpot} ${styles.spotTmag}`} />
