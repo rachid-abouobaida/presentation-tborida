@@ -23,6 +23,7 @@ import {
   WebographieInstitutions,
   WebographieUNESCO,
 } from "./12-WebographieSlides";
+import MerciSlide from "./13-MerciSlide";
 import {
   ActeursSorbaDividerSlide,
   CavalierDividerSlide,
@@ -84,4 +85,5 @@ export const slides: SlideDefinition[] = [
   { id: "bibliographie", title: "Bibliographie", Component: BibliographieSlide },
   { id: "webographie-unesco", title: "Webographie · Patrimoine", Component: WebographieUNESCO },
   { id: "webographie-institutions", title: "Webographie · Institutions", Component: WebographieInstitutions },
+  { id: "merci", title: "Merci pour votre attention", Component: MerciSlide },
 ];

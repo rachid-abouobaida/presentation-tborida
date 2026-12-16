@@ -1690,6 +1690,15 @@
   will-change: transform;
 }
 
+/* Alignement silencieux sur la ligne de départ (avant le commandement 01) */
+.chargeStage[data-phase="lineup"] .chargeRider {
+  transform: translate(var(--dx), var(--dy)) scale(var(--s));
+  filter: brightness(1.05) saturate(0.92);
+  transition:
+    transform 0.55s var(--ease-solemn),
+    filter 0.55s ease-out;
+}
+
 /* 01 — يا بسم الله : alignement au départ */
 .chargeStage[data-phase="cmd1-launch"] .chargeRider {
   transform: translate(var(--dx), var(--dy)) scale(var(--s));
@@ -2310,15 +2319,15 @@
   filter: blur(18px);
 }
 
-.chargeStage:not([data-phase="idle"]) .dustPlumeBack {
+.chargeStage:not([data-phase="idle"]):not([data-phase="lineup"]) .dustPlumeBack {
   animation: dustWakeRollA 3.8s ease-in-out infinite alternate;
 }
 
-.chargeStage:not([data-phase="idle"]) .dustPlumeMid {
+.chargeStage:not([data-phase="idle"]):not([data-phase="lineup"]) .dustPlumeMid {
   animation: dustWakeRollB 3.1s ease-in-out infinite alternate;
 }
 
-.chargeStage:not([data-phase="idle"]) .dustPlumeLow {
+.chargeStage:not([data-phase="idle"]):not([data-phase="lineup"]) .dustPlumeLow {
   animation: dustWakeRollA 2.6s ease-in-out 0.35s infinite alternate;
 }
 

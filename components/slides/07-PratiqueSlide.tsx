@@ -71,6 +71,7 @@ type ActiveStage = "timeline" | "salut" | "charge";
 type SalutPhase = "idle" | "vanish" | "advance" | "salut" | "salut-settled" | "exit" | "exited";
 type ChargePhase =
   | "idle"
+  | "lineup"
   | "cmd1-launch"
   | "cmd2-tchwira"
   | "cmd2-tchwira-settled"
@@ -98,7 +99,7 @@ const CHARGE_COMMANDS: readonly ChargeCommand[] = [
     num: "01",
     arabic: "يا بسم الله",
     titleFr: "Le lancement",
-    descFr: "Ouverture de la charge : démarche et rythme sur place avant le départ.",
+    descFr: "La Sorba entre sur le Mehrek dans une démarche équilibrée, régulière et harmonieuse, exprimant la Nakhwa de chaque cheval.",
     tag: "النخوة",
   },
   {
@@ -122,7 +123,7 @@ const CHARGE_COMMANDS: readonly ChargeCommand[] = [
     num: "04",
     arabic: "المكاحل الأولاد",
     titleFr: "Les mouvements des fusils",
-    descFr: "Maniements traditionnels synchronisés des fusils pendant la course.",
+    descFr: "Maniements traditionnels et synchronisés des fusils pendant la course, variant selon les pratiques régionales.",
     tag: "Maniement",
   },
   {
@@ -213,7 +214,7 @@ export default function PratiqueSlide() {
     };
 
     const readStep = (): number => {
-      for (let idx = 9; idx >= 2; idx--) {
+      for (let idx = 10; idx >= 2; idx--) {
         if (
           root
             .querySelector(`[data-fragment-index="${idx}"]`)
@@ -289,7 +290,7 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 4 : Charge 01 — يا بسم الله (lancement au départ) ──
+      // ── Étape 4 : Mise en ligne silencieuse des cavaliers sur la ligne de départ (avant 01) ──
       if (step === 4) {
         setActiveStage("charge");
         setSalutPhase("idle");
@@ -297,15 +298,26 @@ export default function PratiqueSlide() {
           // Entrée avant dans la simulation de La Charge : réinitialisation propre
           setChargeRunKey((k) => k + 1);
         }
+        setChargePhase("lineup");
+        return;
+      }
+
+      // ── Étape 5 : Charge 01 — يا بسم الله (lancement au départ) ──
+      if (step === 5) {
+        setActiveStage("charge");
+        setSalutPhase("idle");
+        if (prev < 4) {
+          setChargeRunKey((k) => k + 1);
+        }
         setChargePhase("cmd1-launch");
         return;
       }
 
-      // ── Étape 5 : Charge 02 — آلحافيض الله (levée des armes & التشويرة lente) ──
-      if (step === 5) {
+      // ── Étape 6 : Charge 02 — آلحافيض الله (levée des armes & التشويرة lente) ──
+      if (step === 6) {
         setActiveStage("charge");
         setSalutPhase("idle");
-        if (prev > 5) {
+        if (prev > 6) {
           setChargePhase("cmd2-tchwira-settled");
         } else {
           setChargePhase("cmd2-tchwira");
@@ -313,11 +325,11 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 6 : Charge 03 — الخيل (accélération et passage au galop) ──
-      if (step === 6) {
+      // ── Étape 7 : Charge 03 — الخيل (accélération et passage au galop) ──
+      if (step === 7) {
         setActiveStage("charge");
         setSalutPhase("idle");
-        if (prev > 6) {
+        if (prev > 7) {
           setChargePhase("cmd3-galop-settled");
         } else {
           setChargePhase("cmd3-galop");
@@ -325,11 +337,11 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 7 : Charge 04 — المكاحل الأولاد (mouvements synchronisés des fusils) ──
-      if (step === 7) {
+      // ── Étape 8 : Charge 04 — المكاحل الأولاد (mouvements synchronisés des fusils) ──
+      if (step === 8) {
         setActiveStage("charge");
         setSalutPhase("idle");
-        if (prev > 7) {
+        if (prev > 8) {
           setChargePhase("cmd4-fusils-settled");
         } else {
           setChargePhase("cmd4-fusils");
@@ -337,11 +349,11 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 8 : Charge 05 — هوب (tir collectif synchronisé à l'arrivée) ──
-      if (step === 8) {
+      // ── Étape 9 : Charge 05 — هوب (tir collectif synchronisé à l'arrivée) ──
+      if (step === 9) {
         setActiveStage("charge");
         setSalutPhase("idle");
-        if (prev > 8) {
+        if (prev > 9) {
           // Retour arrière depuis le déboîtement : ligne en posture de tir, sans recul parasite
           setChargePhase("fire-settled");
         } else {
@@ -350,8 +362,8 @@ export default function PratiqueSlide() {
         return;
       }
 
-      // ── Étape 9 : Déboîtement et sortie progressive après La Charge ──
-      if (step === 9) {
+      // ── Étape 10 : Déboîtement et sortie progressive après La Charge ──
+      if (step === 10) {
         setActiveStage("charge");
         setSalutPhase("idle");
         if (prev === -1) {
@@ -398,10 +410,10 @@ export default function PratiqueSlide() {
   return (
     <Slide
       id="pratique"
-      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : Premier temps — Le Salut (الهدَّة · التشويرة · التحية). Clic 2 : Deuxième temps — La Charge (الطَّلقة). Clic 3 : simulation du Salut (avancée au trot puis salut). Clic 4 : déboîtement après le Salut. Clic 5 (01) : La Charge — « يا بسم الله » (lancement). Clic 6 (02) : « آلحافيض الله » (levée des armes et progression lente التشويرة). Clic 7 (03) : « الخيل » (accélération et galop). Clic 8 (04) : « المكاحل الأولاد » (mouvements des fusils). Clic 9 (05) : « هوب » (tir collectif synchronisé à l'arrivée). Clic 10 : déboîtement et sortie progressive de la Sorba."
+      notes="Présenter les deux temps fondamentaux d'une prestation de Tbourida avant la vidéo. Clic 1 : Premier temps — Le Salut (الهدَّة · التشويرة · التحية). Clic 2 : Deuxième temps — La Charge (الطَّلقة). Clic 3 : simulation du Salut (avancée au trot puis salut). Clic 4 : déboîtement après le Salut. Clic 5 : entrée dans La Charge — cavaliers alignés sur la ligne de départ. Clic 6 (01) : « يا بسم الله » (lancement). Clic 7 (02) : « آلحافيض الله » (levée des armes et progression lente التشويرة). Clic 8 (03) : « الخيل » (accélération et galop). Clic 9 (04) : « المكاحل الأولاد » (mouvements des fusils). Clic 10 (05) : « هوب » (tir collectif synchronisé à l'arrivée). Clic 11 : déboîtement et sortie progressive de la Sorba."
     >
       <div ref={rootRef} className={styles.slide} data-active-stage={activeStage}>
-        {/* Marqueurs natifs Reveal.js : Salut (2-3) et La Charge avec les 5 commandements + sortie (4-9) */}
+        {/* Marqueurs natifs Reveal.js : Salut (2-3) et La Charge — alignement départ (4) + 5 commandements + sortie (5-10) */}
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="2" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="3" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="4" aria-hidden="true" />
@@ -410,6 +422,7 @@ export default function PratiqueSlide() {
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="7" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="8" aria-hidden="true" />
         <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="9" aria-hidden="true" />
+        <span className={`fragment custom ${styles.simMarker}`} data-fragment-index="10" aria-hidden="true" />
 
         <div className={styles.bgAtmosphere} aria-hidden="true" />
         <div className={styles.warmGlow} aria-hidden="true" />
@@ -993,8 +1006,7 @@ export default function PratiqueSlide() {
               Fin de la Charge · Déboîtement de la Sorba
             </p>
             <p className={styles.simBannerText}>
-              Après la détonation, les cavaliers se déboîtent de droite à gauche
-              et quittent le Mehrek en bon ordre.
+              Après la détonation, les cavaliers se déboîtent et quittent le Mehrek en bon ordre.
             </p>
           </div>
 
